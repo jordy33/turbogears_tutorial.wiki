@@ -2,6 +2,8 @@
 
 http://dev.mysql.com/downloads/mysql/
 
+### Enable Terminal command:
+
 echo 'export PATH=/usr/local/mysql/bin:$PATH' >> ~/.bash_profile
 
 mysql -u root -p  
