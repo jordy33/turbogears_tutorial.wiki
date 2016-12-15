@@ -1,10 +1,13 @@
-###Create project using Turbogears 2.3:
+###Create project using Turbogears:
 
-mkdir myproject  
-cd myproject  
-virtualenv venv  
-source venv/bin/activate  
-pip install turbogears2 tg.devtools MySQL-python
+cd ~
+mkvirtualenv --no-site-packages myprojectenv
+pip install tg.devtools MySQL-python
+
+* The following will create all the project files and structure according the parameters passed  
+
+gearbox quickstart -s -a -m myprojectname  
+cd myprojectname
 
 ```objc
 The quickstart command creates the Turbogears project also the command provides a bunch of options 
@@ -29,10 +32,7 @@ optional arguments:
   --minimal-quickstart  Throw away example boilerplate from quickstart project
 ```
 
-* The following will create all the project files and structure according the parameters passed  
 
-gearbox quickstart -s -a -m myprojectname  
-cd myprojectname
 
 
 ```objc
