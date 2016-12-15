@@ -8,7 +8,7 @@ If a path to python shows up (likely /usr/bin/python), you have python already a
 
 Install Pip  
 Pip is a package manager. A package manager is a tool that is used to keep your third-party libraries managed in a simple and orderly way on your machine.  
-Go to [Here](https://github.com/jordy33/turbogears_tutorial/blob/master/misc/get-pip.py) to download the script get-pip.py. The website should prompt you to save the file. Save it to your Downloads directory.  
+Go [here](https://github.com/jordy33/turbogears_tutorial/blob/master/misc/get-pip.py) to download the script get-pip.py or clone/Download to your computer. The website should prompt you to save the file. Save it to your Downloads directory.  
 On the command line, navigate to your Downloads directory and use python to run the get-pip.py script.  
 
 $ cd ~/Downloads  
