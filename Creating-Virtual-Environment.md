@@ -10,7 +10,7 @@ pip install virtualenv
 pip install virtualenvwrapper
 ```
 ### Configuration
-In order to use virtualenvwrapper you should add two lines to your shell startup file at ~ driectory.  
+In order to use virtualenvwrapper you should add two lines to your shell startup file at ~ directory.  
 
 (For Mac OSX edit): .bash_profile  
 (For Ubuntu Debian edit):  .bashrc  
