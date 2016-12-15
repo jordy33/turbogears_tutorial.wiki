@@ -2,7 +2,8 @@ This tutorial will cover setting up a Python Environment from scratch on a Mac.
 Install Python
 Python comes installed on the latest Mac OS versions. To see if you already have Python installed, type Command+SpaceBar to bring up search, and search for “Terminal”. Locate your Python installation on the command line by typing:  
 
-$ which python
+$ which python  
+
 If a path to python shows up (likely /usr/bin/python), you have python already and do NOT need to install it. If you saw no output, you need to install python. You are welcome to use either Python 2 or Python 3, but for the sake of this tutorial we are using Python 2.7. Download Python 2.7 for Mac from the official Python website here. Once the download is done, click on the package and follow along with the install wizard.  
 
 Install Pip  
