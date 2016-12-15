@@ -1,4 +1,4 @@
-33Hl/dRdB9fX
+## Download and Install MySQL:
 
 http://dev.mysql.com/downloads/mysql/
 
