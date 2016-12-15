@@ -4,7 +4,7 @@ cd ~
 mkvirtualenv --no-site-packages myprojectenv  
 pip install tg.devtools MySQL-python  
 
-* The following will create all the project files and structure according the parameters passed  
+###The following will create all the project files and structure according the parameters passed  
 
 gearbox quickstart -s -a -m myprojectname  
 cd myprojectname  
