@@ -140,7 +140,9 @@ or
 
 gearbox serve -c production.ini --stop-daemon
 
+
 ###WSGI
+![WSGI](https://github.com/jordy33/turbogears_tutorial/blob/master/images/web-browser-server-wsgi.png)
 WSGI is by design a simple standard interface for running Python code. As a web developer you won't need to know much more than
 
 what WSGI stands for (Web Server Gateway Inteface)
