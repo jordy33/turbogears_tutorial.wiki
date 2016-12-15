@@ -1,4 +1,4 @@
-* Create project using Turbogears 2.3:
+###Create project using Turbogears 2.3:
 
 mkdir myproject  
 cd myproject  
