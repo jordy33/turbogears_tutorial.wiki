@@ -2,7 +2,7 @@
 
 mysql -u root -p
 ```objc
-CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'qazwsxedc';
+CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'mypassword';
 GRANT ALL PRIVILEGES ON * . * TO 'myuser'@'localhost';
 ```
 mysql -u myuser -p
