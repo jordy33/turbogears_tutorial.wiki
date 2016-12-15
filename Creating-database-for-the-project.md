@@ -1,4 +1,4 @@
-* Setup mysql
+## Setup mysql
 
 mysql -u root -p
 ```objc
