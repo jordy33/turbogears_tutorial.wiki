@@ -1,4 +1,4 @@
-Fixing Home, End, Page Up, and Page Down in Leopard’s Terminal
+Fixing Home, End, Page Up, and Page Down in Mac OSx Terminal
 Well, if you’re like me, you used to be pro-Windows. Then you found and fell in love with Linux. Then you realized how complicated it was to emulate your Windows software in a Linux environment, or get the Broadcom wireless card on your Dell laptop to work.
 
 Then you discovered the Mac. Sleek. Sexy. Expensive… and the best of both worlds. A Unix-based platform, native Adobe apps, [paid] support, and a real terminal!
