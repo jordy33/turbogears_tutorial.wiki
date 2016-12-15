@@ -64,7 +64,7 @@ pip install -e .
 Modify the file development.ini (created within the project structure) and change:
 sqlalchemy.url = sqlite:///%(here)s/devdata.db
 with
-sqlalchemy.url = mysql://myuser:qazwsxedc@127.0.0.1/mydatabase
+sqlalchemy.url = mysql://myuser:mypassword@127.0.0.1/mydatabase
 
 Also change host and port
 host = 0.0.0.0
