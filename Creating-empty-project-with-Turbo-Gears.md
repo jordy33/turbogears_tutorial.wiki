@@ -58,9 +58,8 @@ install_requires = [
 ]
 ```
 
-* The following command will install all the modules required in the project: 
-* Warning!!! be sure to add the transaction<=2.0.2 on install_requires 
-
+###Warning!!! be sure to add the transaction<=2.0.2 on install_requires 
+### The following command will install all the modules required in the project: 
 pip install -e .  
 
 ```objc
