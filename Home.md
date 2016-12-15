@@ -1,6 +1,6 @@
 Turbo Gears Guide:
 
-1. How to install Python and Pip [[Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Python-and-pip-in-Mac-OSx)] [[Linux](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Python-and-pip-in-Ubuntu)]
+1. How to install Python and Pip [[Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Python-and-pip-in-Mac-OSx)] [[Linux](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Python-and-pip-in-Ubuntu)] [[Headless D.O](https://github.com/jordy33/turbogears_tutorial/wiki/Digital-Ocean-Headless-server)]
 2. Installing a virtual environment [[Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-Virtual-Environment-Mac-OS)] [[Linux](https://github.com/jordy33/turbogears_tutorial/wiki/Create-Virtual-Environment-(Linux))]
 3. Installing MySQL [[Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-MySQL-on-Mac-OSx)] [[Linux](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-MySQL-on-Linux)]
 4. [Installing Database in MySQL](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-database-for-the-project)
