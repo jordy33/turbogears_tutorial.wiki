@@ -5,16 +5,15 @@ virtualenv is a tool that allows you to create isolated Python environments, whi
 virtualenvwrapper is just that, a wrapper utility around virtualenv that makes it even easier to work with. I admit that I have never used virtualenv without virtualenvwrapper, and I do not intend to. For that reason this post will only cover working with virtualenv via virtualenvwrapper. Note also that virtualenvwrapper is a set of shell functions that are guaranteed to work in the following shells:
 ### Installation
 Both virtualenv and virtualenvwrapper can be installed via pip. Install virtualenv first and then virtualenvwrapper. Use the following commands to install them:
-```
-pip install virtualenv
-```
-Only if you are on a Mac OSX:
+
+Only if you are on a Mac OSX execute the following:
 
 ```
 sudo pip install --ignore-installed six
 ```
 
 ```
+pip install virtualenv
 pip install virtualenvwrapper
 ```
 ### Configuration
