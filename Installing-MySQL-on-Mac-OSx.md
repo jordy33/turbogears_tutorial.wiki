@@ -6,6 +6,8 @@ http://dev.mysql.com/downloads/mysql/
 
 echo 'export PATH=/usr/local/mysql/bin:$PATH' >> ~/.bash_profile
 
+### Change provisional password:
+
 mysql -u root -p  
 
 Type provisional password and change password with the line below:  
