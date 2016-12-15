@@ -143,18 +143,15 @@ gearbox serve -c production.ini --stop-daemon
 
 ###WSGI
 ![WSGI](https://github.com/jordy33/turbogears_tutorial/blob/master/images/web-browser-server-wsgi.png)
-WSGI is by design a simple standard interface for running Python code. As a web developer you won't need to know much more than
+WSGI is by design a simple standard interface for running Python code. WSGI stands for (Web Server Gateway Inteface)
 
-what WSGI stands for (Web Server Gateway Inteface)
+A WSGI container is a separate running process that runs on a different port than your web server.
+Your web server is configured to pass requests to the WSGI container which runs your web application, then pass the response (in the form of HTML) back to the requester
 
-that a WSGI container is a separate running process that runs on a different port than your web server
-
-your web server is configured to pass requests to the WSGI container which runs your web application, then pass the response (in the form of HTML) back to the requester
-
-If you're using a standard web framework such as Turbo Gears,Django, Flask, or Bottle, or almost any other current Python framework, you don't need to worry about how frameworks implement the application side of the WSGI standard. Likewise, if you're using a standard WSGI container such as Green Unicorn, uWSGI, mod_wsgi, cherrypy, gevent,etc... you can get them running without worrying about how they implement the WSGI standard.
+If you're using a standard web framework such as Turbo Gears,Django, Flask, or Bottle, or almost any other current Python framework, you don't need to worry about how frameworks implement the application side of the WSGI standard. Likewise, if you're using a standard WSGI container such as Green Unicorn, uWSGI, mod_wsgi, cherrypy,gevent,twisted,werkzeug, etc... you can get them running without worrying about how they implement the WSGI standard.
 
 
-###Changing HTTP Server
+###Changing HTTP Server in Turbo Gears
 gearbox serve will look for the [server:main] configuration section to choose which server to run and one which port and address to listen.
 
 Any PasteDeploy compatible server can be used, by default the egg:gearbox#wsgiref one is used, which is single threaded and based on python wsgiref implementation.
