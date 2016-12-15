@@ -14,14 +14,3 @@ mysql -u root -p
 
 SET PASSWORD = PASSWORD('your_new_password');
 
-* Setup mysql
-
-mysql -u root -p
-```objc
-CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'qazwsxedc';
-GRANT ALL PRIVILEGES ON * . * TO 'myuser'@'localhost';
-```
-mysql -u myuser -p
-```objc
-create database mydatabase
-```
