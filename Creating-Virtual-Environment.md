@@ -1,4 +1,4 @@
-![Fish Bowl](http://dangel.dwim.mx/static/images/fish-bowl-md.png)
+![Fish Bowl](https://github.com/jordy33/turbogears_tutorial/blob/master/images/pythonvirtualenv.png)
 ### What is virtualenv?
 virtualenv is a tool that allows you to create isolated Python environments, which can be quite helpful when you have different projects with differing requirements. As this is the case with many Mozilla Web QA projects it can be indispensable when working on those.
 ### What is virtualenvwrapper?
