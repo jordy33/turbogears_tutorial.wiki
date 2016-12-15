@@ -1,13 +1,13 @@
 ###Create project using Turbogears:
 
-cd ~
-mkvirtualenv --no-site-packages myprojectenv
-pip install tg.devtools MySQL-python
+cd ~  
+mkvirtualenv --no-site-packages myprojectenv  
+pip install tg.devtools MySQL-python  
 
 * The following will create all the project files and structure according the parameters passed  
 
 gearbox quickstart -s -a -m myprojectname  
-cd myprojectname
+cd myprojectname  
 
 ```objc
 The quickstart command creates the Turbogears project also the command provides a bunch of options 
@@ -61,7 +61,7 @@ install_requires = [
 * The following command will install all the modules required in the project: 
 * Warning!!! be sure to add the transaction<=2.0.2 on install_requires 
 
-pip install -e .
+pip install -e .  
 
 ```objc
 Modify the file development.ini (created within the project structure) and change:
@@ -79,7 +79,7 @@ This will allow to be accessed in all networks on the port 80
 
 * Its necessary to have a production file just copy the development.ini (is the same format)  
 
-cp development.ini production.ini
+cp development.ini production.ini  
 
 ```objc
 The gearbox setup-app command runs the websetup.setup_app function of your project to initialize the database schema and data.
