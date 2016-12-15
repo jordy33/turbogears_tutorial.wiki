@@ -7,6 +7,14 @@ virtualenvwrapper is just that, a wrapper utility around virtualenv that makes i
 Both virtualenv and virtualenvwrapper can be installed via pip. Install virtualenv first and then virtualenvwrapper. Use the following commands to install them:
 ```
 pip install virtualenv
+```
+Only if you are on a Mac OSX:
+
+```
+sudo pip install --ignore-installed six
+```
+
+```
 pip install virtualenvwrapper
 ```
 ### Configuration
