@@ -7,8 +7,8 @@ virtualenvwrapper is just that, a wrapper utility around virtualenv that makes i
 Both virtualenv and virtualenvwrapper can be installed via pip. Install virtualenv first and then virtualenvwrapper. Use the following commands to install them:
 
 ```
-pip install virtualenv
-pip install virtualenvwrapper
+sudo pip install virtualenv
+sudo pip install virtualenvwrapper
 ```
 ### Configuration
 In order to use virtualenvwrapper you should add two lines to your shell startup .bashrc  file at ~ directory.  
@@ -25,3 +25,4 @@ rmvirtualenv - used to remove an existing virtual environment. The environment m
 workon - used to activate a virtual environment. Will also list all existing virtual environments if no argument is passed.
 deactivate - used to deactivate the currently active virtual environment. Note that workon will automatically deactivate the current environment before activating a new one.
 ```
+_Note: In order to start using the wrapper you must exit your terminal session and open again to gain access to the commands that i explain before._
