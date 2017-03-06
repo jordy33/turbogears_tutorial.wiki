@@ -1,4 +1,4 @@
-# Open Python Console and run:
+# Open Pycharm Python Console and run on the proyect:
 
 ```
 from sqlalchemy import create_engine
