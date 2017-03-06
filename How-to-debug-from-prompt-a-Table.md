@@ -1,5 +1,6 @@
 # Open Python Console and run:
 
+```
 from sqlalchemy import create_engine
 from myapp import model
 from myapp.model import DBSession,Movie, Genre, Cast
@@ -14,3 +15,4 @@ metadata = DeclarativeBase.metadata
 metadata.bind = engine
 d = {k: metadata.tables[k].columns.keys() for k in metadata.tables.keys()}
 print(d)
+```
