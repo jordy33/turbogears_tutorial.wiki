@@ -17,6 +17,10 @@ add the following line:
 ```
 from myprojectname.model.tables import PruebaDiego
 ```
+Then create the table:
+```
+gearbox setup-app -c development.ini
+```
 
 Enter in TG Shell:  
   
@@ -56,4 +60,43 @@ newitem.nombre=u"Maria"
 DBSession.add(newitem)  
 DBSession.flush() 
 transaction.commit()
+```
+Display again using the above code.
+
+Query specifics:
+```
+query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677").first()
+if query is not None:
+    print(query.id)
+    print(query.imei)
+    print(query.ticket)
+    print(query.nombre)
+```
+Query specifics:
+```
+query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677").all()
+for item in query:
+    print(item.id)
+    print(item.imei)
+    print(item.ticket)
+    print(item.nombre)
+```
+Query specifics AND:
+```
+query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677",id>0).all()
+for item in query:
+    print(item.id)
+    print(item.imei)
+    print(item.ticket)
+    print(item.nombre)
+```
+Query specifics OR:
+```
+from sqlalchemy import or_
+query=DBSession.query(PruebaDiego).filter(or_(PruebaDiego.imei==u"0011223344556677",PruebaDiego.imei==u"9988776655443322"))
+for item in query:
+    print(item.id)
+    print(item.imei)
+    print(item.ticket)
+    print(item.nombre)
 ```
