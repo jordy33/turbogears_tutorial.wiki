@@ -100,3 +100,23 @@ for item in query:
     print(item.ticket)
     print(item.nombre)
 ```
+
+Query specifics AND OR:
+```
+from sqlalchemy import or_
+query=DBSession.query(PruebaDiego).filter_by(ticket=57).filter(or_(PruebaDiego.imei==u"0011223344556677",PruebaDiego.imei==u"9988776655443322"))
+for item in query:
+    print(item.id)
+    print(item.imei)
+    print(item.ticket)
+    print(item.nombre)
+```
+Delete one Record:
+```
+item=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677").first()
+if item is not None:
+    DBSession.delete(item)
+    DBSession.flush()
+    transaction.commit()
+    print("Deleted")
+```
