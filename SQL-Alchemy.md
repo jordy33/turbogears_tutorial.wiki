@@ -32,6 +32,7 @@ Display all Records:
 ```
 allrecords=DBSession.query(PruebaDiego).all()
 for item in allrecords:
+    print(item.id)
     print(item.imei)
     print(item.ticket)
     print(item.nombre)
