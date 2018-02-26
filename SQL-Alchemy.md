@@ -1,3 +1,8 @@
+Enter in TG Shell:
+
+gearbox tgshell -c production.ini
+
+
 Suppose the following class:
 
 ```
@@ -8,7 +13,7 @@ class PruebaDiego(DeclarativeBase):
     ticket = Column(Integer)
     nombre = Column(Unicode(50))
 ```
-
+Add a Record:  
 ```
 >>> newitem=model.PruebaDiego()  
 >>> newitem.imei=u"0011223344556677"  
