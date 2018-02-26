@@ -1,11 +1,9 @@
-Enter in TG Shell:
-
-gearbox tgshell -c production.ini
-
-
-Suppose the following class:
+Create the file tables.py in the model folder. Then add the following class:
 
 ```
+from sqlalchemy import Column, Integer, Unicode
+from myprojectname.model import DeclarativeBase
+
 class PruebaDiego(DeclarativeBase):
     __tablename__ = 'diegoprueba'
     id = Column(Integer, primary_key=True)
@@ -13,12 +11,27 @@ class PruebaDiego(DeclarativeBase):
     ticket = Column(Integer)
     nombre = Column(Unicode(50))
 ```
+Enter in TG Shell:  
+  
+gearbox tgshell -c production.ini  
+
 Add a Record:  
 ```
->>> newitem=model.PruebaDiego()  
->>> newitem.imei=u"0011223344556677"  
->>> newitem.ticket=57   
->>> newitem.nombre=u"Diego"  
->>> model.DBSession.add(newitem)  
->>> model.DBSession.flush() 
+from myprojectname.model.tables import PruebaDiego
+from myprojectname.model import DBSession
+
+newitem=PruebaDiego()  
+newitem.imei=u"0011223344556677"  
+newitem.ticket=57   
+newitem.nombre=u"Diego"  
+DBSession.add(newitem)  
+DBSession.flush() 
 ```
+
+Display de Record:  
+```
+allrecords=DBSession.query(PruebaDiego).all()
+for item in allrecords:
+    print(item.imei)
+    print(item.ticket)
+    print(item.nombre)
