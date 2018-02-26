@@ -28,7 +28,7 @@ DBSession.add(newitem)
 DBSession.flush() 
 ```
 
-Display de Record:  
+Display all Record:  
 ```
 allrecords=DBSession.query(PruebaDiego).all()
 for item in allrecords:
