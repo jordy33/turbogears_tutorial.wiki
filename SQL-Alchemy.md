@@ -28,10 +28,21 @@ DBSession.add(newitem)
 DBSession.flush() 
 ```
 
-Display all Record:  
+Display all Records:  
 ```
 allrecords=DBSession.query(PruebaDiego).all()
 for item in allrecords:
     print(item.imei)
     print(item.ticket)
     print(item.nombre)
+```
+
+Add another Record:  
+```
+newitem=PruebaDiego()  
+newitem.imei=u"998877665544332211"  
+newitem.ticket=22 
+newitem.nombre=u"Maria"  
+DBSession.add(newitem)  
+DBSession.flush() 
+```
