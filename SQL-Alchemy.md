@@ -129,7 +129,7 @@ transaction.commit()
 ```
 Delete all Records:
 ```
-item=DBSession.query(PruebaDiego).delete
+item=DBSession.query(PruebaDiego).delete()
 DBSession.flush()
 transaction.commit()
 ```
