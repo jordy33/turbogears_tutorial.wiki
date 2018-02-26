@@ -120,3 +120,16 @@ if item is not None:
     transaction.commit()
     print("Deleted")
 ```
+Update Records:
+```
+item=DBSession.query(PruebaDiego).filter_by(imei=u"9988776655443322").first()
+item.nombre=u"Pedro"
+DBSession.flush()
+transaction.commit()
+```
+Delete all Records:
+```
+item=DBSession.query(PruebaDiego).delete
+DBSession.flush()
+transaction.commit()
+```
