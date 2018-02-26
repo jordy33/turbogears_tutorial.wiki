@@ -11,6 +11,13 @@ class PruebaDiego(DeclarativeBase):
     ticket = Column(Integer)
     nombre = Column(Unicode(50))
 ```
+
+Edit model.__init__.py
+add the following line:
+```
+from myprojectname.model.tables import PruebaDiego
+```
+
 Enter in TG Shell:  
   
 gearbox tgshell -c production.ini  
@@ -19,6 +26,7 @@ Add a Record:
 ```
 from myprojectname.model.tables import PruebaDiego
 from myprojectname.model import DBSession
+import transaction
 
 newitem=PruebaDiego()  
 newitem.imei=u"0011223344556677"  
@@ -26,6 +34,7 @@ newitem.ticket=57
 newitem.nombre=u"Diego"  
 DBSession.add(newitem)  
 DBSession.flush() 
+transaction.commit()
 ```
 
 Display all Records:  
@@ -46,4 +55,5 @@ newitem.ticket=22
 newitem.nombre=u"Maria"  
 DBSession.add(newitem)  
 DBSession.flush() 
+transaction.commit()
 ```
