@@ -40,7 +40,7 @@ for item in allrecords:
 Add another Record:  
 ```
 newitem=PruebaDiego()  
-newitem.imei=u"998877665544332211"  
+newitem.imei=u"9988776655443322"  
 newitem.ticket=22 
 newitem.nombre=u"Maria"  
 DBSession.add(newitem)  
