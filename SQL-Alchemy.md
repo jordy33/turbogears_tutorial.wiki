@@ -83,7 +83,7 @@ for item in query:
 ```
 Query specifics AND:
 ```
-query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677",id>0).all()
+query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677",id=0).all()
 for item in query:
     print(item.id)
     print(item.imei)
