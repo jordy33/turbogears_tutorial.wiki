@@ -23,7 +23,8 @@ With workon enable virtual environment in your directory and execute:
 ```
 pip install -e . 
 ```
-Paste the following code into the python console:
+Enable the shell with : gearbox tgshell -c production.ini
+Paste the following code:
 
 ```
 import requests
@@ -37,7 +38,7 @@ pressure=json['main']['pressure']
 humidity=json['main']['humidity']
 ```
 
-Add the following to root.py:  
+Exit shell. Then Add the following to root.py:  
 
 ```
     @expose('myprojectname.templates.weather')
@@ -83,6 +84,7 @@ Add the following to root.py
 ```
 To view:
 ```
+gearbox serve -c production.ini
 http://localhost:8080/weather
 http://localhost:8080/jsonweather
 ```
