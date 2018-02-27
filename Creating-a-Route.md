@@ -87,5 +87,5 @@ To view:
 gearbox serve -c production.ini
 ```
 Go to safari and open server:  
-http://localhost:8080/weather
-http://localhost:8080/jsonweather
+http://localhost:8080/weather  
+http://localhost:8080/jsonweather  
