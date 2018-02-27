@@ -17,7 +17,6 @@ Add the following to root.py:
 
 ```
     @expose('myprojectname.templates.weather')
-    @expose('json')
     def weather(self):
         """Handle the 'about' page."""
         url = "http://api.openweathermap.org/data/2.5/weather?id=3523272&appid=d0aa2d3106f2aa9e95523348582e2d6c&units=metric&lang=es"
