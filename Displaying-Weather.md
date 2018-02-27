@@ -45,3 +45,22 @@ Add weather.mak to templates folder:
     </BODY>
 </HTML>
 ```
+
+Add the following to root.py
+```
+    @expose('json')
+    def jsonweather(self):
+        """Handle the 'about' page."""
+        url = "http://api.openweathermap.org/data/2.5/weather?id=3523272&appid=d0aa2d3106f2aa9e95523348582e2d6c&units=metric&lang=es"
+        r = requests.get(url)
+        json = r.json()
+        temperature = json['main']['temp']
+        pressure = json['main']['pressure']
+        humidity = json['main']['humidity']
+        return dict(temperature=temperature,pressure=pressure,humidity=humidity)
+```
+To view:
+```
+http://localhost:8080/weather
+http://localhost:8080/jsonweather
+```
