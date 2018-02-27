@@ -1,5 +1,6 @@
 # State of Mexico's weather
 
+Paste the following code into de python console:
 
 ```
 import requests
