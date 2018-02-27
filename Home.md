@@ -7,3 +7,4 @@ Turbo Gears Guide:
 5. Creating empty project with Turbo Gears [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-empty-project-with-Turbo-Gears)]  
 6. Using SQLALchemy [[All](https://github.com/jordy33/turbogears_tutorial/wiki/SQL-Alchemy)] 
 7. Using Mako [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Mako-templates)] 
+8. Creating a route (First page) [[all] (https://github.com/jordy33/turbogears_tutorial/wiki/Creating-a-Route)] . 
