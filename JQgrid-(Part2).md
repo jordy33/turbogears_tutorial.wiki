@@ -77,7 +77,7 @@ Create phonebook.mak in templates with the following code:
                             },
 
                     },
-                    {name: 'age',index: 'age', width: 5, align: 'right',hidden: false,editable: true, edittype: 'text',editrules: {required: false}},
+                    {name: 'age',index: 'age', width: 5, align: 'right',hidden: false,editable: true, edittype: 'text',editrules: {required: false,minValue: 1,maxValue: 99}}
                     {name: 'phone', index: 'phone', width: 20,align: 'left',hidden: false, editable: true, edittype: 'text', editrules: {required: false}},
 
                 ],
