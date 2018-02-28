@@ -533,3 +533,8 @@ In root.py at the routes add the following code:
         filter = []
         return jqgridDataGrabber(PruebaDiego, 'id', filter, kw).updateGrid()
 ```
+
+Change Filter in the loadPruebaDiego:
+```
+        filter = [('id', 'gt', 0),('nombre','eq',"Diego")]
+```
