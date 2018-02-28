@@ -1,3 +1,14 @@
+Add the following table in tables.py  
+```
+class PhoneBook(DeclarativeBase):
+    __tablename__ = 'phonebook'
+    id = Column(Integer, primary_key=True)
+    name = Column(Unicode(30))
+    birthday = Column(DateTime, default=datetime.now)
+    age = Column(Integer)
+    phone = Column(Unicode(20))
+```
+
 Create phonebook.mak in templates with the following code:
 ```
 <!DOCTYPE html>
