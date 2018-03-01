@@ -460,7 +460,7 @@ class Trackers(DeclarativeBase):
     id = Column(Integer, primary_key=True)
     imei = Column(Unicode(16))
     ticket = Column(Integer)
-    nombre = Column(Unicode(50))
+    name = Column(Unicode(50))
 ```
 
 In root.py add the following line at top:
