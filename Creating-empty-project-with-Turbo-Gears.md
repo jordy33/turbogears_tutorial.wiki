@@ -1,15 +1,17 @@
-### Create project using Turbogears:
-
+Creating a project using Turbogears:
+```
 cd ~  
 mkvirtualenv --no-site-packages myprojectenv  
-pip install tg.devtools MySQL-pytho###n  
-
-### The following will create all the project files and structure according the parameters passed  
-
+pip install tg.devtools MySQL-python  
+```
+The following will create all the project files and structure according the parameters passed  
+```
 gearbox quickstart -s -a -m myprojectname  
 cd myprojectname  
+```
 
-```objc
+Gearbox optional arguments:
+```
 The quickstart command creates the Turbogears project also the command provides a bunch of options 
 to choose which template engine to use, which database engine to use various other options:
 
