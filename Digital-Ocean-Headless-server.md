@@ -24,3 +24,5 @@ apt-get -y install mysql-client
 apt-get -y install curl
 sudo timedatectl set-timezone America/Mexico_City
 ```
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
