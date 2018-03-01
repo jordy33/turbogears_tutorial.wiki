@@ -71,25 +71,24 @@ with
 ```  
 sqlalchemy.url = mysql://myuser:mypassword@127.0.0.1/mydatabase
 ```  
-## NOTE: You must create the database with the following command inside mysql client:
+## NOTE: You must create the database with the following command inside mysql terminal client:
 ```
 create database mydatabase
 ```
 
-Also change host and port
+Optionally you can change host and port
 ```  
 host = 0.0.0.0
 port = 8080
 ```  
-This will allow to be accessed in all networks on the port 80
 
-
+This will allow to be accessed in all networks on the port 8080
 
 * Its necessary to have a production file just copy the development.ini (is the same format)  
 ```
 cp development.ini production.ini  
 ```
-
+Edit production.ini and change debug to false.
 The gearbox setup-app command runs the websetup.setup_app function of your project to initialize the database schema and data.
 By default the setup-app command is run on the development.ini file, to change this provide a different one to the --config option:
 
@@ -151,7 +150,7 @@ or
 gearbox serve -c production.ini --stop-daemon
 ```
 
-###WSGI
+### WSGI
 ![WSGI](https://github.com/jordy33/turbogears_tutorial/blob/master/images/web-browser-server-wsgi.png)
 WSGI is by design a simple standard interface for running Python code. WSGI stands for (Web Server Gateway Inteface)
 
@@ -161,7 +160,7 @@ Your web server is configured to pass requests to the WSGI container which runs 
 If you're using a standard web framework such as Turbo Gears,Django, Flask, or Bottle, or almost any other current Python framework, you don't need to worry about how frameworks implement the application side of the WSGI standard. Likewise, if you're using a standard WSGI container such as Green Unicorn, uWSGI, mod_wsgi, cherrypy,gevent,twisted,werkzeug, etc... you can get them running without worrying about how they implement the WSGI standard.
 
 
-###Changing HTTP Server in Turbo Gears
+### Changing HTTP Server in Turbo Gears
 gearbox serve will look for the [server:main] configuration section to choose which server to run and one which port and address to listen.
 
 Any PasteDeploy compatible server can be used, by default the egg:gearbox#wsgiref one is used, which is single threaded and based on python wsgiref implementation.
@@ -170,7 +169,7 @@ This server is idea for debugging as being single threaded removes concurrency i
 
 On production system you might want to use egg:gearbox#cherrypy or egg:gearbox#gevent servers which run the application on CherryPy and Gevent, it is also possible to use other servers like Waitress (egg:waitress#main) if available.
 
-##TGShell
+## TGShell
 The gearbox tgshell command will load a TurboGears application and start an interactive shell inside the application.
 
 The application to load is defined by the configuration file, by default development.ini is used, to load a different application or under a different configuration provide a configuration file using the --config option:
