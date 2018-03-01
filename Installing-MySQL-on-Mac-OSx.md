@@ -14,3 +14,4 @@ mysql -u root -p
 
 SET PASSWORD = PASSWORD('your_new_password');
 
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
