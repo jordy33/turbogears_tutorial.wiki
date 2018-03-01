@@ -34,7 +34,7 @@ optional arguments:
   --minimal-quickstart  Throw away example boilerplate from quickstart project
 ```
 
-### Warning!!! be sure to add the transaction<=2.0.2 on install_requires 
+### Warning!!! be sure to add the transaction<=2.0.2 in file setup.py. Modify install_requires variable. See Below.
 
 ```objc
 The file setup.py (created within the project structure) contains all the modules of the project. 
