@@ -71,7 +71,7 @@ sqlalchemy.url = mysql://myuser:mypassword@127.0.0.1/mydatabase
 Also change host and port
 ```  
 host = 0.0.0.0
-port = 80
+port = 8080
 ```  
 This will allow to be accessed in all networks on the port 80
 
