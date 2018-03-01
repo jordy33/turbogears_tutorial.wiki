@@ -222,6 +222,8 @@ Create loan.mak
 Add the following to root.py
 
 ```
+from tg import render_template
+
 @expose('json')
     def loanTemplate(self, **kw):
         list = []
