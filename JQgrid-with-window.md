@@ -256,3 +256,4 @@ from myprojectname.model.tables import Loans
         return dict(ok="ok")
 ```
 Run server and test the code
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
