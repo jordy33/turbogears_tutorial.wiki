@@ -1,3 +1,5 @@
+Download from [[HERE]](https://github.com/jquery-validation/jquery-validation/releases/tag/1.17.0) Jquery Validation. Copy to /public/javascript subdirectory in the project.
+
 Replace phonebook.mak with the following code
 ```
 <!DOCTYPE html>
