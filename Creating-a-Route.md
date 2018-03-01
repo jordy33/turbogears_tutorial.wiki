@@ -19,7 +19,7 @@ install_requires = [
     "requests"
 ]
 ```
-Enable virtual environment in your directory using WORKON command with your virtual environment and execute:
+Go to your project directory and enable the virtual environment using WORKON command with your virtual environment name that you previously have and execute:
 ```
 pip install -e . 
 ```
