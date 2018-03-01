@@ -10,5 +10,5 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 6. Using SQLALchemy [[All](https://github.com/jordy33/turbogears_tutorial/wiki/SQL-Alchemy)] 
 7. Using Mako [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Mako-templates)] 
 8. Creating a route (First page) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-a-Route)]  
-9. JqGrid Example [[all](https://github.com/jordy33/turbogears_tutorial/wiki/jqgrid-Example)]
-10. JQGrid (Part 2) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-(Part2))]
+9. JqGrid Basic Example [[all](https://github.com/jordy33/turbogears_tutorial/wiki/jqgrid-Example)]
+10. JQGrid with CRUD [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-(Part2))]
