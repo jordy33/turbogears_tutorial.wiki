@@ -34,7 +34,7 @@ optional arguments:
   --minimal-quickstart  Throw away example boilerplate from quickstart project
 ```
 
-###Warning!!! be sure to add the transaction<=2.0.2 on install_requires 
+### Warning!!! be sure to add the transaction<=2.0.2 on install_requires 
 
 ```objc
 The file setup.py (created within the project structure) contains all the modules of the project. 
@@ -59,9 +59,10 @@ install_requires = [
 ]
 ```
 
-### The following command will install all the modules required in the project: 
+The following command will install all the modules required in the project: 
+```
 pip install -e .  
-
+```
 Modify the file development.ini (created within the project structure) and change:
 ```  
 sqlalchemy.url = sqlite:///%(here)s/devdata.db
