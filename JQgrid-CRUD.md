@@ -129,3 +129,7 @@ from myprojectname.model.tables import PhoneBook
         filter = []
         return jqgridDataGrabber(PhoneBook, 'id', filter, kw).updateGrid()
 ```
+
+Run server and test  
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
