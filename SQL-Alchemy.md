@@ -12,7 +12,7 @@ class Tracker(DeclarativeBase):
     name = Column(Unicode(50))
 ```
 
-Edit the file \__init\__.py under model folder and add the following line at the bottom:
+Edit the file \_\_init\_\_.py under model folder and add the following line at the bottom:
 
 ```
 from myprojectname.model.tables import Tracker
