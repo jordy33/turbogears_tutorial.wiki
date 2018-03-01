@@ -452,7 +452,7 @@ In templates folder add jqgrid.mak with the following code:
 </body>
 </html>
 ```
-In tables.py add the following:
+In tables.py you should have the following: If not go to: [[HERE](https://github.com/jordy33/turbogears_tutorial/wiki/SQL-Alchemy)]
 
 ```
 class Trackers(DeclarativeBase):
