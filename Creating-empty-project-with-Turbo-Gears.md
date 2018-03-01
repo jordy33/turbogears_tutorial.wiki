@@ -78,21 +78,22 @@ This will allow to be accessed in all networks on the port 80
 ```
 
 * Its necessary to have a production file just copy the development.ini (is the same format)  
-
+```
 cp development.ini production.ini  
-
-```objc
-The gearbox setup-app command runs the websetup.setup_app function of your project to initialize the database schema and data.
-By default the setup-app command is run on the development.ini file, to change this provide a different one to the --config option:
 ```
 
+The gearbox setup-app command runs the websetup.setup_app function of your project to initialize the database schema and data.
+By default the setup-app command is run on the development.ini file, to change this provide a different one to the --config option:
+
+
 * The following command will initialize the database  
-
+```
 gearbox setup-app -c development.ini
+```
 
-```objc
 The serve command provides a bunch of options to start the serve in daemon mode, automatically restart the application whenever the code changes and many more:
 
+```
 optional arguments:
   -c CONFIG_FILE, --config CONFIG_FILE
                         application config file to read (default:
@@ -120,29 +121,27 @@ optional arguments:
 ```
 * The following command will start the project in production mode (will run without debug)  
 
-gearbox serve -c production.ini --reload  
-
-```objc
-or  
 ```
+gearbox serve -c production.ini --reload  
+```
+or  
+
 * The following command will start the project in development mode (will run with debug)  
-
+```
 gearbox serve -c development.ini --reload    
-
-```objc
+```
 or  
-```    
+    
 * The following command will start the project in production mode daemon (will run in the background)      
-
+```
 gearbox serve -c production.ini --daemon
-
-```objc
+```
 or  
-```    
+  
 * The following command will stop the project in production mode daemon        
-
+```
 gearbox serve -c production.ini --stop-daemon
-
+```
 
 ###WSGI
 ![WSGI](https://github.com/jordy33/turbogears_tutorial/blob/master/images/web-browser-server-wsgi.png)
