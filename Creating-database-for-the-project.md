@@ -9,3 +9,5 @@ mysql -u myuser -p
 ```objc
 create database mydatabase
 ```
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
