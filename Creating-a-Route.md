@@ -36,6 +36,9 @@ json=r.json()
 temperature=json['main']['temp']
 pressure=json['main']['pressure']
 humidity=json['main']['humidity']
+print(temperature)
+print(pressure)
+print(humidity)
 ```
 
 Exit shell. Then Add the following to root.py:  
