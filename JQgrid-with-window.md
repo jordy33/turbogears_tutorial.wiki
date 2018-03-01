@@ -219,10 +219,22 @@ Create loan.mak
   </div>
 </form>
 ```
+Add to tables.py
+
+```
+class Loans(DeclarativeBase):
+    __tablename__ = 'loans'
+    id = Column(Integer, primary_key=True)
+    phone_id = Column(Integer)
+    amount = Column(Numeric(8,2),default=0)
+    due_date = Column(DateTime, default=datetime.now)
+
+```
 Add the following to root.py
 
 ```
 from tg import render_template
+from myprojectname.model.tables import Loans
 
 @expose('json')
     def loanTemplate(self, **kw):
@@ -243,13 +255,4 @@ from tg import render_template
         DBSession.flush()
         return dict(ok="ok")
 ```
-Add to tables.py
-```
-class Loans(DeclarativeBase):
-    __tablename__ = 'loans'
-    id = Column(Integer, primary_key=True)
-    phone_id = Column(Integer)
-    amount = Column(Numeric(8,2),default=0)
-    due_date = Column(DateTime, default=datetime.now)
-
-```
+Run server and test the code
