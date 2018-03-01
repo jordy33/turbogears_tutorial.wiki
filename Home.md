@@ -9,7 +9,7 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 5. Creating empty project with Turbo Gears [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-empty-project-with-Turbo-Gears)]  
 6. Using SQLALchemy [[All](https://github.com/jordy33/turbogears_tutorial/wiki/SQL-Alchemy)] 
 7. Basic Mako [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Mako-templates)] 
-8. Creating a route (First page) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-a-Route)]  
+8. Creating Dynamic (First page) with mako [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-a-Route)]  
 9. JqGrid Basic Example [[all](https://github.com/jordy33/turbogears_tutorial/wiki/jqgrid-Example)]
 10. JqGrid CRUD [[all](https://github.com/jordy33/turbogears_tutorial/wiki/jqgrid-basic-CRUD)]
 11. JqGrid PhoneBook with CRUD [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-CRUD)]
