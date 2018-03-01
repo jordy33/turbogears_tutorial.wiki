@@ -29,3 +29,5 @@ sudo checkinstall`
 Install pip with the following command:
 
 `sudo apt-get install python-pip`
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
