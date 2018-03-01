@@ -4,18 +4,18 @@ Create the file tables.py in the model folder. Then add the following class:
 from sqlalchemy import Column, Integer, Unicode
 from myprojectname.model import DeclarativeBase
 
-class PruebaDiego(DeclarativeBase):
+class Tracker(DeclarativeBase):
     __tablename__ = 'diegoprueba'
     id = Column(Integer, primary_key=True)
     imei = Column(Unicode(16))
     ticket = Column(Integer)
-    nombre = Column(Unicode(50))
+    name = Column(Unicode(50))
 ```
 
 Edit model.__init__.py
 add the following line:
 ```
-from myprojectname.model.tables import PruebaDiego
+from myprojectname.model.tables import Tracker
 ```
 Then create the table:
 ```
@@ -28,14 +28,14 @@ gearbox tgshell -c production.ini
 
 Add a Record:  
 ```
-from myprojectname.model.tables import PruebaDiego
+from myprojectname.model.tables import Tracker
 from myprojectname.model import DBSession
 import transaction
 
-newitem=PruebaDiego()  
+newitem=Tracker()  
 newitem.imei=u"0011223344556677"  
 newitem.ticket=57   
-newitem.nombre=u"Diego"  
+newitem.name=u"Diego"  
 DBSession.add(newitem)  
 DBSession.flush() 
 transaction.commit()
@@ -43,20 +43,20 @@ transaction.commit()
 
 Display all Records:  
 ```
-allrecords=DBSession.query(PruebaDiego).all()
+allrecords=DBSession.query(Tracker).all()
 for item in allrecords:
     print(item.id)
     print(item.imei)
     print(item.ticket)
-    print(item.nombre)
+    print(item.name)
 ```
 
 Add another Record:  
 ```
-newitem=PruebaDiego()  
+newitem=Tracker()  
 newitem.imei=u"9988776655443322"  
 newitem.ticket=22 
-newitem.nombre=u"Maria"  
+newitem.name=u"Maria"  
 DBSession.add(newitem)  
 DBSession.flush() 
 transaction.commit()
@@ -65,55 +65,55 @@ Display again using the above code.
 
 Query specifics:
 ```
-query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677").first()
+query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").first()
 if query is not None:
     print(query.id)
     print(query.imei)
     print(query.ticket)
-    print(query.nombre)
+    print(query.name)
 ```
 Query specifics:
 ```
-query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677").all()
+query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").all()
 for item in query:
     print(item.id)
     print(item.imei)
     print(item.ticket)
-    print(item.nombre)
+    print(item.name)
 ```
 Query specifics AND:
 ```
-query=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677",id=0).all()
+query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677",id=0).all()
 for item in query:
     print(item.id)
     print(item.imei)
     print(item.ticket)
-    print(item.nombre)
+    print(item.name)
 ```
 Query specifics OR:
 ```
 from sqlalchemy import or_
-query=DBSession.query(PruebaDiego).filter(or_(PruebaDiego.imei==u"0011223344556677",PruebaDiego.imei==u"9988776655443322"))
+query=DBSession.query(Tracker).filter(or_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
 for item in query:
     print(item.id)
     print(item.imei)
     print(item.ticket)
-    print(item.nombre)
+    print(item.name)
 ```
 
 Query specifics AND OR:
 ```
 from sqlalchemy import or_
-query=DBSession.query(PruebaDiego).filter_by(ticket=57).filter(or_(PruebaDiego.imei==u"0011223344556677",PruebaDiego.imei==u"9988776655443322"))
+query=DBSession.query(Tracker).filter_by(ticket=57).filter(or_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
 for item in query:
     print(item.id)
     print(item.imei)
     print(item.ticket)
-    print(item.nombre)
+    print(item.name)
 ```
 Delete one Record:
 ```
-item=DBSession.query(PruebaDiego).filter_by(imei=u"0011223344556677").first()
+item=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").first()
 if item is not None:
     DBSession.delete(item)
     DBSession.flush()
@@ -122,14 +122,16 @@ if item is not None:
 ```
 Update Records:
 ```
-item=DBSession.query(PruebaDiego).filter_by(imei=u"9988776655443322").first()
-item.nombre=u"Pedro"
+item=DBSession.query(Tracker).filter_by(imei=u"9988776655443322").first()
+item.name=u"Pedro"
 DBSession.flush()
 transaction.commit()
 ```
 Delete all Records:
 ```
-item=DBSession.query(PruebaDiego).delete()
+item=DBSession.query(Tracker).delete()
 DBSession.flush()
 transaction.commit()
 ```
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
