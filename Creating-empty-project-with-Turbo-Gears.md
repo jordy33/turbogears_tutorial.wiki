@@ -1,10 +1,10 @@
-###Create project using Turbogears:
+## Create project using Turbogears:
 
 cd ~  
 mkvirtualenv --no-site-packages myprojectenv  
-pip install tg.devtools MySQL-python  
+pip install tg.devtools MySQL-pytho###n  
 
-###The following will create all the project files and structure according the parameters passed  
+## The following will create all the project files and structure according the parameters passed  
 
 gearbox quickstart -s -a -m myprojectname  
 cd myprojectname  
