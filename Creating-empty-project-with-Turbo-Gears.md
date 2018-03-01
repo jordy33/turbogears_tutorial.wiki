@@ -93,7 +93,7 @@ The gearbox setup-app command runs the websetup.setup_app function of your proje
 By default the setup-app command is run on the development.ini file, to change this provide a different one to the --config option:
 
 
-* The following command will initialize the database  
+* The following command will initialize the database (Make sure MySQL server is running). 
 ```
 gearbox setup-app -c development.ini
 ```
