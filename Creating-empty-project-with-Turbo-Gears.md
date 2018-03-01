@@ -226,3 +226,5 @@ $ gearbox tgshell myscript.py
 ```
 Hello From /_test_vars
 So through TGShell it’s also possible to run turbogears based scripts like you were inside an HTTP request for a controller.
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
