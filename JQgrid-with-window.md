@@ -209,12 +209,11 @@ Create loan.mak
   <div class="form-group">
     <label for="amount">Amount</label>
     <input type="number" class="form-control" id="amount" >
-
   </div>
   <div class="form-group">
     <label for="due_date">Due Date</label>
       <br>
-      <input class="datepicker" id="due_date" data-date-format="mm/dd/yyyy">
+      <input class="datepicker" id="due_date" data-date-format="yyyy-mm-dd">
   </div>
 </form>
 ```
