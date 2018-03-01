@@ -12,11 +12,8 @@ class Tracker(DeclarativeBase):
     name = Column(Unicode(50))
 ```
 
-Edit model.\__init\__.py
+Edit the file \__init\__.py under model folder add the following line:
 
-my\_stock\_ticker
-
-add the following line:
 ```
 from myprojectname.model.tables import Tracker
 ```
