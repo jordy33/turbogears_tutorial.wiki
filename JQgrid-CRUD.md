@@ -113,6 +113,8 @@ Create phonebook.mak in templates with the following code:
 ```
 In root.py add the following routes:
 ```
+from myprojectname.model.tables import PhoneBook
+
     @expose('myprojectname.templates.phonebook')
     def phonebook(self):
         return dict()
