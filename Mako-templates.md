@@ -25,3 +25,5 @@ The % can appear anywhere on the line as long as no text precedes it; indentatio
     % endif
 % endfor
 ```
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
