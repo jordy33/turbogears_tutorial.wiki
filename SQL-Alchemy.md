@@ -5,7 +5,7 @@ from sqlalchemy import Column, Integer, Unicode
 from myprojectname.model import DeclarativeBase
 
 class Tracker(DeclarativeBase):
-    __tablename__ = 'diegoprueba'
+    __tablename__ = 'tracker'
     id = Column(Integer, primary_key=True)
     imei = Column(Unicode(16))
     ticket = Column(Integer)
