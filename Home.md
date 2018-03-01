@@ -12,4 +12,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 8. Creating a route (First page) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-a-Route)]  
 9. JqGrid Basic Example [[all](https://github.com/jordy33/turbogears_tutorial/wiki/jqgrid-Example)]
 10. JqGrid with CRUD [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-(Part2))]
-11. JqGrid with window [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-with-window)]
+11. JqGrid with pop-up window [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-with-window)]
