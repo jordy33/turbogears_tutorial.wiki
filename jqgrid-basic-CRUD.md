@@ -498,7 +498,7 @@ Change Filter in the loadTest2:
 ```
         filter = [('id', 'gt', 0),('name','eq',"Diego")]
 ```
-Importan RULES:
+## Importan RULES:
 
 1. Perfect match between COL model and MODEL table
 2. The PRIMARY KEY constraint uniquely identifies each record in a database table. Every table must have one. Likely ("id"). ON COL model the primary field must have:  key:true
