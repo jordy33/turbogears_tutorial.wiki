@@ -23,7 +23,10 @@ Enable virtual environment in your directory using WORKON command with your virt
 ```
 pip install -e . 
 ```
-Enable the shell with : gearbox tgshell -c production.ini
+Enable the shell go to project directory and run : 
+```
+gearbox tgshell -c production.ini
+```
 Paste the following code:
 
 ```
