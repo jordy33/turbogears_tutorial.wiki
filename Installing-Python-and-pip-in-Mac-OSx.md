@@ -20,3 +20,5 @@ $ pip freeze
 If you see a list of contents, or nothing at all, that’s good! That means that you successfully ran the pip command. If you see a bunch of errors, that’s bad.  
 FYI: The command we just ran, pip freeze is how you ask pip to show you all of the packages that you have installed. That’s why it’s ok if you saw nothing when you ran the command. That just means you haven’t installed any packages yet.  
 Congrats! We now have the ability to easily install third-party packages.  
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
