@@ -500,10 +500,13 @@ Change Filter in the loadTest2:
 ```
 ## Importan RULES:
 
-1. Perfect match between COL model and MODEL table
+1. Perfect match between COL model in JqGrid and Database table Class definition
 2. The PRIMARY KEY constraint uniquely identifies each record in a database table. Every table must have one. Likely ("id"). ON COL model the primary field must have:  key:true
-3. Every Column in the table definition must have a default value. Null items allways brings exceptions at run time.
-
+3. In the Database table Class definition, every column must have a default value. Null items allways brings exceptions at run time.
+4. The primary key must set at controller's load and update methods. Example: (look 'id' value)
+```
+ return jqgridDataGrabber(Trackers, 'id', filter, kw).loadGrid()
+```
 
 
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
