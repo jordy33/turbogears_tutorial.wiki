@@ -71,6 +71,11 @@ with
 ```  
 sqlalchemy.url = mysql://myuser:mypassword@127.0.0.1/mydatabase
 ```  
+## NOTE: You must create the database with the following command inside mysql client:
+```
+create database mydatabase
+```
+
 Also change host and port
 ```  
 host = 0.0.0.0
