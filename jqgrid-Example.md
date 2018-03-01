@@ -58,3 +58,5 @@ In root.py add the following
 ```
 
 Run Server and test
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
