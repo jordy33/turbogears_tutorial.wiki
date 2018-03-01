@@ -60,16 +60,19 @@ install_requires = [
 ### The following command will install all the modules required in the project: 
 pip install -e .  
 
-```objc
 Modify the file development.ini (created within the project structure) and change:
+```  
 sqlalchemy.url = sqlite:///%(here)s/devdata.db
+```  
 with
+```  
 sqlalchemy.url = mysql://myuser:mypassword@127.0.0.1/mydatabase
-
+```  
 Also change host and port
+```  
 host = 0.0.0.0
 port = 80
-
+```  
 This will allow to be accessed in all networks on the port 80
 
 ```
