@@ -26,3 +26,5 @@ workon - used to activate a virtual environment. Will also list all existing vir
 deactivate - used to deactivate the currently active virtual environment. Note that workon will automatically deactivate the current environment before activating a new one.
 ```
 _Note: In order to start using the wrapper you must exit your terminal session and open again to gain access to the commands._
+
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
