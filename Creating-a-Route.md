@@ -65,7 +65,7 @@ Add weather.mak to templates folder:
         <H1>State of Mexico's Weather</H1>
         <p>Temperature: ${temperature} Celcius</p>
         <p>Pressure: ${pressure} Mb </p>
-        <p>Humisity: ${humidity} %</p>
+        <p>Humidity: ${humidity} %</p>
     </BODY>
 </HTML>
 ```
