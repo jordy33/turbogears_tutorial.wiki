@@ -214,7 +214,7 @@ for item in query.loans:
     print(item.due_date)
 ```
 ## Relation Many to Many
-```
+
 In systems analysis, a many-to-many relationship is a type of cardinality that refers to the relationship between two entities[1] A and B in which A may contain a parent instance for which there are many children in B and vice versa.
 
 For example, think of A as Authors, and B as Books. An Author can write several Books, and a Book can be written by several Authors.
@@ -222,5 +222,19 @@ For example, think of A as Authors, and B as Books. An Author can write several 
 In a relational database management system, such relationships are usually implemented by means of an associative table (also known as cross-reference table), say, AB with two one-to-many relationships A -> AB and B -> AB. In this case the logical primary key for AB is formed from the two foreign keys (i.e. copies of the primary keys of A and B).
 
 In web application frameworks such as CakePHP and Ruby on Rails, a many-to-many relationship between entity types represented by logical model database tables is sometimes referred to as a HasAndBelongsToMany (HABTM) relationship.
+
+Open auth.py in the model folder. Find the code bellow:
+```
+user_group_table = Table('tg_user_group', metadata,
+                         Column('user_id', Integer,
+                                ForeignKey('tg_user.user_id',
+                                           onupdate="CASCADE",
+                                           ondelete="CASCADE"),
+                                primary_key=True),
+                         Column('group_id', Integer,
+                                ForeignKey('tg_group.group_id',
+                                           onupdate="CASCADE",
+                                           ondelete="CASCADE"),
+                                primary_key=True))
 ```
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
