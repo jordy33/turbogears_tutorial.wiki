@@ -193,6 +193,7 @@ np.loans.append(nl)
 DBSession.add(nl)
 DBSession.add(np)
 DBSession.flush()
+transaction.commit()
 ```
 Add another loan to the same person
 ```
