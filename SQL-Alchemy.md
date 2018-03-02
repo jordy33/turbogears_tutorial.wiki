@@ -133,5 +133,73 @@ item=DBSession.query(Tracker).delete()
 DBSession.flush()
 transaction.commit()
 ```
+## Relation one to Many
+
 
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
+
+Go to mysql and drop database and create a new one
+Edit tables.py and change the tables with the following:
+
+```
+from sqlalchemy.orm import relation,backref,relationship
+from sqlalchemy import ForeignKey
+
+class PhoneBook(DeclarativeBase):
+    __tablename__ = 'phonebook'
+    id = Column(Integer, primary_key=True)
+    name = Column(Unicode(30))
+    birthday = Column(DateTime, default=datetime.now)
+    age = Column(Integer)
+    phone = Column(Unicode(20))
+    loans = relationship('Loans', backref='phonebook')
+
+class Loans(DeclarativeBase):
+    __tablename__ = 'loans'
+    id = Column(Integer, primary_key=True)
+    amount = Column(Numeric(8,2),default=0)
+    due_date = Column(DateTime, default=datetime.now)
+    phonebook_id = Column(Integer, ForeignKey('phonebook.id'))
+```
+
+create tables with:
+```
+gearbox setup-app -c production.ini
+```
+
+run shell
+```
+gearbox tgshell -c production.ini
+```
+Run the following commands
+```
+from myprojectname.model.tables import PhoneBook, Loans
+from myprojectname.model import DBSession
+import transaction
+import datetime
+
+nl=Loans()
+nl.amount=500
+nl.due_date=datetime.datetime.now()
+np=PhoneBook()
+np.name=u"Diego"
+np.birthday=datetime.datetime.now()
+np.age=18
+np.phone=u"525518686756"
+np.loans.append(nl)
+DBSession.add(nl)
+DBSession.add(np)
+DBSession.flush()
+```
+Add another loan to the same person
+```
+nl=Loans()
+nl.amount=700
+nl.due_date=datetime.datetime.now()
+query=DBSession.query(PhoneBook).filter_by(name=u"Diego").first()
+query.loans.append(nl)
+DBSession.add(nl)
+DBSession.flush() 
+transaction.commit()
+```
+
