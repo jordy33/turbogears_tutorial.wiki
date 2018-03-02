@@ -135,8 +135,11 @@ transaction.commit()
 ```
 ## Relation one to Many
 
+In systems analysis, a one-to-many relationship is a type of cardinality that refers to the relationship between two entities (see also entity–relationship model) A and B in which an element of A may be linked to many elements of B, but a member of B is linked to only one element of A. For instance, think of A as mothers, and B as children. A mother can have several children, but a child can have only one biological mother.
 
-[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
+In a relational database, a one-to-many relationship exists when one row in table A may be linked with many rows in table B, but one row in table B is linked to only one row in table A. It is important to note that a one-to-many relationship is not a property of the data, but rather of the relationship itself. A list of authors and their books may happen to describe books with only one author, in which case one row of the books table will refer to only one row of the authors table, but the relationship itself is not one-to-many, because books may have more than one author, forming a many-to-many relationship.
+
+The opposite of one-to-many is many-to-one.
 
 Go to mysql and drop database and create a new one
 Edit tables.py and change the tables with the following:
@@ -203,3 +206,4 @@ DBSession.flush()
 transaction.commit()
 ```
 
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
