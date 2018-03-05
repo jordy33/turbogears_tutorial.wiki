@@ -318,7 +318,7 @@ query.groups.remove(group_query)
 DBSession.flush()
 transaction.commit()
 ```
-This will add again Jorge to Codersselect * fr
+This will add again Jorge to Coders
 ```
 group_query=DBSession.query(Group).filter_by(group_name=u"Coders").first()
 query=DBSession.query(User).filter_by(user_name=u"Jorge").first()
