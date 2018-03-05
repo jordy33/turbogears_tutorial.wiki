@@ -237,8 +237,8 @@ user_group_table = Table('tg_user_group', metadata,
                                            ondelete="CASCADE"),
                                 primary_key=True))
 ```
-The SQLalchemy "Table" will create an associative table that will describe how the groups and users are related.
-Go to my SQL and see the table
+The SQLalchemy "Table" will create an associative table that will describe how the groups and users are related. In this case the relation is many users are related to many groups. Many to Many.
+Go to my SQL and see the associative table:
 ```
 mysql> desc tg_user_group;
 +----------+---------+------+-----+---------+-------+
@@ -254,10 +254,63 @@ mysql> select * from tg_user_group;
 +---------+----------+
 |       1 |        1 |
 +---------+----------+
+Here user with id 1 is related to group id 1
 1 row in set (0.00 sec)
 ```
+Enter in TG Shell:  
+  
+gearbox tgshell -c production.ini  
+```
+from myprojectname.model.auth import User,Group
+from myprojectname.model import DBSession
+import transaction
+```
+Lets add one group and user.
 
 ```
+newitem=Group()
+
+newitem.group_name=u"Coders"
+newitem.display_name=u"Python Coders"  
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+group_query=DBSession.query(Group).filter_by(group_name=u"Coders").first()
+print(unicode(group_query))
+
+newitem=User()  
+newitem.user_name=u"Jorge"  
+newitem.email_address=u"jorgemacias@hotmail.com"
+newitem.display_name=u"Jorge Macias"  
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+query=DBSession.query(User).filter_by(user_name=u"Jorge").first()
+query._set_password("1234")
+print(query._get_password())
+print(query.validate_password("1234"))
+print(unicode(query))
+print(repr(query))
+print(query.by_email_address)
+```
+The code below will add user "Jorge" to group "Coders"
+```
+query.groups.append(group_query)
+DBSession.flush() 
+transaction.commit()
+```
+See in my sql the asssociative table:
+```
+mysql> select * from tg_user_group;
++---------+----------+
+| user_id | group_id |
++---------+----------+
+|       1 |        1 |
+|       3 |        2 |
++---------+----------+
+2 rows in set (0.00 sec)
 ```
 
 ```
