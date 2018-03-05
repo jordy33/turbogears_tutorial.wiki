@@ -312,13 +312,69 @@ mysql> select * from tg_user_group;
 +---------+----------+
 2 rows in set (0.00 sec)
 ```
+Remove Jorge from Coders
+```
+group_query=DBSession.query(Group).filter_by(group_name=u"Coders").first()
+query=DBSession.query(User).filter_by(user_name=u"Jorge").first()
+query.groups.remove(group_query)
+DBSession.flush()
+transaction.commit()
+```
+This will add again Jorge to Codersselect * fr
+```
+group_query=DBSession.query(Group).filter_by(group_name=u"Coders").first()
+query=DBSession.query(User).filter_by(user_name=u"Jorge").first()
+query.groups.append(group_query)
+DBSession.flush()
+transaction.commit()
+```
+Add Jorge to managers
+```
+group_query=DBSession.query(Group).filter_by(group_name=u"managers").first()
+query=DBSession.query(User).filter_by(user_name=u"Jorge").first()
+query.groups.append(group_query)
+DBSession.flush()
+transaction.commit()
+```
+
+Go to Mysql and see associative table
+```
+mysql> select * from tg_user_group;
++---------+----------+
+| user_id | group_id |
++---------+----------+
+|       1 |        1 |
+|       3 |        1 |
+|       3 |        2 |
++---------+----------+
+3 rows in set (0.00 sec)
+```
 
 ```
+query=DBSession.query(User).filter_by(user_name=u"Jorge").first()
+for item in query.groups:
+    print(item.group_name)
 ```
-
+Lets add Maria to Coders group:
 ```
+newitem=User()  
+newitem.user_name=u"Maria"  
+newitem.email_address=u"maria@hotmail.com"
+newitem.display_name=u"Maria Lacayo"  
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+group_query=DBSession.query(Group).filter_by(group_name=u"Coders").first()
+query=DBSession.query(User).filter_by(user_name=u"Maria").first()
+query.groups.append(group_query)
+DBSession.flush()
+transaction.commit()
 ```
-
-
-
+Lets print all users from Coders group:
+```
+group_query=DBSession.query(Group).filter_by(group_name=u"Coders").first()
+for item in group_query.users:
+    print(item.user_name)
+```
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
