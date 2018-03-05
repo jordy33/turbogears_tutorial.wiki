@@ -237,4 +237,35 @@ user_group_table = Table('tg_user_group', metadata,
                                            ondelete="CASCADE"),
                                 primary_key=True))
 ```
+The SQLalchemy "Table" will create an associative table that will describe how the groups and users are related.
+Go to my SQL and see the table
+```
+mysql> desc tg_user_group;
++----------+---------+------+-----+---------+-------+
+| Field    | Type    | Null | Key | Default | Extra |
++----------+---------+------+-----+---------+-------+
+| user_id  | int(11) | NO   | PRI | NULL    |       |
+| group_id | int(11) | NO   | PRI | NULL    |       |
++----------+---------+------+-----+---------+-------+
+2 rows in set (0.01 sec)
+mysql> select * from tg_user_group;
++---------+----------+
+| user_id | group_id |
++---------+----------+
+|       1 |        1 |
++---------+----------+
+1 row in set (0.00 sec)
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+
+
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
