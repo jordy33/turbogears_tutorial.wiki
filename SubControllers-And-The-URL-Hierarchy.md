@@ -5,7 +5,7 @@ TurboGears provides for this by traversing the object hierarchy, to find a metho
 To make a sub-controller, all you need to do is make your sub-controller inherit from the object class.
 
 Create a folder inside templates and name it statistics.
-Inside the statistics folder create _/_/.init_/_/.py and insert the following:
+Inside the statistics folder create \_\_.init\_\_.py and insert the following:
 
 ```
 # -*- coding: utf-8 -*-
