@@ -83,7 +83,7 @@ __all__ = ['statisticsController']
 
 
 class StatisticsController(BaseController):
-    @expose('myprojectname.templates.statistics.pupulation')
+    @expose('myprojectname.templates.statistics.population')
     def population(self):
         return dict()
 ```
