@@ -14,3 +14,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 10. JqGrid CRUD [[all](https://github.com/jordy33/turbogears_tutorial/wiki/jqgrid-basic-CRUD)]
 11. JqGrid PhoneBook with CRUD [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-CRUD)]
 12. JqGrid with pop-up window [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-with-window)]
+13. SubControllers And The URL Hierarchy [[all](https://github.com/jordy33/turbogears_tutorial/wiki/JQgrid-with-window)]
