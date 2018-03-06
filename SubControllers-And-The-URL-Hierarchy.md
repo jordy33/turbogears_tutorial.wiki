@@ -99,3 +99,7 @@ Bellow insert the following code
 ```
 statistics = StatisticsController()
 ```
+Test the code:
+```
+http://localhost:8080/statistics/population
+```
