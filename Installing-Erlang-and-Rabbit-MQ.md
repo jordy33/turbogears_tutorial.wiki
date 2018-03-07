@@ -68,7 +68,7 @@ rabbitmq-plugins enable rabbitmq_management
 
 Create user:
 ```
-rabbitmqctl add_user dwim gpscontrol
+rabbitmqctl add_user dwim gpscontrol1
 rabbitmqctl set_user_tags dwim administrator
 rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
 ```
@@ -76,4 +76,19 @@ rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
 To enter admin
 ```
 http://test.dwim.mx:15672/
+```
+
+Remove mosquitto
+```
+sudo apt-get remove mosquitto mosquitto-clients
+```
+Install mqtt
+```
+rabbitmq-plugins enable rabbitmq_mqtt
+```
+Instaling web mqtt
+```
+rabbitmq-plugins enable rabbitmq_web_mqtt
+```
+```
 ```
