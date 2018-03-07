@@ -65,3 +65,15 @@ Installing Management plugin
 ```
 rabbitmq-plugins enable rabbitmq_management
 ```
+
+Create user:
+```
+rabbitmqctl add_user dwim gpscontrol
+rabbitmqctl set_user_tags dwim administrator
+rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
+```
+
+To enter admin
+```
+http://test.dwim.mx:15672/
+```
