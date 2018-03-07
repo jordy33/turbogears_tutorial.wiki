@@ -60,3 +60,8 @@ and look for line that looks like that:
 ```
 {rabbit,"RabbitMQ","2.6.1"},
 ```
+
+Installing Management plugin
+```
+rabbitmq-plugins enable rabbitmq_management
+```
