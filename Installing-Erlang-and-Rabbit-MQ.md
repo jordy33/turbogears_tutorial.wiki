@@ -1,0 +1,62 @@
+Add one of the following lines to your /etc/apt/sources.list (according to your distribution):
+```
+deb https://packages.erlang-solutions.com/ubuntu xenial contrib
+```
+
+To verify which distribution you are running, run "lsb_release -c" in console.
+
+Next, add the Erlang Solutions public key for "apt-secure" using following commands:
+```
+wget https://packages.erlang-solutions.com/ubuntu/erlang_solutions.asc
+sudo apt-key add erlang_solutions.asc
+```
+2. Installing Erlang
+Refresh the repository cache and install either the "erlang" package:
+```
+sudo apt-get update
+sudo apt-get install erlang
+```
+Erlang version
+```
+erl -eval 'erlang:display(erlang:system_info(otp_release)), halt().'  -noshell
+```
+
+Installing Rabbit MQ
+```
+echo "deb https://dl.bintray.com/rabbitmq/debian xenial main" | sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list
+```
+Add Public Key
+```
+wget -O- https://dl.bintray.com/rabbitmq/Keys/rabbitmq-release-signing-key.asc |
+     sudo apt-key add -
+```
+Update package
+```
+sudo apt-get update
+```
+Install Server
+```
+sudo apt-get install rabbitmq-server
+```
+Start server
+```
+rabbitmq-server start
+```
+Check status
+```
+rabbitmqctl status
+```
+Managing the Broker
+To stop the server or check its status, etc., you can use package-specific scripts (e.g. the service tool) or invoke rabbitmqctl (as an administrator). It should be available on the path. All rabbitmqctl commands will report the node absence if no broker is running.
+
+Invoke ```rabbitmqctl stop``` to stop the server.
+Invoke ```rabbitmqctl status``` to check whether it is running.
+
+Rabbit version
+```
+sudo rabbitmqctl status
+```
+and look for line that looks like that:
+```
+{rabbit,"RabbitMQ","2.6.1"},
+```
