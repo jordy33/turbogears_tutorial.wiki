@@ -1,3 +1,17 @@
+### Making your code international
+Whenever you write a message that has to displayed you must let TurboGears know that it has to be translated.
+
+Even though TurboGears is able to automatically detect content inside tags and mark them for translation all the strings inside controllers must be explicitly marked as translated.
+
+This can be achieved with the tg.i18n.ugettext() and tg.i18n.lazy_ugettext() calls which are usually imported with _ and l_ names:
+```
+from tg.i18n import ugettext as _
+
+class RootController(BaseController):
+    @expose('myproj.templates.index')
+    def index(self):
+        return dict(msg=_('Hello World'))
+```
 ### Commands
 
 To fresh start a translation, you could use the following command to handle your locales:  
