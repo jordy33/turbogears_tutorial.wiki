@@ -14,7 +14,7 @@ A common neologism in the Python community is pythonic, which can have a wide ra
 9. Table Fields,Class variables and methods should use representative names. Avoid to use letter names like: a,b,c,d,flag,myvar,thevariable,zz,counter. The variable,method or field must represent the use or function like: totalNumberOfViews, alarmCounter, userName.
 10. Avoid to use ifs ifs ifs. Instead create a dictionary with classes. example:
 ```
-selector = {"everyday" : EveryDayClass(), "today" : TodayClass(), "sunday" : SundayClass() }
+selector = {"everyday" : EveryDayClass(), "monday" : MondayClass(), "sunday" : SundayClass() }
 toDo=selector[passedValue]
 toDo.run()
 ```
