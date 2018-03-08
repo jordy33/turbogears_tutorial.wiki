@@ -1,9 +1,10 @@
+First you have verify which distribution you are running, run "lsb_release -c" in console.
+For ubuntu 16.04 is xenial.
+
 Add one of the following lines to your /etc/apt/sources.list (according to your distribution):
 ```
 deb https://packages.erlang-solutions.com/ubuntu xenial contrib
 ```
-
-To verify which distribution you are running, run "lsb_release -c" in console.
 
 Next, add the Erlang Solutions public key for "apt-secure" using following commands:
 ```
@@ -21,7 +22,7 @@ Erlang version
 erl -eval 'erlang:display(erlang:system_info(otp_release)), halt().'  -noshell
 ```
 
-Installing Rabbit MQ
+Installing Rabbit MQ Ubuntu 16.04
 ```
 echo "deb https://dl.bintray.com/rabbitmq/debian xenial main" | sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list
 ```
@@ -78,7 +79,7 @@ To enter admin
 http://test.dwim.mx:15672/
 ```
 
-Remove mosquitto
+Remove mosquitto if you have previously installed
 ```
 sudo apt-get remove mosquitto mosquitto-clients
 ```
