@@ -18,7 +18,7 @@ To fresh start a translation, you could use the following command to handle your
 
 ### init_catalog
 Extract all the translatable strings from your project’s files by using the following command:  
-(only one)
+(only one time)
 ```
 python setup.py extract_messages
 ```
