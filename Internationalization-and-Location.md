@@ -1,7 +1,7 @@
 ### Commands
-```
-To fresh start a translation, you could use the following command to handle your locales:
-```
+
+To fresh start a translation, you could use the following command to handle your locales:  
+
 ### init_catalog
 
 You can extract all messages from the project with the following command:
