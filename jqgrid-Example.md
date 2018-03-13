@@ -137,7 +137,9 @@ add to root.py
         return dict()
 
     @expose('json')
-    def loadjqgridtelefonica(self):
+    def loadjqgridtelefonica(self,**kw)):
+        for x,y in kw.iteritems():
+            print("{} {}".format(x,y))
         totalPages=1
         selectedpage=1
         records=[]
