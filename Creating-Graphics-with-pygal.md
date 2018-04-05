@@ -1,5 +1,6 @@
-Pygal Install
-Open file setup.py and add to install_requires with paygal:
+### PYGAL Install  
+
+Open file setup.py and modify install_requires with the following code:
 
 ```
 install_requires = [
