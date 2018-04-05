@@ -87,3 +87,8 @@ http://localhost:8080/graph1
 http://localhost:8080/graph2
 http://localhost:8080/graph3
 ```
+
+
+[Documentation](http://pygal.org/en/stable/)
+
+```
