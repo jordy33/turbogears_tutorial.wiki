@@ -41,7 +41,7 @@ Learning TurboGears 2.3: Quick guide to the Quickstart pages.
           <h2>Graph ${item} Example</h2>
         </div>
 	  <div class="container" align="left">
-			<embed type="image/svg+xml" src=${graph_data} style='max-width:350px'/>
+	  <embed type="image/svg+xml" src=${graph_data} style='max-width:350px'/>
 	  </div>
       </div>
     </div>
