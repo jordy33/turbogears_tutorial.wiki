@@ -89,6 +89,4 @@ http://localhost:8080/graph3
 ```
 
 
-[Documentation](http://pygal.org/en/stable/)
-
-```
+Click [here](http://pygal.org/en/stable/) for pygal manual
