@@ -2,7 +2,28 @@ Date and time usually are are managed in UTC time, but How to render this date/t
 Well we must use python arrow library
 
 Click [here](https://arrow.readthedocs.io/en/latest/) to check library.  
+Open file setup.py and modify install_requires with the following code:
 
+```
+install_requires = [
+    "TurboGears2 >= 2.3.11",
+    "Beaker >= 1.8.0",
+    "Kajiki >= 0.6.3",
+    "Mako",
+    "zope.sqlalchemy >= 0.4",
+    "sqlalchemy",
+    "alembic",
+    "repoze.who",
+    "tw2.forms",
+    "tgext.admin >= 0.6.1",
+    "WebHelpers2",
+    "transaction <= 2.0.2",
+    "requests",
+    "pygal",
+    "tzlocal",
+    "arrow"
+]
+```
 Create the file dateformat.mak in templates folder with the following code:
 ```
 <%inherit file="local:templates.master"/>
