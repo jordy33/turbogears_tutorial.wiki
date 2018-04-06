@@ -42,10 +42,12 @@ function dateFmatter ( cellvalue)
 </div>
 ```
 In root.py add the following code
+at top:
 ```
 from datetime import datetime
-
-
+```
+at bottom:
+```
     @expose('myprojectname.templates.dateformat')
     def dateformat(self):
 
