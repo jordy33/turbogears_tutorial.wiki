@@ -43,6 +43,9 @@ function dateFmatter ( cellvalue)
 ```
 In root.py add the following code
 ```
+from datetime import datetime
+
+
     @expose('myprojectname.templates.dateformat')
     def dateformat(self):
 
