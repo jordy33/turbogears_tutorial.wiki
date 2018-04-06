@@ -19,3 +19,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 15. Internationalization and Location [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Internationalization-and-Location)]
 16. Rabbit MQ (AMQP/MQTT/STOMP) [[linux](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-Rabbit-MQ)]  
 17. Graphs [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-Graphics-with-pygal)]
+18. Maps [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Maps)]
