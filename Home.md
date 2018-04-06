@@ -20,3 +20,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 16. Rabbit MQ (AMQP/MQTT/STOMP) [[linux](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-Rabbit-MQ)]  
 17. Graphs [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-Graphics-with-pygal)]
 18. Maps [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Maps)]
+19. Rendering time in local zone (javascript) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Parse-and-display-dates-and-time-in-any-timezone)]
