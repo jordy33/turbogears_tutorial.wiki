@@ -24,6 +24,15 @@ install_requires = [
     "arrow"
 ]
 ```
+Activate the virtual environment and reinstall imports
+
+```
+cd ~  
+cd myprojectenv
+workon myprojectenv  
+pip install -e .
+```
+
 Create the file dateformat.mak in templates folder with the following code:
 ```
 <%inherit file="local:templates.master"/>
