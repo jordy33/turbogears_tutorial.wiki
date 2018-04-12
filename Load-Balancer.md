@@ -55,7 +55,7 @@ listen stats
   stats  hide-version
   stats  realm Haproxy\ Statistics
   stats  uri /
-  stats  auth admin:GPSc0ntr0l1
+  stats  auth admin:admin
 
 ###########################################
 #
