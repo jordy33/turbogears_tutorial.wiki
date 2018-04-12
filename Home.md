@@ -22,3 +22,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 18. Maps [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Maps)]
 19. Rendering time in local zone (javascript) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Parse-and-display-dates-and-time-in-any-timezone.)]
 20. Rendering time in local zone (python) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Parsing-date-and-time-with-Arrow)]
+21. Load Balancer [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Load-Balancer)]
