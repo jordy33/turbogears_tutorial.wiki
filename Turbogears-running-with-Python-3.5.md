@@ -10,7 +10,7 @@ sudo pip uninstall virtualenvwrapper
 cd ~
 curl 'https://bootstrap.pypa.io/get-pip.py' > get-pip.py
 sudo python get-pip.py
-vim ~/.bash_rc
+vim ~/.bash_profile
 ```
 At the end of the file insert the following:
 ```
