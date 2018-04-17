@@ -17,7 +17,14 @@ At the end of the file insert the following:
 export p3=`which python3`
 ```
 Exit teminal and open new terminal
-Create new virtual env with python 3
+Install virtualenv
+```
+sudo pip install virtualenv
+sudo pip install virtualenvwrapper
+```
+
+Test how to create a new virtual environment with python 3 (the new library is mysqlclient)
+Check that MySQL-python now is not present. MySQL-python will only run with python 2 (with python3 is discarded)
 ```
 mkvirtualenv --python=$p3 
 pip install tg.devtools mysqlclient 
