@@ -1,4 +1,4 @@
-Mac Install Python3 (version 3.5.4)
+Mac Install Python3 (version 3.5.2)
 
 [Download here](https://www.python.org/downloads/mac-osx/)
 
