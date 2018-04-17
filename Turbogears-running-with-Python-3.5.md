@@ -30,7 +30,7 @@ Exit terminal and open a new one.
 Test how to create a new virtual environment with python 3 (the new library is mysqlclient)
 Check that MySQL-python is not required. MySQL-python will only run with python 2 (with python3 is discarded)
 ```
-mkvirtualenv --no-site-packages --python=$p3 
+mkvirtualenv --no-site-packages --python=$p3 myproyenv
 pip install tg.devtools mysqlclient 
 pip uninstall webob
 pip install webob==1.7.4
