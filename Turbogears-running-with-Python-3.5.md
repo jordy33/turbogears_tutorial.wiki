@@ -14,7 +14,7 @@ vim ~/.bash_profile
 ```
 At the end of the file insert the following:
 ```
-export p3=/Library/Frameworks/Python.framework/Versions/3.5/bin/export export p3==`which python`
+export p3==`which python`
 ```
 Exit teminal and open new terminal
 Create new virtual env with python 3
