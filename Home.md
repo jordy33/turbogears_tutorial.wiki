@@ -23,4 +23,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 19. Rendering time in local zone (javascript) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Parse-and-display-dates-and-time-in-any-timezone.)]
 20. Rendering time in local zone (python) [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Parsing-date-and-time-with-Arrow)]
 21. Load Balancer [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Load-Balancer)]
-22. Turbogears running with python 3.5 ([mac os](https://github.com/jordy33/turbogears_tutorial/wiki/Turbogears-running-with-Python-3.5)]
+22. Turbogears running with python 3.5 ([Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Turbogears-running-with-Python-3.5)]
