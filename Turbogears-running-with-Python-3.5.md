@@ -32,4 +32,6 @@ Check that MySQL-python is not required. MySQL-python will only run with python 
 ```
 mkvirtualenv --no-site-packages --python=$p3 
 pip install tg.devtools mysqlclient 
+pip uninstall webob
+pip install webob==1.7.4
 ```
