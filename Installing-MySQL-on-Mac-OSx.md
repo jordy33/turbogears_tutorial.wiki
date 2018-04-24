@@ -1,4 +1,6 @@
 ## Download and Install MySQL:
+Version: MySQL Community Server 5.7.22
+(look for previous versions)
 
 http://dev.mysql.com/downloads/mysql/
 
