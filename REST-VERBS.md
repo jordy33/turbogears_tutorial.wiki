@@ -54,8 +54,13 @@ Will Reply
 For the other verbs use soap UI
 
 Create new project:
+
 ![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/newproject.png?raw=true)
+
 Do a Post:
+
 ![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/postexample.png?raw=true)
+
 Check output:
+
 ![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/postoutput.png?raw=true)
