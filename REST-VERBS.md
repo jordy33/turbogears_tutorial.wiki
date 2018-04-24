@@ -1,6 +1,7 @@
 ### Rest Verbs
 
-Download SOAP UI from [here](https://www.soapui.org/downloads/soapui.html)
+Download SOAP UI from [here](https://www.soapui.org/downloads/soapui.html) and install
+It will be used for testing the verbs PUT,POST,DELETE
 
 In Controllers folder add pets.py then add the following:
 ```
