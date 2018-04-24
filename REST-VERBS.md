@@ -53,4 +53,4 @@ Will Reply
 ```
 For the other verbs use soap UI
 
-![](/images/newproject.png?raw=true)
+![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/newproject.png?raw=true)
