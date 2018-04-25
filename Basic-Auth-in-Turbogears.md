@@ -209,9 +209,7 @@ print r.json()
 {u'breed': u'Dog', u'name': u'Boony'}
 ```
 You can provide in every controller Basic auth just add:
-By ex. (root.py)
-```
-at the top of root.py insert:
+By ex. (root.py) at the top of root.py insert:
 ```
 from tg.decorators import expose
 
