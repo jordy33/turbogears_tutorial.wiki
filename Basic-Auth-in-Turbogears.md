@@ -207,3 +207,24 @@ print (r)
 print r.json()
 {u'breed': u'Dog', u'name': u'Boony'}
 ```
+You can provide in every controller Basic auth just add:
+By ex. (root.py)
+```
+at the top of root.py insert:
+```
+from tg.decorators import expose
+
+try:
+    from tg.predicates import in_group
+except ImportError:
+    from repoze.what.predicates import in_group
+
+try:
+    from tg.configuration import milestones
+except ImportError:
+    milestones = None
+```
+Inside the RootController add the following
+```
+allow_only = in_group('managers')
+```
