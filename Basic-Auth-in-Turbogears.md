@@ -199,7 +199,7 @@ print r.text
  </body>
 </html>
 ```
-Now check with credentials the following code:
+Now check with credentials, using the following code:
 ```
 import
 r=requests.get("http://localhost:8080/pets", auth=("manager", "managepass"))
