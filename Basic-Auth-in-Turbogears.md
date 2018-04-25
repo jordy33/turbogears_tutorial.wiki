@@ -227,3 +227,4 @@ Inside the RootController add the following
 ```
 allow_only = in_group('managers')
 ```
+Now you can remove login routes from the root controller.
