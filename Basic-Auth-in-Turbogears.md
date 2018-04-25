@@ -181,3 +181,29 @@ http://localhost:8080/pets
 ```
 Result
 ![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/secure.png?raw=true)
+Try in the console:
+```
+import requests
+r=requests.get("http://localhost:8080/pets")
+print(r)
+<Response [401]>
+print r.text
+<html>
+ <head>
+  <title>401 Unauthorized</title>
+ </head>
+ <body>
+  <h1>401 Unauthorized</h1>
+  This server could not verify that you are authorized to access the document you requested. Either you supplied the wrong credentials (e.g., bad password), or your browser does not understand how to supply the credentials required.<br /><br />
+ </body>
+</html>
+```
+Now check with credentials the following code:
+```
+import
+r=requests.get("http://localhost:8080/pets", auth=("manager", "managepass"))
+print (r)
+<Response [200]>
+print r.json()
+{u'breed': u'Dog', u'name': u'Boony'}
+```
