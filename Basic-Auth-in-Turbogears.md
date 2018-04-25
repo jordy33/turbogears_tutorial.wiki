@@ -174,14 +174,15 @@ class PetsController(RestController):
         print("DELETE Name: {} Breed: {}".format(name,breed))
         return dict(name=name,breed=breed)
 ```
-You can check another authentication [here](http://turbogears.readthedocs.io/en/rtfd2.2.2/main/Auth/Authorization.html)
+You can check another authentication [here](http://turbogears.readthedocs.io/en/rtfd2.2.2/main/Auth/Authorization.html)  
+
 Test the code:
 ```
 http://localhost:8080/pets
 ```
-Result
+### Result
 ![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/secure.png?raw=true)
-Try in the console:
+Try in the Pycharm console or the python REPL:
 ```
 import requests
 r=requests.get("http://localhost:8080/pets")
