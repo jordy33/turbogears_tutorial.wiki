@@ -227,4 +227,9 @@ Inside the RootController add the following
 ```
 allow_only = in_group('managers')
 ```
-Now you can remove login routes from the root controller.
+As the whole authentication is now performed through BasicAuth the login form is now unused, so probably want to remove the login form related urls which are now unused:
+```
+/login
+/post_login
+/post_logout
+```
