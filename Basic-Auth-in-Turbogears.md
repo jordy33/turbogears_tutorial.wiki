@@ -139,22 +139,13 @@ Edit pets.py controller and sustitute with the following
 """The base Controller API."""
 from tg import RestController
 from tg.decorators import expose
-
-try:
-    from tg.predicates import in_group
-except ImportError:
-    from repoze.what.predicates import in_group
-
-try:
-    from tg.configuration import milestones
-except ImportError:
-    milestones = None
+from tg import predicates
 
 __all__ = ['PetsController']
 
 
 class PetsController(RestController):
-    allow_only = in_group('managers')
+    allow_only = predicates.not_anonymous()
     @expose('json')
     def get_all(self):
         return dict(name='Boony',breed='Dog')
@@ -211,25 +202,196 @@ print r.json()
 You can provide in every controller Basic auth just add:
 By ex. (root.py) at the top of root.py insert:
 ```
-from tg.decorators import expose
+from tg import predicates
 
-try:
-    from tg.predicates import in_group
-except ImportError:
-    from repoze.what.predicates import in_group
-
-try:
-    from tg.configuration import milestones
-except ImportError:
-    milestones = None
 ```
 Inside the RootController add the following
 ```
-allow_only = in_group('managers')
+allow_only = predicates.not_anonymous()
 ```
 As the whole authentication is now performed through BasicAuth the login form is now unused, so probably want to remove the login form related urls which are now unused:
 ```
 /login
 /post_login
 /post_logout
+```
+Update master.mak
+```
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBWs-R7lvNo7pooz56iQOqrfQXq0BbIfgo"
+async defer></script>
+    ${self.meta()}
+    <title>${self.title()}</title>
+
+    <link rel="stylesheet" type="text/css" media="screen" href="${tg.url('/css/bootstrap.min.css')}" />
+    <link rel="stylesheet" type="text/css" media="screen" href="${tg.url('/css/style.css')}" />
+    <script src="http://code.jquery.com/jquery.js"></script>
+    <script src="${tg.url('/javascript/bootstrap.min.js')}"></script>
+    <!-- Global JavaScript -->
+    <script type="text/javascript">
+    function shake(){
+        alert('Shake');
+    }
+
+    function shrink(){
+        alert('Shrink');
+    }
+    function logout() {
+
+	// To invalidate a basic auth login:
+	//
+	// 	1. Call this logout function.
+	//	2. It makes a GET request to an URL with false Basic Auth credentials
+	//	3. The URL returns a 401 Unauthorized
+	// 	4. Forward to some "you-are-logged-out"-page
+	// 	5. Done, the Basic Auth header is invalid now
+    var i = document.childNodes.length - 1;
+    while (i >= 0) {
+      console.log(document.childNodes[i]);
+      document.removeChild(document.childNodes[i--]);
+    }
+	jQuery.ajax({
+            type: "GET",
+            url: "/",
+            async: false,
+            username: "logmeout",
+            password: "123456",
+            headers: { "Authorization": "Basic xxx" }
+	})
+	.done(function(){
+	    // If we don't get an error, we actually got an error as we expect an 401!
+	})
+	.fail(function(){
+	    // We expect to get an 401 Unauthorized error! In this case we are successfully
+            // logged out and we redirect the user.
+	    window.location = "/";
+    });
+
+    return false;
+}
+    </script>
+    ${self.head_content()}
+</head>
+
+% if tg.auth_stack_enabled:
+  % if not request.identity:
+       <meta http-equiv="refresh" content="0; url=${tg.url('/login')}" />
+
+  % else:
+        <body class="${self.body_class()}">
+          ${self.main_menu()}
+          ${self.footer()}
+        <!-- Insert nice scrool -->
+          ${self.bottom_scripts()}
+  % endif
+% endif
+
+<%def name="meta()">
+  <meta charset="${response.charset}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</%def>
+
+<%def name="title()">  </%def>
+
+<%def name="head_content()"></%def>
+
+<%def name="body_class()"></%def>
+
+<%def name="main_menu()">
+  <!-- Navbar -->
+  <nav class="navbar navbar-default">
+    <div class="navbar-header">
+
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-content">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="${tg.url('/')}">
+        <p>User:${request.identity['repoze.who.userid']}</p>
+      </a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="navbar-content">
+      <ul class="nav navbar-nav">
+        <li class="${('', 'active')[page=='index']}"><a href="${tg.url('/')}">Welcome</a></li>
+        <li class="${('', 'active')[page=='about']}"><a href="${tg.url('/about')}">About</a></li>
+        <li class="${('', 'active')[page=='data']}"><a href="${tg.url('/data')}">Serving Data</a></li>
+        <li class="${('', 'active')[page=='environ']}"><a href="${tg.url('/environ')}">WSGI Environment</a></li>
+         %if request.identity['repoze.who.userid']=='manager':
+              <li class="${('', 'active')[page=='admin']}"><a href="${tg.url('/admin')}">ADMIN</a></li>
+         % endif
+      </ul>
+
+    % if tg.auth_stack_enabled:
+      <ul class="nav navbar-nav navbar-right">
+      % if request.identity:
+        <li><a href="#" onclick=logout();>Logout</a></li>
+      % endif
+      </ul>
+    % endif
+    </div>
+  </nav>
+  ${self.content_wrapper()}
+</%def>
+
+</html>
+
+
+
+
+<%def name="content_wrapper()">
+  <%
+    flash=tg.flash_obj.render('flash', use_js=False)
+  %>
+  % if flash:
+      <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+              ${flash | n}
+        </div>
+      </div>
+  % endif
+  ${self.body()}
+</%def>
+
+<%def name="footer()">
+  <footer class="footer hidden-xs hidden-sm">
+    <a class="pull-right" href="http://www.turbogears.org"><img style="vertical-align:middle;" src="${tg.url('/img/under_the_hood_blue.png')}" alt="TurboGears 2" /></a>
+    <p>Copyright &copy; ${getattr(tmpl_context, 'project_name', 'TurboGears2')} ${h.current_year()}</p>
+  </footer>
+</%def>
+
+<%def name="bottom_scripts()">
+
+ <script>
+ </script>
+</%def>
+
+```
+Update auth.py def _set_password with the following:
+```
+    def _set_password(self, password):
+        """Hash ``password`` on the fly and store its hashed version."""
+        self._password = self._hash_password(password)
+        print("User NAME:{}".format(self.user_name))
+        with open('passwd_file') as fin:
+            file_str = fin.read()
+        startPosition=file_str.find(self.user_name+':')
+        print("Start position:{}".format(startPosition))
+        if startPosition>-1:
+            endPosition=file_str.index('\n',19)
+            print("End position:{}".format(endPosition))
+            keyword=file_str[startPosition:endPosition+1]
+            file_str = file_str.replace(keyword, '')
+            print("Contents:{}".format(repr(file_str)))
+        file_str= file_str + self.user_name+':'+password+'\n'
+        with open('passwd_file', "w") as f:
+            f.write(file_str)
+```
+Try basic authentication
+```
+http://localhost:8080
 ```
