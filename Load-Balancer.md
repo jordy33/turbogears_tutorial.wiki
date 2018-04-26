@@ -142,4 +142,4 @@ sudo service haproxy restart
 sudo service haproxy reload
 ```
 
-More info about cross-origin resource sharing ([here](https://enable-cors.org/index.html)
+More info about cross-origin resource sharing [here](https://enable-cors.org/index.html)
