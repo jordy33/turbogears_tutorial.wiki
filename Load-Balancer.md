@@ -114,6 +114,8 @@ backend earth
   http-check      expect rstring ^UP$
   default-server  inter 3s fall 3 rise 2
   server          earth1 127.0.0.1:8082 check
+  rspadd Access-Control-Allow-Origin:\ *
+  rspadd Access-Control-Max-Age:\ 31536000
 
 backend pluto
   balance         roundrobin
@@ -121,6 +123,8 @@ backend pluto
   http-check      expect rstring ^UP$
   default-server  inter 3s fall 3 rise 2
   server          pluto1 127.0.0.1:8084 check
+  rspadd Access-Control-Allow-Origin:\ *
+  rspadd Access-Control-Max-Age:\ 31536000
 
 backend mercury
   balance         roundrobin
@@ -129,6 +133,8 @@ backend mercury
   default-server  inter 3s fall 3 rise 2
   server          mercury1 127.0.0.1:8086 check
   server          mercury2 127.0.0.1:8087 check
+  rspadd Access-Control-Allow-Origin:\ *
+  rspadd Access-Control-Max-Age:\ 31536000
 ```
 To run 
 ```
