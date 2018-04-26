@@ -395,3 +395,105 @@ Try basic authentication
 ```
 http://localhost:8080
 ```
+Iframe:
+```
+<%inherit file="local:templates.master"/>
+
+<%def name="title()">
+Learning TurboGears 2.3: Quick guide to the Quickstart pages.
+</%def>
+<%def name="head_content()">
+<script>
+    var iframeURL = 'https://mercury.dudewhereismy.mx/validate/telefonica';
+    var iframeID = 'MyIFrame';
+
+    function loadIframe(){
+        //pre-authenticate
+        var req = new XMLHttpRequest();
+        req.open("POST",this.iframeURL, false, "manager", "managepass"); //use POST to safely send combination
+        req.send(null); //here you can pass extra parameters through
+
+        //setiFrame's SRC attribute
+        var iFrameWin = document.getElementById(this.iframeID);
+        iFrameWin.src = this.iframeURL + "?extraParameters=true";
+    }
+
+function two() {
+    var username = 'manager';
+    var password = 'managepass';
+
+    function make_base_auth(user, password) {
+        var tok = user + ':' + password;
+        var hash = btoa(tok);
+        return "Basic " + hash;
+    }
+
+    $.ajax
+    ({
+        type: "GET",
+        crossDomain: true,
+        url: "https://mercury.dudewhereismy.mx/validate/telefonica",
+        dataType: 'html',
+        async: false,
+        data: '{}',
+        beforeSend: function (xhr) {
+    xhr.setRequestHeader ("Authorization", "Basic " + btoa(username + ":" + password));
+},
+        success: function (data) {
+            loadIframe();
+        },
+
+    });
+
+}
+function getjson() {
+    var username = 'manager';
+    var password = 'managepass';
+
+    function make_base_auth(user, password) {
+        var tok = user + ':' + password;
+        var hash = btoa(tok);
+        return "Basic " + hash;
+    }
+
+    $.ajax
+    ({
+        type: "GET",
+        crossDomain: true,
+        url: "https://mercury.dudewhereismy.mx/pets",
+        dataType: 'json',
+        async: false,
+        data: '{}',
+        beforeSend: function (xhr) {
+    xhr.setRequestHeader ("Authorization", "Basic " + btoa(username + ":" + password));
+},
+        success: function (data) {
+            alert(JSON.stringify(data));
+
+        },
+
+    });
+
+}
+</script>
+</%def>
+
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="page-header">
+          <h2>iFrame Example</h2>
+        </div>
+        <div class="imgContainer">
+            <p>Frame</p>
+            <button onclick="loadIframe()">Open Iframe</button>
+
+        </div>
+          <iframe id="MyIFrame" width="1200" height="200"></iframe>
+      </div>
+    </div>
+
+<%def name="bottom_scripts()">
+
+</%def>
+```
