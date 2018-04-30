@@ -41,7 +41,6 @@ defaults
   timeout  server 1m
   timeout  check 10s
 
-
 ###########################################
 #
 # HAProxy Stats page
@@ -55,7 +54,7 @@ listen stats
   stats  hide-version
   stats  realm Haproxy\ Statistics
   stats  uri /
-  stats  auth admin:admin
+  stats  auth admin:GPSc0ntr0l1
 
 ###########################################
 #
@@ -66,7 +65,10 @@ frontend ALL
   bind   *:80
   bind   *:443 ssl crt /etc/haproxy/certs/dudewhereismy.mx.pem
   mode   http
-
+# Add CORS headers when Origin header is present
+    capture request header origin len 128
+    http-response add-header Access-Control-Allow-Origin %[capture.req.hdr(0)] if { capture.req.hdr(0) -m found }
+    rspadd Access-Control-Allow-Headers:\ Origin,\ X-Requested-With,\ Content-Type,\ Accept  if { capture.req.hdr(0) -m found }
   # Define path for lets encrypt
   acl is_letsencrypt path_beg -i /.well-known/acme-challenge/
   use_backend letsencrypt if is_letsencrypt
@@ -76,12 +78,16 @@ frontend ALL
   acl host_earth hdr(host) -i earth.dudewhereismy.mx
   acl host_pluto hdr(host) -i pluto.dudewhereismy.mx
   acl host_mercury hdr(host) -i mercury.dudewhereismy.mx
-
+  acl host_venus hdr(host) -i venus.dudewhereismy.mx
+  acl is_options method OPTIONS  
+  use_backend venus_cors_headers if METH_OPTIONS host_venus
+  use_backend earth_cors_headers if METH_OPTIONS host_earth
   # Direct hosts to backend
   use_backend sun if host_sun
   use_backend earth if host_earth
   use_backend pluto if host_pluto
   use_backend mercury if host_mercury
+  use_backend venus if host_venus
 
   # Redirect port 80 to 443
   # But do not redirect letsencrypt since it checks port 80 and not 443
@@ -102,39 +108,85 @@ backend letsencrypt
 ###########################################
 
 backend sun
+  rspadd Access-Control-Allow-Origin:\ *
+  rspadd Access-Control-Max-Age:\ 31536000
   balance         roundrobin
   option          httpchk GET /check
   http-check      expect rstring ^UP$
-  default-server  inter 3s fall 3 rise 2
+  default-server  inter 10s fall 3 rise 2
   server          sun1 127.0.0.1:8080 check
 
 backend earth
+  rspadd Access-Control-Max-Age:\ 31536000
+  rspadd Access-Control-Allow-Credentials:\ true
+  rspadd Access-Control-Allow-Methods:\ GET,\ HEAD,\ OPTIONS,\ POST,\ PUT
+  rspadd Access-Control-Allow-Headers:\ Origin,\ Accept,\ X-Requested-With,\ Content-Type,\ Access-Control-Request-Method,\ Access-Control-Request-Headers,\ Authorization
   balance         roundrobin
   option          httpchk GET /check
   http-check      expect rstring ^UP$
-  default-server  inter 3s fall 3 rise 2
+  default-server  inter 10s fall 3 rise 2
   server          earth1 127.0.0.1:8082 check
-  rspadd Access-Control-Allow-Origin:\ *
-  rspadd Access-Control-Max-Age:\ 31536000
 
 backend pluto
+  rspadd Access-Control-Allow-Origin:\ *
+  rspadd Access-Control-Max-Age:\ 31536000
   balance         roundrobin
   option          httpchk GET /check
   http-check      expect rstring ^UP$
-  default-server  inter 3s fall 3 rise 2
+  default-server  inter 10s fall 3 rise 2
   server          pluto1 127.0.0.1:8084 check
-  rspadd Access-Control-Allow-Origin:\ *
-  rspadd Access-Control-Max-Age:\ 31536000
 
 backend mercury
   balance         roundrobin
   option          httpchk GET /check
   http-check      expect rstring ^UP$
-  default-server  inter 3s fall 3 rise 2
+  default-server  inter 10s fall 3 rise 2
   server          mercury1 127.0.0.1:8086 check
   server          mercury2 127.0.0.1:8087 check
-  rspadd Access-Control-Allow-Origin:\ *
+
+backend venus
   rspadd Access-Control-Max-Age:\ 31536000
+  rspadd Access-Control-Allow-Credentials:\ true
+  rspadd Access-Control-Allow-Methods:\ GET,\ HEAD,\ OPTIONS,\ POST,\ PUT
+  rspadd Access-Control-Allow-Headers:\ Origin,\ Accept,\ X-Requested-With,\ Content-Type,\ Access-Control-Request-Method,\ Access-Control-Request-Headers,\ Authorization
+  balance         roundrobin
+  option          httpchk GET /check
+  http-check      expect rstring ^UP$
+  default-server  inter 10s fall 3 rise 2
+  server          venus1 127.0.0.1:8088 check
+
+
+backend venus_cors_headers
+errorfile 503 /root/venus.http 
+
+backend earth_cors_headers
+errorfile 503 /root/earth.http 
+```
+Create venus.http and insert the following (leave the two empty rows):
+```
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: https://mercury.dudewhereismy.mx, https://sun.dudewhereismy.mx 
+Access-Control-Allow-Methods: GET,PUT,POST,DELETE,PATCH,OPTIONS
+Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Authorization
+Access-Control-Max-Age: 31536000
+Access-Control-Allow-Credentials: true
+Content-Length: 0
+Cache-Control: private
+
+
+```
+Create earth.http and insert the following (leave the two empty rows):
+```
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: https://sun.dudewhereismy.mx
+Access-Control-Allow-Methods: GET,PUT,POST,DELETE,PATCH,OPTIONS
+Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Authorization
+Access-Control-Max-Age: 31536000
+Access-Control-Allow-Credentials: true
+Content-Length: 0
+Cache-Control: private
+
+
 ```
 To run 
 ```
