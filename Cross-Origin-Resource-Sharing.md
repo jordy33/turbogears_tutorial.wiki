@@ -121,8 +121,8 @@ Create tabs.mak and insert the following:
     </body>
 </html>
 ```
-### The following will be running at https://venus.dudeshereismy.mx
-### The site must have running with basic auth
+### The following code will be running at https://venus.dudeshereismy.mx
+### The site must run with basic auth
 
 Create a controller named validate.py insert the following:
 ```
