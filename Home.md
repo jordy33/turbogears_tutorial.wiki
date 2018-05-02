@@ -26,3 +26,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 22. Turbogears running with python 3.5 ([Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Turbogears-running-with-Python-3.5)]
 23. REST Verbs [[all](https://github.com/jordy33/turbogears_tutorial/wiki/REST-VERBS)]
 24. Basic Auth [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Basic-Auth-in-Turbogears)]
+25. CORS [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Cross-Origin-Resource-Sharing)]
