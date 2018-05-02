@@ -1,3 +1,5 @@
+### The following code will be running at https://mercury.dudewhereismy.mx
+
 Insert the following in root.py
 ```
     @expose('myprojectname.templates.tabs')
@@ -121,7 +123,7 @@ Create tabs.mak and insert the following:
     </body>
 </html>
 ```
-### The following code will be running at https://venus.dudeshereismy.mx
+### The following code will be running at https://venus.dudewhereismy.mx
 ### The site must run with basic auth
 
 Create a controller named validate.py insert the following:
