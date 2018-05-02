@@ -121,7 +121,9 @@ Create tabs.mak and insert the following:
     </body>
 </html>
 ```
-Connecting to Venus with basic authentication:
+### The following will be running at https://venus.dudeshereismy.mx
+### The site must have running with basic auth
+
 Create a controller named validate.py insert the following:
 ```
 # -*- coding: utf-8 -*-
