@@ -429,7 +429,7 @@ Access-Control-Allow-Credentials: true
 Content-Length: 0
 Cache-Control: private
 ```
-At the haproxy server at /root insert earth.http with the following:
+At the haproxy server at /root insert mercury.http with the following:
 ```
 HTTP/1.1 200 OK
 Access-Control-Allow-Origin: https://sun.dudewhereismy.mx 
