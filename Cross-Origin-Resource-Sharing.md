@@ -257,6 +257,7 @@ Create jqgrid.mak and insert the following:
 </body>
 </html>
 ```
+### The following configuration is performed at the load balancer
 Edit /etc/haproxy/haproxy.cfg and insert the following:
 ```
 global
