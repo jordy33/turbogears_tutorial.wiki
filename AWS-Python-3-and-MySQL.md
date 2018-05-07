@@ -1,6 +1,23 @@
 ### Install
 
+
+
 ```
 sudo apt-get install libmysqlclient-dev
 ```
 
+Python 3 pip install
+```
+sudo apt-get install python3-pip
+sudo pip3 install virtualenv
+sudo pip3 install virtualenvwrapper
+```
+
+### Configuration
+In order to use virtualenvwrapper you should add two lines to your shell startup .bashrc  file at ~ directory.  
+```
+export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
+export WORKON_HOME=$HOME/.virtualenvs
+export PROJECT_HOME=$HOME/Devel
+source /usr/local/bin/virtualenvwrapper.sh
+```
