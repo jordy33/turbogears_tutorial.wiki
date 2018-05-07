@@ -4,6 +4,7 @@ HAproxy Ubuntu 16.04 install
 sudo apt-get update
 sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
+sudo apt-get install python-certbot-nginx
 sudo certbot certonly --standalone -d dudewhereismy.mx -d www.dudewhereismy.mx -d sun.dudewhereismy.mx -d pluto.dudewhereismy.mx -d venus.dudewhereismy.mx -d mercury.dudewhereismy.mx -d earth.dudewhereismy.mx
 sudo mkdir -p /etc/haproxy/certs
 DOMAIN='dudewhereismy.mx' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/$DOMAIN.pem'
