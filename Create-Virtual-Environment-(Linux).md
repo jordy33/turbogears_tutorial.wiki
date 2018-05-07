@@ -10,6 +10,13 @@ Both virtualenv and virtualenvwrapper can be installed via pip. Install virtuale
 sudo pip install virtualenv
 sudo pip install virtualenvwrapper
 ```
+python 3
+```
+sudo apt-get install python3-pip
+sudo pip3 install virtualenv
+sudo pip3 install virtualenvwrapper
+```
+
 ### Configuration
 In order to use virtualenvwrapper you should add two lines to your shell startup .bashrc  file at ~ directory.  
 
