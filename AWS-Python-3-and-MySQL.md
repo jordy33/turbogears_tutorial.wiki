@@ -1,7 +1,12 @@
 ### Install
 
-
-
+MySQL Install
+```
+sudo apt-get -y install mysql-server
+# pick user root password
+sudo apt-get -y install mysql-client
+```
+Dev for MySQL
 ```
 sudo apt-get install libmysqlclient-dev
 ```
