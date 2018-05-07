@@ -6,11 +6,12 @@ virtualenvwrapper is just that, a wrapper utility around virtualenv that makes i
 ### Installation
 Both virtualenv and virtualenvwrapper can be installed via pip. Install virtualenv first and then virtualenvwrapper. Use the following commands to install them:
 
+Python 2
 ```
 sudo pip install virtualenv
 sudo pip install virtualenvwrapper
 ```
-python 3
+Python 3
 ```
 sudo apt-get install python3-pip
 sudo pip3 install virtualenv
@@ -19,9 +20,16 @@ sudo pip3 install virtualenvwrapper
 
 ### Configuration
 In order to use virtualenvwrapper you should add two lines to your shell startup .bashrc  file at ~ directory.  
-
+Python 2
 ```
 export WORKON_HOME=$HOME/.virtualenvs
+source /usr/local/bin/virtualenvwrapper.sh
+```
+Python 3
+```
+export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
+export WORKON_HOME=$HOME/.virtualenvs
+export PROJECT_HOME=$HOME/Devel
 source /usr/local/bin/virtualenvwrapper.sh
 ```
 The first line tells virtualenvwrapper where to store the virtualenvs that will be created and used. The example above stores them in a folder called .virtualenvs inside your home folder. The first line runs the shell script to set up the virtualenvwrapper commands and should point to the location where virtualenvwrapper was installed.
