@@ -27,7 +27,7 @@ export PROJECT_HOME=$HOME/Devel
 source /usr/local/bin/virtualenvwrapper.sh
 export p3=`which python3`
 ```
-###Exit terminal and open a new one.
+### Exit terminal and open a new one.
 
 Create a new virtual environment with python 3 (the new library is mysqlclient)
 Check that MySQL-python is not required. MySQL-python will only run with python 2 (with python3 is discarded)
