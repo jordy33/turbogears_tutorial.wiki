@@ -34,8 +34,4 @@ Check that MySQL-python is not required. MySQL-python will only run with python 
 ```
 mkvirtualenv --no-site-packages --python=$p3 myproyenv
 pip install tg.devtools mysqlclient 
-pip uninstall webob
-pip install webob==1.7.4
-pip install nose
-pip install coverage
 ```
