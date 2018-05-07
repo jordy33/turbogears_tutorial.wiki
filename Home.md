@@ -27,3 +27,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 23. REST Verbs [[all](https://github.com/jordy33/turbogears_tutorial/wiki/REST-VERBS)]
 24. Basic Auth [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Basic-Auth-in-Turbogears)]
 25. CORS [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Cross-Origin-Resource-Sharing)]
+26. AWS Python [[here](https://github.com/jordy33/turbogears_tutorial/wiki/AWS-Python-3-and-MySQL)]
