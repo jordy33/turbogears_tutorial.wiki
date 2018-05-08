@@ -25,7 +25,7 @@
     ```
 3.  Create a virtualenvironment with the specific TurboGears version your application depends on installed
     ```
-    virtualenv /var/tg2env
+    virtualenv -p python3 /var/tg2env
     /var/tg2env/bin/pip install  tg.devtools
     ```
 4. Activate the virtualenvironment
