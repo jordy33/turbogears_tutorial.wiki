@@ -134,3 +134,7 @@
     ```
     sudo service apache2 restart
     ```
+11. Checking service:
+    ```
+    /var/log/apache2/error.log
+    ```
