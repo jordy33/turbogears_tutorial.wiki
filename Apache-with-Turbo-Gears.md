@@ -77,6 +77,8 @@
 8. Edit your Apache configuration and add some stuff.
     ```
     vim /etc/hosts
+    a2dissite default
+    a2ensite default
     ```
     Add The following line
      165.227.3.58 mercury.dwim.mx
