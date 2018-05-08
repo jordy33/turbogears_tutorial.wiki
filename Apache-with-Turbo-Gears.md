@@ -1,7 +1,8 @@
 ### Mercury 1.0 ###
 
 ## How to Install Apache WSGI with Turbo Gears
-0. Install enchant: 
+0. Install enchant:  
+```
     sudo apt-get install libenchant1c2a
     sudo apt-get install myspell-es
     pip install pyenchant
@@ -11,7 +12,7 @@
     True
     >>> d.check("Hello")
     False
-
+```
 1. Install Apache2 with user jorge  
   https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-16-04
   
