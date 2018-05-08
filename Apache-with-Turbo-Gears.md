@@ -90,7 +90,7 @@
     <VirtualHost *:8090>
     ServerName cygnus
     WSGIProcessGroup cygnus
-    WSGIDaemonProcess cygnus user=www-data group=www-data threads=4 python-path=/var/tg2env/lib/pyt$
+    WSGIDaemonProcess cygnus user=www-data group=www-data threads=4 python-path=/var/tg2env/lib/python3.5/sitepackages
     WSGIScriptAlias / /var/www/python.cygnus/app.wsgi
     #Serve static files directly without TurboGears
     Alias /images /var/www/python.cygnus/pythoncygnus/public/images
