@@ -39,6 +39,7 @@ class SecureController(BaseController):
         allrecords = DBSession.query(User).all()
         for item in allrecords:
             list.append(str(item.user_id)+","+item.user_name+","+item.email_address+","+item.display_name+'\n')
+        # list=array of items, the next parameter is the file name, the last is the current route (for debugging)
         file_name=ExportCSV.create(list,"users","/secc/csv")
         return dict(file_name=file_name)
 ```
