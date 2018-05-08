@@ -6,6 +6,7 @@
     sudo apt-get install libenchant1c2a
     sudo apt-get install myspell-es
     pip install pyenchant
+    python
     >>> import enchant
     >>> d=enchant.Dict("es")
     >>> d.check("Hola")
