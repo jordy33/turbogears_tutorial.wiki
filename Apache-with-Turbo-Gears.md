@@ -102,7 +102,9 @@
     WSGIPythonHome /var/tg2env
     WSGIPythonPath /var/tg2env/lib/python3.5
 ```
-10. Start the Service
+
+10. Start the Service:
+    Enable WSGI
     ```
     a2enmod wsgi
     ```
