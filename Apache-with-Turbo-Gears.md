@@ -27,7 +27,8 @@
     ```
     sudo -i
     virtualenv -p python3 /var/tg2env
-    /var/tg2env/bin/pip install  tg.devtools
+    source /var/tg2env/bin/activate
+    pip install  tg.devtools
     ```
 4. Activate the virtualenvironment
     ```
