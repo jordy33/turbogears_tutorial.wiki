@@ -28,4 +28,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 24. Basic Auth [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Basic-Auth-in-Turbogears)]
 25. CORS [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Cross-Origin-Resource-Sharing)]
 26. AWS Python 3 And Mysql [[here](https://github.com/jordy33/turbogears_tutorial/wiki/AWS-Python-3-and-MySQL)]
-27. CSV [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Export-CSV)]
+27. Export CSV [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Export-CSV)]
