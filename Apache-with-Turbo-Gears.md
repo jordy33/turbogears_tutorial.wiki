@@ -17,7 +17,8 @@
 1. Install Apache2 with user jorge  
   https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-16-04
   
-2. In the server install mod WSGI
+2. In the server install mod WSGI  
+
     Python 3
     ```
     sudo apt-get install libapache2-mod-wsgi-py3
