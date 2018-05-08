@@ -1,5 +1,3 @@
-### Mercury 1.0 ###
-
 ## How to Install Apache WSGI with Turbo Gears
 0. Install enchant:  
 ```
