@@ -10,7 +10,7 @@ from tg.predicates import has_permission
 from myprojectname.lib.base import BaseController
 ##
 from myprojectname.model.auth import User
-from myprojectname.lib.utils import ExportCVS
+from myprojectname.lib.utils import ExportCSV
 from myprojectname.model import DBSession
 from tg import predicates,url
 ##
