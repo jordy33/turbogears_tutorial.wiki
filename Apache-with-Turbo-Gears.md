@@ -101,7 +101,7 @@
     </VirtualHost>
     WSGIPythonHome /var/tg2env
     WSGIPythonPath /var/tg2env/lib/python3.5
-```
+    ```
 
 10. Start the Service:
     Enable WSGI
