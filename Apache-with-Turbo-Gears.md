@@ -103,19 +103,21 @@
     WSGIPythonPath /var/tg2env/lib/python3.5
 ```
 10. Start the Service
-    
-    To enable WSGI
     ```
     a2enmod wsgi
     ```
+
     To enable site
     ```
     a2ensite cygnus
     ```
+
     To activate the new configuration, you need to run:
     ```
     service apache2 reload
     ```
+
     (After this will appear in "sites-enabled")
+    ```
     sudo service apache2 restart
     ```
