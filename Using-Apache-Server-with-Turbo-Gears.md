@@ -136,5 +136,5 @@
     ```
 11. Checking service:
     ```
-    /var/log/apache2/error.log
+    vim /var/log/apache2/error.log
     ```
