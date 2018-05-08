@@ -85,34 +85,37 @@
     /etc/apache2/sites-available    
     sudo vim cygnus.conf
     ```    
-    Insert the following lines:
-```
-            <VirtualHost *:8090>
-            ServerName cygnus
-            WSGIProcessGroup cygnus
-            WSGIDaemonProcess cygnus user=www-data group=www-data threads=4 python-path=/var/tg2env/lib/pyt$
-            WSGIScriptAlias / /var/www/python.cygnus/app.wsgi
-            #Serve static files directly without TurboGears
-            Alias /images /var/www/python.cygnus/pythoncygnus/public/images
-            Alias /css /var/www/python.cygnus/pythoncygnus/public/css
-            Alias /js /var/www/python.cygnus/pythoncygnus/public/js
-            ErrorLog ${APACHE_LOG_DIR}/error.log
-            CustomLog ${APACHE_LOG_DIR}/access.log combined
-        </VirtualHost>
-        WSGIPythonHome /var/tg2env
-        WSGIPythonPath /var/tg2env/lib/python3.5
-```
-9. Start the Service
+9.  Insert the following lines:
     ```
-    # To enable WSGI
+    <VirtualHost *:8090>
+    ServerName cygnus
+    WSGIProcessGroup cygnus
+    WSGIDaemonProcess cygnus user=www-data group=www-data threads=4 python-path=/var/tg2env/lib/pyt$
+    WSGIScriptAlias / /var/www/python.cygnus/app.wsgi
+    #Serve static files directly without TurboGears
+    Alias /images /var/www/python.cygnus/pythoncygnus/public/images
+    Alias /css /var/www/python.cygnus/pythoncygnus/public/css
+    Alias /js /var/www/python.cygnus/pythoncygnus/public/js
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+    </VirtualHost>
+    WSGIPythonHome /var/tg2env
+    WSGIPythonPath /var/tg2env/lib/python3.5
+```
+10. Start the Service
+    
+    To enable WSGI
+    ```
     a2enmod wsgi
-    # To enable site
+    ```
+    To enable site
+    ```
     a2ensite cygnus
-
-To activate the new configuration, you need to run:
-  service apache2 reload
-To activate the new configuration, you need to run:
-  service apache2 reload
+    ```
+    To activate the new configuration, you need to run:
+    ```
+    service apache2 reload
+    ```
     (After this will appear in "sites-enabled")
     sudo service apache2 restart
     ```
