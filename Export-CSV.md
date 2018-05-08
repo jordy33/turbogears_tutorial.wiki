@@ -40,7 +40,6 @@ class SecureController(BaseController):
         for item in allrecords:
             list.append(str(item.user_id)+","+item.user_name+","+item.email_address+","+item.display_name+'\n')
         file_name=ExportCVS.create(list,"users","/secc/csv")
-        print("file_name:{}".format(file_name))
         return dict(file_name=file_name)
 ```
 In lib directory create utils.py and insert the following code:
