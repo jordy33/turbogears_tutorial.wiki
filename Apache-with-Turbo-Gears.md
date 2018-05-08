@@ -75,49 +75,44 @@
     ```
 
 8. Edit your Apache configuration and add some stuff.
+    Disable current service:
     ```
-    vim /etc/hosts
-    a2dissite default
-    a2ensite default
-    ```
-    Add The following line
-     165.227.3.58 mercury.dwim.mx
-    ``` 
+    a2dissite 000-default
+    service apache2 reload
     cd /etc/apache2
-    vim apache2.conf
+    vim ports.conf
+    # Change to port 8090
     ```
-    Add the Following line:
-        ServerName mercury.dwim.mx
-    ```    
-    cd /etc/apache2/sites-available
-    rm *    
-    sudo vim mercury.dwim.mx.conf
+     Listen 8090
+    ``` 
+    cd /etc/apache2/sites-available    
+    sudo vim cygnus.conf
     ```
     
     Insert the following lines:
-    
-        <VirtualHost *:80>
-            ServerName mercury.dwim.mx
-            WSGIProcessGroup mercury.dwim.mx
-            WSGIDaemonProcess mercury.dwim.mx user=www-data group=www-data threads=4 python-path=/var/tg2env/lib/python2.7/site-packages
-            WSGIScriptAlias / /var/www/python.mercury/app.wsgi
+    ```    
+<VirtualHost *:8090>
+            ServerName cygnus
+            WSGIProcessGroup cygnus
+            WSGIDaemonProcess cygnus user=www-data group=www-data threads=4 python-path=/var/tg2env/lib/pyt$
+            WSGIScriptAlias / /var/www/python.cygnus/app.wsgi
             #Serve static files directly without TurboGears
-            Alias /images /var/www/python.mercury/pythonmercury/public/images
-            Alias /css /var/www/python.mercury/pythonmercury/public/css
-            Alias /js /var/www/python.mercury/pythonmercury/public/js
+            Alias /images /var/www/python.cygnus/pythoncygnus/public/images
+            Alias /css /var/www/python.cygnus/pythoncygnus/public/css
+            Alias /js /var/www/python.cygnus/pythoncygnus/public/js
             ErrorLog ${APACHE_LOG_DIR}/error.log
             CustomLog ${APACHE_LOG_DIR}/access.log combined
         </VirtualHost>
         WSGIPythonHome /var/tg2env
-        WSGIPythonPath /var/tg2env/lib/python2.7
+        WSGIPythonPath /var/tg2env/lib/python3.5
     ```
 9. Start the Service
     ```
-    * To enable WSGI
-    sudo a2enmod wsgi
-    * To enable site
-    sudo a2ensite mercury.dwim.mx.conf
-    Enabling site Enabling site c4neza.dwim.space.
+    # To enable WSGI
+    a2enmod wsgi
+    # To enable site
+    a2ensite cygnus
+
 To activate the new configuration, you need to run:
   service apache2 reload
 To activate the new configuration, you need to run:
