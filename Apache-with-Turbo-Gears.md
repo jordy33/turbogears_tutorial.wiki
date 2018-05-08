@@ -56,10 +56,6 @@
     from paste.deploy import loadapp
     application = loadapp('config:%s' % APP_CONFIG)
     ```
-    create user jorge
-    usermod -a -G www-data jorge
-    
-    54ayXLZoTxHJ
     
 7. Change permisions  
     ```    
