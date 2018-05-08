@@ -23,31 +23,6 @@
     ```
     sudo apt-get install libapache2-mod-wsgi-py3
     ```
-    Python 2
-    ```
-    sudo apt-get install libapache2-mod-wsgi
-    ```
-    Other libraries
-    ```
-    sudo apt install apache2-dev 
-    
-    rm /usr/lib/apache2/modules/mod_wsgi.so
-    ```
-      
-    To find new releases: https://github.com/GrahamDumpleton/mod_wsgi/releases  
-    Update to the newest:
-
-    ```
-    sudo apt-get install libtool    
-    cd /tmp    
-    wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.5.15.tar.gz    
-    tar xvzf 4.5.15.tar.gz    
-    cd mod_wsgi-4.5.15/
-    ./configure    
-    make    
-    sudo cp /tmp/mod_wsgi-4.5.15/src/server/.libs/mod_wsgi.so /usr/lib/apache2/modules/.   
-    sudo chmod 644 /usr/lib/apache2/modules/mod_wsgi.so
-    ``` 
 3.  Create a virtualenvironment with the specific TurboGears version your application depends on installed
     ```
     virtualenv /var/tg2env
