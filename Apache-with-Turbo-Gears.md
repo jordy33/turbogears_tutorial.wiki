@@ -82,13 +82,9 @@
     cd /etc/apache2
     vim ports.conf
     # Change to port 8090
-    
-    ```
     /etc/apache2/sites-available    
     sudo vim cygnus.conf
-    ``` 
-
-    
+    ```    
     Insert the following lines:
     ```    
 <VirtualHost *:8090>
