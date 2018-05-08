@@ -31,7 +31,8 @@
 4. Activate the virtualenvironment
     ```
     source /var/tg2env/bin/activate
-    (tg2env)$ #virtualenv now activated
+    #virtualenv now activated
+    (tg2env)$ 
     ```
 5. Install your TurboGears application.
     ```
