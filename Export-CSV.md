@@ -39,7 +39,7 @@ class SecureController(BaseController):
         allrecords = DBSession.query(User).all()
         for item in allrecords:
             list.append(str(item.user_id)+","+item.user_name+","+item.email_address+","+item.display_name+'\n')
-        file_name=ExportCVS.create(list,"users","/secc/csv")
+        file_name=ExportCSV.create(list,"users","/secc/csv")
         return dict(file_name=file_name)
 ```
 In lib directory create utils.py and insert the following code:
@@ -50,14 +50,14 @@ In lib directory create utils.py and insert the following code:
 from myprojectname.lib.helpers import whoami
 import os,sys
 from tg import abort
-__all__ = ['ExportCVS']
+__all__ = ['ExportCSV']
 
 from pathlib import Path
 
 
-class ExportCVS():
+class ExportCSV():
     """
-     Export CVS
+     Export CSV
     """
     @classmethod
     def create(cls, list,name,url):
@@ -81,40 +81,25 @@ class ExportCVS():
 ```
 In the templates folder insert csv.mak and insert the following
 ```
-# -*- coding: utf-8 -*-
-"""The base Controller API."""
+<%inherit file="local:templates.master"/>
 
-from myprojectname.lib.helpers import whoami
-import os,sys
-from tg import abort
-__all__ = ['ExportCVS']
+<%def name="title()">
+Learning TurboGears 2.3: Quick guide to the Quickstart pages.
+</%def>
 
-from pathlib import Path
-
-
-class ExportCVS():
-    """
-     Export CVS
-    """
-    @classmethod
-    def create(cls, list,name,url):
-        cwd = os.getcwd()
-        np=cwd.rfind("/")+1
-        who=whoami()
-        if who=="":
-            error="CSV Failure"
-            reason="User not logged"
-            message = "The following {} occured, this is due to {}, please DEBUG the url : {}".format(error, reason,url)
-            abort(status_code=500, detail=message)
-        file_name=cwd+"/"+cwd[np:]+"/public/"+who+"_"+name+".csv"
-        my_file = Path(file_name)
-        if my_file.is_file():
-            os.remove(file_name)
-        outfile = open(file_name, 'w')
-        for item in list:
-            outfile.write(item)
-        outfile.close()
-        return "/"+who+"_"+name+".csv"
+    <div class="row">
+      <div class="col-md-12">
+        <div class="page-header">
+          <h2>CSV Example</h2>
+        </div>
+	  <div class="container" align="left">
+          <a href="${tg.url("/manager_users.csv")}" download>
+        <img border="0" src="${tg.url('/img/download.png')}" alt="Press here to Download" width="104" height="142">
+        </a>
+      </form>
+	  </div>
+      </div>
+    </div>
 ```
 From the images of this repository download the file download.png and insert into public/img
 
