@@ -86,8 +86,8 @@
     sudo vim cygnus.conf
     ```    
     Insert the following lines:
-    ```    
-<VirtualHost *:8090>
+```
+            <VirtualHost *:8090>
             ServerName cygnus
             WSGIProcessGroup cygnus
             WSGIDaemonProcess cygnus user=www-data group=www-data threads=4 python-path=/var/tg2env/lib/pyt$
@@ -101,7 +101,7 @@
         </VirtualHost>
         WSGIPythonHome /var/tg2env
         WSGIPythonPath /var/tg2env/lib/python3.5
-    ```
+```
 9. Start the Service
     ```
     # To enable WSGI
