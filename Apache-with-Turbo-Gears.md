@@ -36,16 +36,21 @@
     ```
 5. Install your TurboGears application.
     ```
+    sudo -i
     cd /var/www/python.mercury
     python setup.py develop
     ```
 6. Within the application director, create a script named app.wsgi. Give it these contents:
     ```
     import os
-    os.environ['PYTHON_EGG_CACHE'] = '/home/jorge/.python-eggs'
+
     APP_CONFIG = "/var/www/python.mercury/production.ini"
+
+    #Setup logging
     import logging.config
     logging.config.fileConfig(APP_CONFIG)
+
+    #Load the application
     from paste.deploy import loadapp
     application = loadapp('config:%s' % APP_CONFIG)
     ```
