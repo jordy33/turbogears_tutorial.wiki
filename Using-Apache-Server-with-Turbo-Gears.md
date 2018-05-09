@@ -153,4 +153,9 @@
 conda create -n tgenv python=3.6
 source activate tg2env
 source deactivate
+sudo apt-get install gcc
+sudo apt-get install libmysqlclient-dev
+pip install tg.devtools mysqlclient
+
+
 ```
