@@ -144,4 +144,5 @@
     sudo service apache2 reload
     sudo a2ensite cygnus
     sudo service apache2 start
+    sudo vim /home/terowsgi/grouped/python.cygnus/production.ini
     ```
