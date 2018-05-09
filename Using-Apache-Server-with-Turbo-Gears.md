@@ -136,6 +136,7 @@
     ```
 11. Checking service:
     ```
+    apache2ctl configtest
     tail -10 /var/log/apache2/error.log
     sudo vim /home/terowsgi/grouped/python.cygnus
     sudo vim /etc/apache2/sites-available/cygnus.conf
