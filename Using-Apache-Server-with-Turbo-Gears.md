@@ -149,3 +149,8 @@
     sudo service apache2 start
     sudo vim /home/terowsgi/grouped/python.cygnus/production.ini
     ```
+```
+conda create -n tgenv python=3.6
+source activate tg2env
+source deactivate
+```
