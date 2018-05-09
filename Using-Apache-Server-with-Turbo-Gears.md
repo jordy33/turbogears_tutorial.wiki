@@ -138,7 +138,7 @@
     ```
     tail -10 /var/log/apache2/error.log
     sudo vim /home/terowsgi/grouped/python.cygnus
-    vim /etc/apache2/sites-available/cygnus.conf
+    sudo vim /etc/apache2/sites-available/cygnus.conf
     source /home/terowsgi/grouped/tg2env/bin/activate
     sudo vim /etc/apache2/sites-available/cygnus.conf
     sudo service apache2 reload
