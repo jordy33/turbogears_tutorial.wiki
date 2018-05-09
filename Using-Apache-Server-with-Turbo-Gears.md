@@ -142,6 +142,7 @@
     sudo vim /etc/apache2/sites-available/cygnus.conf
     source /home/terowsgi/grouped/tg2env/bin/activate
     sudo vim /etc/apache2/sites-available/cygnus.conf
+    sudo vim /var/www/cygnus/app.wsgi
     sudo service apache2 reload
     sudo a2ensite cygnus
     sudo a2dissite cygnus 
