@@ -137,7 +137,7 @@
 11. Checking service:
     ```
     tail -10 /var/log/apache2/error.log
-    vim /var/www/python.cygnus/app.wsgi
+    sudo vim /home/terowsgi/grouped/python.cygnus
     vim /etc/apache2/sites-available/cygnus.conf
     source /home/terowsgi/grouped/tg2env/bin/activate
     sudo vim /etc/apache2/sites-available/cygnus.conf
