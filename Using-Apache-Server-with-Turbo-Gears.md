@@ -139,4 +139,9 @@
     tail -10 /var/log/apache2/error.log
     vim /var/www/python.cygnus/app.wsgi
     vim /etc/apache2/sites-available/cygnus.conf
+    source /home/terowsgi/grouped/tg2env/bin/activate
+    sudo vim /etc/apache2/sites-available/cygnus.conf
+    sudo service apache2 reload
+    sudo a2ensite cygnus
+    sudo service apache2 start
     ```
