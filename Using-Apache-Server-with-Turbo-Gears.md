@@ -136,7 +136,7 @@
     ```
 11. Checking service:
     ```
-    vim /var/log/apache2/error.log
+    tail -10 /var/log/apache2/error.log
     vim /var/www/python.cygnus/app.wsgi
     vim /etc/apache2/sites-available/cygnus.conf
     ```
