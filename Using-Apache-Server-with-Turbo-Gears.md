@@ -143,6 +143,7 @@
     sudo vim /etc/apache2/sites-available/cygnus.conf
     sudo service apache2 reload
     sudo a2ensite cygnus
+    sudo a2dissite cygnus 
     sudo service apache2 start
     sudo vim /home/terowsgi/grouped/python.cygnus/production.ini
     ```
