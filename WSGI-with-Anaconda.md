@@ -121,7 +121,7 @@ Insert the code:
 <VirtualHost *:80>
     ServerName test
     WSGIScriptAlias / /home/wsgi/public_wsgi/test.wsgi
-    <Directory /home/terowsgi/public_wsgi/>
+    <Directory /home/wsgi/public_wsgi/>
         Require all granted
     </Directory>
 </VirtualHost>
