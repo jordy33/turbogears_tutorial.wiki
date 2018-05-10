@@ -1,7 +1,43 @@
-###  WSGI
+###  Create WSGI
 
 Create a wsgi user
 ```
+sudo adduser wsgi
+sudo usermod -aG sudo wsgi
+```
+Log using user wsgi
 
+### Anconda Install
+```
+cd /tmp
+curl -O https://repo.continuum.io/archive/Anaconda3-5.0.1-Linux-x86_64.sh
+bash Anaconda3-5.0.1-Linux-x86_64.sh
 ```
 
+Once it’s complete you’ll receive the following output:
+```
+Output
+...
+installation finished.
+Do you wish the installer to prepend the Anaconda3 install location
+to PATH in your /home/sammy/.bashrc ? [yes|no]
+[no] >>> 
+```
+
+Type yes so that you can use the conda command. You’ll next see the following output:
+```
+Output
+Appending source /home/wsgi/anaconda3/bin/activate to /home/wsgi/.bashrc
+A backup will be made to: /home/wsgi/.bashrc-anaconda3.bak
+
+For this change to become active, you have to open a new terminal.
+
+Thank you for installing Anaconda3!
+wsgi@ip-172-31-25-76:/tmp$ 
+
+```
+Re log with user wsgi
+```
+wsgi@ip-172-31-25-76:~$ ls
+anaconda3
+```
