@@ -30,3 +30,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 26. AWS Python 3 And Mysql [[here](https://github.com/jordy33/turbogears_tutorial/wiki/AWS-Python-3-and-MySQL)]
 27. Export CSV [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Export-CSV)]
 28. Apache with TG [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Using-Apache-Server-with-Turbo-Gears)]
+29. WSGI Anaconda [([here](https://github.com/jordy33/turbogears_tutorial/wiki/WSGI-with-Anaconda)]
