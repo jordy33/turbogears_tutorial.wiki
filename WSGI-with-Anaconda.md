@@ -41,3 +41,27 @@ Re log with user wsgi
 wsgi@ip-172-31-25-76:~$ ls
 anaconda3
 ```
+List packages:
+```
+conda list
+```
+Setting up environment
+```
+conda search "^python$"
+```
+Creating environment
+```
+conda create --name my_env python=3.5.2
+```
+to Activate
+```
+#
+# To activate this environment, use:
+# > source activate my_env
+#
+# To deactivate an active environment, use:
+# > source deactivate
+#
+```
+
+
