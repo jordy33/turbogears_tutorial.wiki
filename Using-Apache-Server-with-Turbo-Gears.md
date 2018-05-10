@@ -159,3 +159,12 @@ pip install tg.devtools mysqlclient
 
 
 ```
+
+```
+$ sudo apt-get update
+$ sudo apt-get -y install apache2 libapache2-mod-wsgi-py3 
+$ sudo a2enmod wsgi
+$ sudo service apache2 restart
+$ sudo a2dissite 000-default
+$ sudo service apache2 restart
+```
