@@ -148,3 +148,35 @@ Add another port
 Listen 80
 Listen 8080
 ```
+Create another app
+````
+vim test2.wsgi 
+````
+Insert the code:
+```
+def application(environ, start_response):
+    status = '200 OK'
+    output = b'Hello World port 8080!'
+    response_headers = [('Content-type', 'text/plain'),('Content-Length', str(len(output)))]
+    start_response(status, response_headers)
+    return [output]
+```
+Add another virtual site
+```
+sudo vim /etc/apache2/sites-available/test2.conf
+```
+Insert the code:
+```
+<VirtualHost *:8080>
+    ServerName test
+    WSGIScriptAlias / /home/wsgi/public_wsgi/test2.wsgi
+    <Directory /home/wsgi/public_wsgi/>
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+Enable second site:
+```
+sudo a2ensite test2
+sudo service apache2 reload
+```
