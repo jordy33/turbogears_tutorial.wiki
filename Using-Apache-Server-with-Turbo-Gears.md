@@ -188,3 +188,7 @@ Group <Your Group>
 
 $ sudo service apache2 restart
 ```
+
+```
+sudo chgrp www-data /home/ubuntu/public_wsgi/
+sudo chmod g+rwxs /home/ubuntu/public_wsgi/```
