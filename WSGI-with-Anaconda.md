@@ -94,6 +94,8 @@ sudo chgrp www-data /home/wsgi
 chmod g+rwxs /home/wsgi
 sudo chgrp www-data /home
 sudo chmod g+rwxs /home
+sudo chgrp www-data /home/wsgi/anaconda3/
+chmod g+rwxs /home/wsgi/anaconda3/
 ```
 Create test WSGI app
 ```
@@ -218,4 +220,9 @@ cd cygnus
 pip install -e .
 gearbox setup-app -c production.ini
 gearbox serve -c production.ini
+```
+locate anaconda site packages
+```
+from distutils.sysconfig import get_python_lib
+print(get_python_lib())
 ```
