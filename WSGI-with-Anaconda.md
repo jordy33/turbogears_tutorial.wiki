@@ -185,3 +185,20 @@ Test:
 http://18.219.121.203
 http://18.219.121.203:8080/
 ```
+### Compiling WSGI last Version
+Installing apache development tools
+```
+sudo apt install apache2-dev 
+```
+Compiling
+```
+sudo apt-get install libtool    
+cd /tmp    
+wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.6.4.tar.gz
+tar xvzf 4.6.4.tar.gz 
+cd mod_wsgi-4.6.4/
+./configure    
+make    
+sudo cp /tmp/mod_wsgi-4.6.4/src/server/.libs/mod_wsgi.so /usr/lib/apache2/modules/.
+sudo chmod 644 /usr/lib/apache2/modules/mod_wsgi.so
+```
