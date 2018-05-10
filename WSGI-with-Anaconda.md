@@ -112,3 +112,17 @@ def application(environ, start_response):
 
     return [output]
 ```
+Create a virtual host 
+```
+sudo vim /etc/apache2/sites-available/test.conf
+```
+Insert the code:
+```
+<VirtualHost *:80>
+    ServerName test
+    WSGIScriptAlias / /home/wsgi/public_wsgi/test.wsgi
+    <Directory /home/terowsgi/public_wsgi/>
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
