@@ -180,3 +180,8 @@ Enable second site:
 sudo a2ensite test2
 sudo service apache2 reload
 ```
+Test:
+```
+http://18.219.121.203
+http://18.219.121.203:8080/
+```
