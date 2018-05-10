@@ -126,3 +126,15 @@ Insert the code:
     </Directory>
 </VirtualHost>
 ```
+Disable Default site
+```
+sudo a2dissite 000-default
+```
+Enable Site
+```
+sudo a2ensite test
+```
+Restart Service
+```
+sudo service apache2 reload
+```
