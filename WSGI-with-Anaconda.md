@@ -135,3 +135,16 @@ Restart Service
 ```
 sudo service apache2 reload
 ```
+Test Site
+```
+http://18.219.121.203/
+```
+### Add another site
+```
+sudo vim /etc/apache2/ports.conf
+```
+Add another port
+```
+Listen 80
+Listen 8080
+```
