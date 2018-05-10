@@ -168,3 +168,23 @@ $ sudo service apache2 restart
 $ sudo a2dissite 000-default
 $ sudo service apache2 restart
 ```
+
+WSGI
+```
+First, add yourself into the group www-data
+
+usermod -a -G www-data (your username)
+Then:
+
+chgrp www-data /home/myuser/folderA
+chmod g+rwxs /home/myuser/folderA
+Should do the trick unless the permissions on your /home/myuser do not permit other users access.
+Another way is to change the username directly in apache config, this is if it's your local machine and you save images from somewhere else that would crush any permissions made on the folder. Also to do if you have only 1 user and don't care about www-data!
+
+$ sudo vi /etc/apache2/apache2.conf
+Find User and Group and put yours
+User <Your User>
+Group <Your Group>
+
+$ sudo service apache2 restart
+```
