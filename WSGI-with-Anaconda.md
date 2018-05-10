@@ -202,3 +202,8 @@ make
 sudo cp /tmp/mod_wsgi-4.6.4/src/server/.libs/mod_wsgi.so /usr/lib/apache2/modules/.
 sudo chmod 644 /usr/lib/apache2/modules/mod_wsgi.so
 ```
+Restarting Service
+```
+sudo service apache2 reload
+sudo service apache2 restart
+```
