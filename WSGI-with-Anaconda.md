@@ -95,3 +95,20 @@ chmod g+rwxs /home/wsgi
 sudo chgrp www-data /home
 sudo chmod g+rwxs /home
 ```
+Create test WSGI app
+```
+cd ~/public_wsgi
+vim test.wsgi
+```
+Insert the following code:
+```
+def application(environ, start_response):
+    status = '200 OK'
+    output = b'Hello World!'
+
+    response_headers = [('Content-type', 'text/plain'),
+                        ('Content-Length', str(len(output)))]
+    start_response(status, response_headers)
+
+    return [output]
+```
