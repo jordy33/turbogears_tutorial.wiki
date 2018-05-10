@@ -231,10 +231,10 @@ export LD_LIBRARY_PATH=""
 cd /usr/lib/apache2/modules
 ldd mod_wsgi.so
 ```
-It should say:
+It should say: (verify dynamic library libpython3.5m.so.1.0)
 ```
 	linux-vdso.so.1 =>  (0x00007fffcc3d9000)
-	libpython3.5m.so.1.0 => **/home/jorge/Python-3.5.2/lib/libpython3.5m.so.1.0** (0x00007f679c6af000)
+	libpython3.5m.so.1.0 => /home/jorge/Python-3.5.2/lib/libpython3.5m.so.1.0 (0x00007f679c6af000)
 	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f679c492000)
 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f679c0c8000)
 	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f679bec4000)
