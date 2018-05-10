@@ -68,5 +68,30 @@ Result
 (my_env) wsgi@ip-172-31-25-76:~$ python --version
 Python 3.5.2 :: Continuum Analytics, Inc.
 ```
+### Apache Install
 
+```
+sudo apt-get update
+sudo apt-get install apache2
+```
+In a web browser <put you ip>: http://18.219.121.203/ you should see apache page
 
+Install Python 3 mod_wsgi
+```
+sudo apt-get install libapache2-mod-wsgi-py3
+```
+Check that your module is enabled
+```
+apache2ctl -M|grep -i wsgi
+```
+Obtain permissions in the directory public_wsgi for Apache 
+```
+mkdir public_wsgi
+sudo usermod -a -G www-data wsgi
+sudo chgrp www-data /home/wsgi/public_wsgi
+chmod g+rwxs /home/wsgi/public_wsgi
+sudo chgrp www-data /home/wsgi
+chmod g+rwxs /home/wsgi
+sudo chgrp www-data /home
+sudo chmod g+rwxs /home
+```
