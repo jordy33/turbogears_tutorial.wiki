@@ -207,3 +207,15 @@ Restarting Service
 sudo service apache2 reload
 sudo service apache2 restart
 ```
+Creating Turbogears project
+```
+conda create --name env363 python=3.6.3
+source activate env363
+pip install tg.devtools
+cd ~/public_wsgi
+gearbox quickstart -m -n cygnus
+cd cygnus
+pip install -e .
+gearbox setup-app -c production.ini
+gearbox serve -c production.ini
+```
