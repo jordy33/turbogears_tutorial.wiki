@@ -194,6 +194,25 @@ Installing apache development tools
 sudo apt install apache2-dev 
 ```
 Compiling
+Install Python
+```
+sudo apt-get install xz-utils
+mkdir tmp
+cd tmp
+wget https://www.python.org/ftp/python/3.6.3/Python-3.6.3.tar.xz
+./configure --enable-shared --prefix=/home/jorge/Python-3.5.2
+make
+make test
+make install
+```
+Edit .bashrc
+```
+export PATH=/home/jorge/Python-3.5.2/bin:$PATH
+export LD_LIBRARY_PATH=/home/jorge/Python-3.5.2/lib
+export LD_RUN_PATH=/home/jorge/Python-3.5.2/lib
+```
+Logout and login again
+
 ```
 sudo apt-get install libtool    
 cd /tmp    
@@ -202,8 +221,26 @@ tar xvzf 4.6.4.tar.gz
 cd mod_wsgi-4.6.4/
 ./configure    
 make    
+sudo rm /usr/lib/apache2/modules/mod_wsgi.so
 sudo cp /tmp/mod_wsgi-4.6.4/src/server/.libs/mod_wsgi.so /usr/lib/apache2/modules/.
 sudo chmod 644 /usr/lib/apache2/modules/mod_wsgi.so
+```
+Check the date of the new library
+```
+export LD_LIBRARY_PATH=""
+cd /usr/lib/apache2/modules
+ldd mod_wsgi.so
+```
+It should say:
+```
+	linux-vdso.so.1 =>  (0x00007fffcc3d9000)
+	libpython3.5m.so.1.0 => **/home/jorge/Python-3.5.2/lib/libpython3.5m.so.1.0** (0x00007f679c6af000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f679c492000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f679c0c8000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f679bec4000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007f679bcc1000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f679b9b8000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f679ce04000)
 ```
 Restarting Service
 ```
