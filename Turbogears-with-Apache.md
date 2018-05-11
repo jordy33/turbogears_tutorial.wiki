@@ -66,7 +66,7 @@ Edit /etc/apache2/sites-available/cygnus
 <VirtualHost *:8080>
  ServerName cygnus
  WSGIProcessGroup cygnus
- WSGIDaemonProcess cygnus user=jorge group=jorge threads=4 python path=/home/jorge/public_wsgi/cygnusenv/lib/python3.5/site-package
+ WSGIDaemonProcess cygnus user=jorge group=jorge threads=4 python-path=/home/jorge/public_wsgi/cygnusenv/lib/python3.5/site-package
  WSGIScriptAlias / /home/jorge/public_wsgi/cygnus/app.wsgi
  #Serve static files directly without TurboGears
  Alias /images  /home/jorge/public_wsgi/cygnus/cygnus/public/images
@@ -80,7 +80,28 @@ Edit /etc/apache2/sites-available/cygnus
  </Directory>
  ErrorLog ${APACHE_LOG_DIR}/error.log
  CustomLog ${APACHE_LOG_DIR}/access.log combined
- </VirtualHost>
+
+</VirtualHost>
+
+<VirtualHost *:8090>
+ ServerName tg2
+ WSGIProcessGroup tg2
+ WSGIDaemonProcess tg2 user=jorge group=jorge threads=4 python-path=/home/jorge/public_wsgi/cygnusenv/lib/python3.5/site-package
+ WSGIScriptAlias / /home/jorge/public_wsgi/tg2/app.wsgi
+ #Serve static files directly without TurboGears
+ Alias /images  /home/jorge/public_wsgi/tg2/tg2/public/images
+ Alias /css /home/jorge/public_wsgi/tg2/tg2/public/css
+ Alias /js /home/jorge/public_wsgi/tg2/tg2/public/js
+ <Directory /home/jorge/public_wsgi/tg2/>
+     WSGIProcessGroup tg2
+     WSGIApplicationGroup %{GLOBAL}
+     WSGIScriptReloading On
+     Require all granted
+ </Directory>
+ ErrorLog ${APACHE_LOG_DIR}/error.log
+ CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+</VirtualHost>
 WSGIPythonHome /home/jorge/public_wsgi/cygnusenv
 WSGIPythonPath /home/jorge/public_wsgi/cygnusenv/lib/python3.5
 ```
