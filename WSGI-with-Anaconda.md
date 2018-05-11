@@ -265,11 +265,59 @@ virtualenv tg2env
 ./tg2env/bin/pip3 install tg.devtools
 source tg2env/bin/activate
 gearbox quickstart -m -n tg2
+cd tg2
+python setup.py develop
+pip uninstall webob
+pip install webob==1.7.4
+```
+Create app.ini inside tg2 directory and insert the following:
+```
+APP_CONFIG = "/home/jorge/public_wsgi/tg2/development.ini"
+
+#Setup logging
+import logging.config
+logging.config.fileConfig(APP_CONFIG)
+
+#Load the application
+from paste.deploy import loadapp
+application = loadapp('config:%s' % APP_CONFIG)
+```
+Create a new virtual site
+```
+sudo vim /etc/apache2/sites-enabled/tg2.conf 
+```
+And insert the following:
+```
+<VirtualHost *:8090>
+ ServerName tg2
+ WSGIProcessGroup tg2
+ WSGIDaemonProcess tg2 user=jorge group=jorge threads=4 python-path=/home/jorge/public_wsgi/tg2env/lib/python3.5/site-package
+ WSGIScriptAlias / /home/jorge/public_wsgi/tg2/app.wsgi
+ #Serve static files directly without TurboGears
+ Alias /images  /home/jorge/public_wsgi/tg2/tg2/public/images
+ Alias /css /home/jorge/public_wsgi/tg2/tg2/public/css
+ Alias /js /home/jorge/public_wsgi/tg2/tg2/public/js
+ <Directory /home/jorge/public_wsgi/tg2/>
+     WSGIProcessGroup tg2
+     WSGIApplicationGroup %{GLOBAL}
+     WSGIScriptReloading On
+     Require all granted
+ </Directory>
+ ErrorLog ${APACHE_LOG_DIR}/error.log
+ CustomLog ${APACHE_LOG_DIR}/access.log combined
+ </VirtualHost>
+WSGIPythonHome /home/jorge/public_wsgi/tg2env
+WSGIPythonPath /home/jorge/public_wsgi/tg2env/lib/python3.5
 ```
 Restarting Service
 ```
 sudo service apache2 reload
 sudo service apache2 restart
+```
+
+Test the service
+```
+http://18.219.121.203:8090/
 ```
 Creating Turbogears project
 ```
