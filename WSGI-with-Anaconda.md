@@ -196,11 +196,12 @@ sudo apt install apache2-dev
 Compiling
 Install Python
 ```
+apt-get install libssl-dev
 sudo apt-get install xz-utils
 mkdir tmp
 cd tmp
 wget https://www.python.org/ftp/python/3.6.3/Python-3.6.3.tar.xz
-./configure --enable-shared --prefix=/home/jorge/Python-3.5.2
+./configure --enable-shared --prefix=/home/jorge/Python-3.5.2 --with-ensurepip=install
 make
 make test
 make install
