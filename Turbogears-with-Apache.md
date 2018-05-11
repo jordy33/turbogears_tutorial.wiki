@@ -38,3 +38,14 @@ Install Environment
 ```
 python setup.py develop
 ```
+
+
+```
+pip3 install virtualenvwrapper
+export WORKON_HOME=/home/jorge/public_wsgi
+export VIRTUALENVWRAPPER_PYTHON=/home/jorge/Python-3.5.2/bin/python3
+export PROJECT_HOME=$HOME/Devel
+source /home/jorge/Python-3.5.2/bin/virtualenvwrapper.sh
+
+
+```
