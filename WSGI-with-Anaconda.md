@@ -253,6 +253,16 @@ Installing
 pip3 install --upgrade pip
 pip3 install virtualenv
 ```
+Creating local directory to hold files
+```
+sudo usermod -a -G www-data jorge
+mkdir ~/public_wsgi
+cd ~/public_wsgi
+sudo - R chgrp www-data /home/jorge/public_wsgi/
+sudo chmod g+rwxs /home/jorge/public_wsgi/
+virtualenv tg2env
+./tg2env/bin/pip3 install tg.devtools
+```
 Restarting Service
 ```
 sudo service apache2 reload
