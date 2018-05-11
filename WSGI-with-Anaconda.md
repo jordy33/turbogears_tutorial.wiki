@@ -196,6 +196,7 @@ sudo apt install apache2-dev
 Compiling
 Install Python
 ```
+sudo apt-get install libsqlite3-dev
 apt-get install libssl-dev
 sudo apt-get install xz-utils
 mkdir tmp
@@ -258,10 +259,12 @@ Creating local directory to hold files
 sudo usermod -a -G www-data jorge
 mkdir ~/public_wsgi
 cd ~/public_wsgi
-sudo - R chgrp www-data /home/jorge/public_wsgi/
-sudo chmod g+rwxs /home/jorge/public_wsgi/
+sudo chgrp -R www-data /home/jorge/public_wsgi/
+sudo chmod -R g+rwxs /home/jorge/public_wsgi/
 virtualenv tg2env
 ./tg2env/bin/pip3 install tg.devtools
+source tg2env/bin/activate
+gearbox quickstart -m -n tg2
 ```
 Restarting Service
 ```
