@@ -60,7 +60,7 @@ pip3 install coverage
 gearbox quickstart -s -a -m cygnus 
 cd cygnus
 ```
-Edit setup.py
+Edit /etc/apache2/sites-available/cygnus
 
 ```
 <VirtualHost *:8080>
