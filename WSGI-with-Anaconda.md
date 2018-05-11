@@ -248,6 +248,11 @@ The source must be different
 /usr/lib/x86_64-linux-gnu/libpython3.5m.so.1.0
 /home/jorge/Python-3.5.2/lib/libpython3.5m.so.1.0
 ```
+Installing
+```
+pip3 install --upgrade pip
+pip3 install virtualenv
+```
 Restarting Service
 ```
 sudo service apache2 reload
