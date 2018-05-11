@@ -242,6 +242,11 @@ It should say: (verify dynamic library libpython3.5m.so.1.0)
 	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f679b9b8000)
 	/lib64/ld-linux-x86-64.so.2 (0x00007f679ce04000)
 ```
+The source must be different
+```
+/usr/lib/x86_64-linux-gnu/libpython3.5m.so.1.0
+/home/jorge/Python-3.5.2/lib/libpython3.5m.so.1.0
+```
 Restarting Service
 ```
 sudo service apache2 reload
