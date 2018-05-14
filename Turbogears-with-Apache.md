@@ -26,9 +26,8 @@ sudo usermod -aG sudo wsgi
 
 Log with wsgi user
 
-### Install Python 3.5.2
+### Installing Python 3.5.2
 
-Install Python
 ```
 sudo apt-get install xz-utils
 sudo apt-get install build-essential
