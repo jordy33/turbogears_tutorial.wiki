@@ -243,8 +243,8 @@ Insert the following
  ErrorLog ${APACHE_LOG_DIR}/error.log
  CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
-WSGIPythonHome /home/wsgi/public_wsgi/cygnusenv
-WSGIPythonPath /home/wsgi/public_wsgi/cygnusenv/lib/python3.5
+WSGIPythonHome /home/wsgi/public_wsgi/.virtualenvs/tg2env
+WSGIPythonPath /home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5
 ```
 
 Apache Disable Default site
@@ -269,15 +269,6 @@ sudo apache2ctl configtest
 sudo tail -20 /var/log/apache2/error.log
 ```
 ### Add another site
-```
-sudo vim /etc/apache2/ports.conf
-```
-Add another port
-```
-Listen 80
-Listen 8080
-Listen 8090
-```
 
 Edit /etc/apache2/sites-available/cygnus
 
@@ -321,26 +312,9 @@ Edit /etc/apache2/sites-available/cygnus
  CustomLog ${APACHE_LOG_DIR}/access.log combined
 
 </VirtualHost>
-WSGIPythonHome /home/jorge/public_wsgi/cygnusenv
-WSGIPythonPath /home/jorge/public_wsgi/cygnusenv/lib/python3.5
+WSGIPythonHome /home/wsgi/public_wsgi/.virtualenvs/tg2env
+WSGIPythonPath /home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5
 ```
 
-Create Virtual Environment
-```
-virtualenv cygnusenv
-cygnusenv/bin/pip3 install tg.devtools mysqlclient
-cygnusenv/bin/pip3 uninstall webob
-cygnusenv/bin/pip3 install webob==1.7.4
-cygnusenv/bin/pip3 install nose
-cygnusenv/bin/pip3 install coverage
-```
-Activate Environment
-```
-source cygnusenv/bin/activate
-```
-Create Project
-```
-gearbox quickstart -s -a -m cygnus
-cd cygnus
-```
+
 
