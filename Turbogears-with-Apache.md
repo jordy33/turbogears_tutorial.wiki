@@ -23,6 +23,9 @@ Create a wsgi user
 sudo adduser wsgi
 sudo usermod -aG sudo wsgi
 ```
+
+Log with wsgi user
+
 ### Install Python 3.5.2
 
 Install Python
@@ -40,9 +43,25 @@ cd cd Python-3.5.2
 make
 make install
 ```
-
-### Log with wsgi user
-
+Now Python3 files are located in ~ directory
+```
+wsgi@ip-172-31-22-232:~$ ls
+Python-3.5.2  python_src
+```
+Edit ~/.bashrc and insert the following
+sudo vim ~/.bashrc
+```
+export PATH=/home/wsgi/Python-3.5.2/bin:$PATH
+export LD_LIBRARY_PATH=/home/wsgi/Python-3.5.2/lib
+export LD_RUN_PATH=/home/wsgi/Python-3.5.2/lib
+```
+Log out and login, now you should see python3 with new date
+```
+Python 3.5.2 (default, May 14 2018, 17:08:12) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+```
 Create Virtual Environment
 ```
 virtualenv cygnusenv
