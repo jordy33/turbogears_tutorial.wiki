@@ -48,7 +48,10 @@ wsgi@ip-172-31-22-232:~$ ls
 Python-3.5.2  python_src
 ```
 Edit ~/.bashrc and insert the following
+```
 sudo vim ~/.bashrc
+```
+Paste the following:
 ```
 export PATH=/home/wsgi/Python-3.5.2/bin:$PATH
 export LD_LIBRARY_PATH=/home/wsgi/Python-3.5.2/lib
