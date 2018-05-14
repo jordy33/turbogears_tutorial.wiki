@@ -79,7 +79,11 @@ sudo apt-get install libapache2-mod-wsgi-py3
 ```
 Check that your module is enabled
 ```
-apache2ctl -M|grep -i wsgi
+apache2ctl -M |grep -i wsgi
+```
+Install python for apache
+```
+
 ```
 ### Compiling WSGI last Version
 Installing apache development tools
