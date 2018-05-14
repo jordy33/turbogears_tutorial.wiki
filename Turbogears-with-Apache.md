@@ -171,7 +171,7 @@ mysql -u myuser -p
 create database cygnus
 ```
 
-Create environment
+Create virtual environment
 ```
 mkvirtualenv --no-site-packages --python=$p3 tg2env
 pip3 install tg.devtools mysqlclient
