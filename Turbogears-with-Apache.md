@@ -213,6 +213,16 @@ Edit
 ```
 sudo vim /etc/apache2/sites-available/cygnus.conf
 ```
+### Add another site
+```
+sudo vim /etc/apache2/ports.conf
+```
+Add another port
+```
+Listen 80
+Listen 8080
+Listen 8090
+```
 
 ```
 <VirtualHost *:8080>
