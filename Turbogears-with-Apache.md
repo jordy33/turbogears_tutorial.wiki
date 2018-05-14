@@ -208,7 +208,55 @@ Install Environment
 ```
 gearbox setup-app -c development.ini
 ```
+Edit /etc/apache2/sites-available/cygnus
 
+```
+<VirtualHost *:8080>
+ ServerName cygnus
+ WSGIProcessGroup cygnus
+ WSGIDaemonProcess cygnus user=wsgi group=wsgi threads=4 python-path=/home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5/site-packages
+ WSGIScriptAlias / /home/wsgi/public_wsgi/cygnus/app.wsgi
+ #Serve static files directly without TurboGears
+ Alias /images  /home/wsgi/public_wsgi/cygnus/cygnus/public/images
+ Alias /css /home/wsgi/public_wsgi/cygnus/cygnus/public/css
+ Alias /js /home/wsgi/public_wsgi/cygnus/cygnus/public/js
+ <Directory /home/wsgi/public_wsgi/cygnus/>
+     WSGIProcessGroup cygnus
+     WSGIApplicationGroup %{GLOBAL}
+     WSGIScriptReloading On
+     Require all granted
+ </Directory>
+ ErrorLog ${APACHE_LOG_DIR}/error.log
+ CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
+
+Apache Disable Default site
+```
+sudo a2dissite 000-default
+```
+Enable Site
+```
+sudo a2ensite cygnus
+```
+Restart Service
+```
+sudo service apache2 reload
+```
+Test Site
+```
+http://18.219.121.203/
+```
+### Add another site
+```
+sudo vim /etc/apache2/ports.conf
+```
+Add another port
+```
+Listen 80
+Listen 8080
+Listen 8090
+```
 
 Edit /etc/apache2/sites-available/cygnus
 
