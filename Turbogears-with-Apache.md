@@ -81,17 +81,14 @@ Check that your module is enabled
 ```
 apache2ctl -M |grep -i wsgi
 ```
-Install python for apache
-```
 
-```
-### Compiling WSGI last Version
+### Compiling mod_wsgi last Version
 Installing apache development tools
 ```
 sudo apt install apache2-dev 
 sudo apt-get install libtool    
 ```
-Compile mod_wsgi
+Compiling mod_wsgi
 ```
 mkdir ~/mod_wsgi_src
 cd ~/mod_wsgi_src 
