@@ -187,7 +187,7 @@ Edit and change development.ini:
 ```
 debug=false
 host=0.0.0.0
-sqlalchemy.url = mysql://gpscontrol:qazwsxedc@127.0.0.1/cygnus
+sqlalchemy.url = mysql://user:password@127.0.0.1/cygnus
 ```
 Create file app.wsgi 
 ```
