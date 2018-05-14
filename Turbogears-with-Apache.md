@@ -1,3 +1,10 @@
+### Setup Server
+Login to your AWS ubuntu user using .pem file
+Update Server
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
 Allow to login with password:
 ```
 sudo vim /etc/ssh/sshd_config
@@ -15,6 +22,23 @@ Create a wsgi user
 ```
 sudo adduser wsgi
 sudo usermod -aG sudo wsgi
+```
+### Install Python 3.5.2
+
+Install Python
+```
+sudo apt-get install xz-utils
+sudo apt-get install build-essential
+sudo apt-get install libssl-dev
+sudo apt-get install libsqlite3-dev
+mkdir ~/python_src
+cd python_src
+wget https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tar.xz
+tar xf Python-3.5.2.tar.xz 
+cd cd Python-3.5.2
+./configure --enable-shared --prefix=/home/wsgi/Python-3.5.2 --with-ensurepip=install
+make
+make install
 ```
 
 ### Log with wsgi user
