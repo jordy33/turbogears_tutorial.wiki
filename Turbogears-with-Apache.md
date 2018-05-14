@@ -140,7 +140,7 @@ pip3 install virtualenvwrapper
 ```
 Edit ~/.bashrc
 ```
-export WORKON_HOME=/home/jorge/public_wsgi/.virtualenvs
+export WORKON_HOME=/home/wsgi/public_wsgi/.virtualenvs
 export VIRTUALENVWRAPPER_PYTHON=/home/wsgi/Python-3.5.2/bin/python3
 export PROJECT_HOME=$HOME/Devel
 export p3=`which python3`
