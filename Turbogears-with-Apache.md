@@ -274,7 +274,7 @@ sudo tail -20 /var/log/apache2/error.log
 ## Important!!
 For the second site use the same virtual environment tg2env. Don't create a new one.
 
-Create the project with quickstart and then install distribution and environment.
+Create the project with quickstart and then install distribution and environment in the directory ~/public_wsgi.
 
 Edit /etc/apache2/sites-available/tg2.conf
 
