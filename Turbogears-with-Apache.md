@@ -243,6 +243,8 @@ Listen 8090
  ErrorLog ${APACHE_LOG_DIR}/error.log
  CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
+WSGIPythonHome /home/wsgi/public_wsgi/cygnusenv
+WSGIPythonPath /home/wsgi/public_wsgi/cygnusenv/lib/python3.5
 ```
 
 Apache Disable Default site
