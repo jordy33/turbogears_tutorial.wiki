@@ -66,6 +66,57 @@ Python 3.5.2 (default, May 14 2018, 17:08:12)
 Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ```
+### Apache Install
+
+```
+sudo apt-get install apache2
+```
+In a web browser: http://<ip>/ you should see apache page
+
+Install Python 3 mod_wsgi
+```
+sudo apt-get install libapache2-mod-wsgi-py3
+```
+Check that your module is enabled
+```
+apache2ctl -M|grep -i wsgi
+```
+### Compiling WSGI last Version
+Installing apache development tools
+```
+sudo apt install apache2-dev 
+sudo apt-get install libtool    
+```
+Compile mod_wsgi
+```
+mkdir ~/mod_wsgi_src
+cd ~/mod_wsgi_src 
+wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.6.4.tar.gz
+tar xvzf 4.6.4.tar.gz 
+cd mod_wsgi-4.6.4/
+./configure --with-python=/home/wsgi/Python-3.5.2/bin/python3
+make 
+sudo service apache2 stop   
+sudo rm /usr/lib/apache2/modules/mod_wsgi.so
+cd src/server/.libs/
+sudo cp mod_wsgi.so /usr/lib/apache2/modules/.
+sudo chmod 644 /usr/lib/apache2/modules/mod_wsgi.so
+```
+Validate library
+```
+ldd mod_wsgi.so
+```
+Check the date of the new library
+```
+export LD_LIBRARY_PATH=""
+cd /usr/lib/apache2/modules
+ldd mod_wsgi.so
+```
+One line must say:
+```
+libpython3.5m.so.1.0 => /home/wsgi/Python-3.5.2/lib/libpython3.5m.so.1.0 (0x00007f4bf0403000)
+```
+
 Create Virtual Environment
 ```
 virtualenv cygnusenv
