@@ -116,23 +116,70 @@ One line must say:
 ```
 libpython3.5m.so.1.0 => /home/wsgi/Python-3.5.2/lib/libpython3.5m.so.1.0 (0x00007f4bf0403000)
 ```
+If everything ok, logout and login then:
+```
+sudo service apache2 start
+```
+Upgrade pip and install virtualenv
+```
+pip3 install --upgrade pip
+pip3 install virtualenv
+```
 
-Create Virtual Environment
+Creating local directory to hold files
 ```
-virtualenv cygnusenv
-cygnusenv/bin/pip3 install tg.devtools mysqlclient
-cygnusenv/bin/pip3 uninstall webob
-cygnusenv/bin/pip3 install webob==1.7.4
-cygnusenv/bin/pip3 install nose
-cygnusenv/bin/pip3 install coverage
+mkdir ~/public_wsgi
+cd ~/public_wsgi
+sudo chgrp -R www-data /home/wsgi/public_wsgi/
+sudo chmod -R g+rwxs /home/wsgi/public_wsgi/
 ```
-Activate Environment
+Install virtualenvwrapper
 ```
-source cygnusenv/bin/activate
+pip3 install virtualenvwrapper
 ```
-Create Project
+Edit ~/.bashrc
 ```
-gearbox quickstart -s -a -m cygnus
+export WORKON_HOME=/home/jorge/public_wsgi/.virtualenvs
+export VIRTUALENVWRAPPER_PYTHON=/home/wsgi/Python-3.5.2/bin/python3
+export PROJECT_HOME=$HOME/Devel
+export p3=`which python3`
+source /home/wsgi/Python-3.5.2/bin/virtualenvwrapper.sh
+```
+Logout and login
+
+MySQL Install
+```
+sudo apt-get -y install mysql-server
+# pick user root password
+sudo apt-get -y install mysql-client
+```
+Dev for MySQL
+```
+sudo apt-get install libmysqlclient-dev
+```
+mysql -u root -p
+```objc
+CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'mypassword';
+GRANT ALL PRIVILEGES ON * . * TO 'myuser'@'localhost';
+```
+mysql -u myuser -p
+```objc
+create database cygnus
+```
+
+Create environment
+```
+mkvirtualenv --no-site-packages --python=$p3 tg2env
+pip3 install tg.devtools mysqlclient
+pip3 uninstall webob
+pip3 install webob==1.7.4
+pip3 install nose
+pip3 install coverage
+```
+
+```
+cd ~/public_wsgi
+gearbox quickstart -s -a -m cygnus 
 cd cygnus
 ```
 Edit and change development.ini:
@@ -143,7 +190,7 @@ sqlalchemy.url = mysql://gpscontrol:qazwsxedc@127.0.0.1/cygnus
 ```
 Create file app.wsgi 
 ```
-APP_CONFIG = "/home/jorge/public_wsgi/cygnus/production.ini"
+APP_CONFIG = "/home/wsgi/public_wsgi/cygnus/development.ini"
 
 #Setup logging
 import logging.config
@@ -153,32 +200,16 @@ logging.config.fileConfig(APP_CONFIG)
 from paste.deploy import loadapp
 application = loadapp('config:%s' % APP_CONFIG)
 ```
+Install Distribution
+```
+pip install -e .
+```
 Install Environment
 ```
-python setup.py develop
+gearbox setup-app -c development.ini
 ```
 
 
-```
-pip3 install virtualenvwrapper
-export WORKON_HOME=/home/jorge/public_wsgi
-export VIRTUALENVWRAPPER_PYTHON=/home/jorge/Python-3.5.2/bin/python3
-export PROJECT_HOME=$HOME/Devel
-export p3=`which python3`
-source /home/jorge/Python-3.5.2/bin/virtualenvwrapper.sh
-```
-```
-mkvirtualenv --no-site-packages --python=$p3 cygnusenv
-pip3 install tg.devtools mysqlclient
-pip3 uninstall webob
-pip3 install webob==1.7.4
-pip3 install nose
-pip3 install coverage
-```
-```
-gearbox quickstart -s -a -m cygnus 
-cd cygnus
-```
 Edit /etc/apache2/sites-available/cygnus
 
 ```
@@ -224,3 +255,23 @@ Edit /etc/apache2/sites-available/cygnus
 WSGIPythonHome /home/jorge/public_wsgi/cygnusenv
 WSGIPythonPath /home/jorge/public_wsgi/cygnusenv/lib/python3.5
 ```
+
+Create Virtual Environment
+```
+virtualenv cygnusenv
+cygnusenv/bin/pip3 install tg.devtools mysqlclient
+cygnusenv/bin/pip3 uninstall webob
+cygnusenv/bin/pip3 install webob==1.7.4
+cygnusenv/bin/pip3 install nose
+cygnusenv/bin/pip3 install coverage
+```
+Activate Environment
+```
+source cygnusenv/bin/activate
+```
+Create Project
+```
+gearbox quickstart -s -a -m cygnus
+cd cygnus
+```
+
