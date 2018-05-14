@@ -57,8 +57,10 @@ export LD_RUN_PATH=/home/wsgi/Python-3.5.2/lib
 ```
 Log out and login, now you should see python3 with new date
 ```
-python3<enter>
-
+python3
+```
+You should see:
+```
 Python 3.5.2 (default, May 14 2018, 17:08:12) 
 [GCC 5.4.0 20160609] on linux
 Type "help", "copyright", "credits" or "license" for more information.
