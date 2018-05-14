@@ -221,7 +221,7 @@ Listen 8090
 ```
 Create Virtual Host
 ```
-sudo vim /etc/apache2/sites-available/cygnus.conf
+sudo vim /etc/apache2/sites-available/tg2.conf
 ```
 Insert the following
 ```
@@ -253,7 +253,7 @@ sudo a2dissite 000-default
 ```
 Enable Site
 ```
-sudo a2ensite cygnus
+sudo a2ensite tg2
 ```
 Restart Service
 ```
@@ -270,7 +270,11 @@ sudo tail -20 /var/log/apache2/error.log
 ```
 ### Add another site
 
-Edit /etc/apache2/sites-available/tg2
+## Important use the same tg2env Environment
+
+Create site then install distribution and environment using the same virtualenvironment tg2env
+
+Edit /etc/apache2/sites-available/tg2.conf
 
 ```
 <VirtualHost *:8080>
