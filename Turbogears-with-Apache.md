@@ -274,9 +274,10 @@ sudo tail -20 /var/log/apache2/error.log
 ```
 ### Add another site
 
-## Important use the same tg2env Environment
+## Important!!
+For the second site use the same virtual environment tg2env. Don't create a new one.
 
-Create site then install distribution and environment using the same virtualenvironment tg2env
+Create the project with quickstart and then install distribution and environment.
 
 Edit /etc/apache2/sites-available/tg2.conf
 
