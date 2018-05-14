@@ -208,12 +208,8 @@ Install Environment
 ```
 gearbox setup-app -c development.ini
 ```
-Edit 
 
-```
-sudo vim /etc/apache2/sites-available/cygnus.conf
-```
-### Add another site
+Edit ports
 ```
 sudo vim /etc/apache2/ports.conf
 ```
@@ -223,7 +219,11 @@ Listen 80
 Listen 8080
 Listen 8090
 ```
-
+Create Virtual Host
+```
+sudo vim /etc/apache2/sites-available/cygnus.conf
+```
+Insert the following
 ```
 <VirtualHost *:8080>
  ServerName cygnus
