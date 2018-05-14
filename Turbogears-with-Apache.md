@@ -1,3 +1,24 @@
+Allow to login with password:
+```
+sudo vim /etc/ssh/sshd_config
+```
+set password auth to yes
+```
+PasswordAuthentication yes
+```
+Restart service
+```
+sudo systemctl restart sshd
+```
+
+Create a wsgi user
+```
+sudo adduser wsgi
+sudo usermod -aG sudo wsgi
+```
+
+Log with wsgi user
+
 Create Virtual Environment
 ```
 virtualenv cygnusenv
