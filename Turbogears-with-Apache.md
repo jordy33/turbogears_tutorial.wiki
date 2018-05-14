@@ -261,6 +261,11 @@ Test Site
 ```
 http://18.219.121.203/
 ```
+Test for errors
+```
+sudo apache2ctl configtest
+sudo tail -20 /var/log/apache2/error.log
+```
 ### Add another site
 ```
 sudo vim /etc/apache2/ports.conf
