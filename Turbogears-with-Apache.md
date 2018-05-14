@@ -208,7 +208,11 @@ Install Environment
 ```
 gearbox setup-app -c development.ini
 ```
-Edit /etc/apache2/sites-available/cygnus
+Edit 
+
+```
+sudo vim /etc/apache2/sites-available/cygnus.conf
+```
 
 ```
 <VirtualHost *:8080>
