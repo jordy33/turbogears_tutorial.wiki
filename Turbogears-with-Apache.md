@@ -282,45 +282,58 @@ Edit /etc/apache2/sites-available/tg2.conf
 
 ```
 <VirtualHost *:8080>
- ServerName cygnus
- WSGIProcessGroup cygnus
- WSGIDaemonProcess cygnus user=wsgi group=wsgi threads=4 python-path=/home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5/site-packages
- WSGIScriptAlias / /home/wsgi/public_wsgi/cygnus/app.wsgi
+ ServerName sun
+ WSGIPassAuthorization On
+ WSGIProcessGroup sun
+ WSGIDaemonProcess sun user=wsgi group=wsgi threads=4 python-path=/home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5/site-packages
+ WSGIScriptAlias / /home/wsgi/public_wsgi/python.sun/app.wsgi
+ <Location />
+ WSGIPassAuthorization On
+ </Location>
  #Serve static files directly without TurboGears
- Alias /images  /home/wsgi/public_wsgi/cygnus/cygnus/public/images
- Alias /css /home/wsgi/public_wsgi/cygnus/cygnus/public/css
- Alias /js /home/wsgi/public_wsgi/cygnus/cygnus/public/js
- <Directory /home/wsgi/public_wsgi/cygnus/>
-     WSGIProcessGroup cygnus
+ Alias /images  /home/wsgi/public_wsgi/python.sun/pythonsun/public/images
+ Alias /css /home/wsgi/public_wsgi/python.sun/pythonsun/public/css
+ Alias /js /home/wsgi/public_wsgi/python.sun/pythonsun/public/js
+<Directory /home/wsgi/public_wsgi/python.sun/>
+     WSGIProcessGroup sun
+     WSGIPassAuthorization On
      WSGIApplicationGroup %{GLOBAL}
      WSGIScriptReloading On
      Require all granted
- </Directory>
+</Directory>
  ErrorLog ${APACHE_LOG_DIR}/error.log
  CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
-
-<VirtualHost *:8090>
- ServerName tg2
- WSGIProcessGroup tg2
- WSGIDaemonProcess tg2 user=wsgi group=wsgi threads=4 python-path=/home/wsgi/.virtualenvs/public_wsgi/tg2env/lib/python3.5/site-package
- WSGIScriptAlias / /home/wsgi/public_wsgi/tg2/app.wsgi
+<VirtualHost *:8082>
+ ServerName earth
+ WSGIProcessGroup earth
+ WSGIDaemonProcess earth user=wsgi group=wsgi threads=4 python-path=/home/wsgi/.virtualenvs/public_wsgi/tg2env/lib/python3.5/site-package
+ WSGIScriptAlias / /home/wsgi/public_wsgi/python.earth/app.wsgi
+ <Location />
+ WSGIPassAuthorization On
+ </Location>
  #Serve static files directly without TurboGears
- Alias /images  /home/wsgi/public_wsgi/tg2/tg2/public/images
- Alias /css /home/wsgi/public_wsgi/tg2/tg2/public/css
- Alias /js /home/wsgi/public_wsgi/tg2/tg2/public/js
- <Directory /home/wsgi/public_wsgi/tg2/>
-     WSGIProcessGroup tg2
+ Alias /images  /home/wsgi/public_wsgi/python.earth/pythonearth/public/images
+ Alias /css /home/wsgi/public_wsgi/python.earth/pythonearth/public/css
+ Alias /js /home/wsgi/public_wsgi/python.earth/pythonearth/public/js
+ <Directory /home/wsgi/public_wsgi/python.earth/>
+     WSGIProcessGroup earth
      WSGIApplicationGroup %{GLOBAL}
      WSGIScriptReloading On
      Require all granted
  </Directory>
  ErrorLog ${APACHE_LOG_DIR}/error.log
  CustomLog ${APACHE_LOG_DIR}/access.log combined
-
 </VirtualHost>
 WSGIPythonHome /home/wsgi/public_wsgi/.virtualenvs/tg2env
 WSGIPythonPath /home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5
+```
+
+### Important!!
+
+Modify config/app_cfg.py with full directory for the passwd_file 
+```
+base_config.sa_auth.authenticators = [('htpasswd', HTPasswdPlugin('/home/wsgi/public_wsgi/python.sun/passwd_file', plain_check))]
 ```
 
 
