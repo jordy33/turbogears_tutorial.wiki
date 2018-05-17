@@ -93,3 +93,8 @@ rabbitmq-plugins enable rabbitmq_web_mqtt
 ```
 ```
 ```
+
+sudo service rabbitmq-server start
+
+rabbitmq-plugins enable rabbitmq_web_stomp
+rabbitmq-plugins enable rabbitmq_web_stomp_examples
