@@ -94,7 +94,16 @@ rabbitmq-plugins enable rabbitmq_web_mqtt
 ```
 ```
 
+```
 sudo service rabbitmq-server start
-
 rabbitmq-plugins enable rabbitmq_web_stomp
 rabbitmq-plugins enable rabbitmq_web_stomp_examples
+```
+Edit config file
+```
+vim  /etc/rabbitmq/rabbitmq.conf
+```
+Insert the following
+```
+stomp.listeners.tcp.default = 0.0.0.0:61613
+```
