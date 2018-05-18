@@ -107,3 +107,8 @@ Insert the following
 ```
 stomp.listeners.tcp.default = 0.0.0.0:61613
 ```
+API
+
+```
+curl -i -u dwim:gpscontrol1 http://test.dwim.mx:15672/api/connections
+```
