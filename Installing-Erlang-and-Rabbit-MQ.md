@@ -57,7 +57,7 @@ Rabbit version
 ```
 sudo rabbitmqctl status
 ```
-and search for line that ****MUST have version 3.5.5:
+and search for the below line. The version MUST have at least version 3.7.5:
 ```
 {rabbit,"RabbitMQ","3.7.5"},
 ```
