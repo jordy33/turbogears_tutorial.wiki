@@ -1,8 +1,8 @@
-###  Create WSGI
+###  Create a user
 
-Create a wsgi user
+Create a test user
 ```
-sudo adduser wsgi
+sudo adduser test
 sudo usermod -aG sudo wsgi
 ```
 Log using user wsgi
