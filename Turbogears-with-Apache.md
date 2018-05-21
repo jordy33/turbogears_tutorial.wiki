@@ -403,7 +403,7 @@ http://<ip>:15672
 ```
 Configure Rabbit:
 ```
-sudo vim /etc/rabbitmq/rabbimq.conf
+sudo vim /etc/rabbitmq/rabbitmq.conf
 ```
 Insert the following
 ```
@@ -415,6 +415,8 @@ web_stomp.ssl.certfile   = /home/wsgi/certs/cert.pem
 web_stomp.ssl.keyfile    = /home/wsgi/certs/privkey.pem
 web_stomp.ssl.cacertfile = /home/wsgi/certs/cacert.pem
 ```
+If the above don't work, insert first config example from [here](https://github.com/rabbitmq/rabbitmq-server/blob/master/docs/rabbitmq.config.example)
+
 ONLY if RabbitMQ version is < 3.7.5 insert the following
 ```
 [
