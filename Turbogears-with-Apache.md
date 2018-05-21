@@ -372,9 +372,14 @@ Access-Control-Allow-Credentials: true
 Content-Length: 0
 Cache-Control: private
 
+```
+To run 
 
 ```
-
+sudo service haproxy restart
+sudo service haproxy reload
+```
+Create Turbogears project
 ```
 cd ~/public_wsgi
 gearbox quickstart -s -a -m cygnus 
@@ -530,5 +535,4 @@ Modify config/app_cfg.py with full directory for the passwd_file
 ```
 base_config.sa_auth.authenticators = [('htpasswd', HTPasswdPlugin('/home/wsgi/public_wsgi/python.sun/passwd_file', plain_check))]
 ```
-
 
