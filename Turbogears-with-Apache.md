@@ -538,3 +538,19 @@ Modify config/app_cfg.py with full directory for the passwd_file
 ```
 base_config.sa_auth.authenticators = [('htpasswd', HTPasswdPlugin('/home/wsgi/public_wsgi/python.sun/passwd_file', plain_check))]
 ```
+
+remap
+```
+sudo vim /Users/jorgemacias/Library/KeyBindings/DefaultKeyBinding.dict
+```
+Insert
+```
+{
+    "UF729"  = "moveToBeginningOfLine:";
+    "$UF729" = "moveToBeginningOfLineAndModifySelection:";
+    "UF72B"  = "moveToEndOfLine:";
+    "$UF72B" = "moveToEndOfLineAndModifySelection:";
+    "UF72C"  = "pageUp:";
+    "UF72D"  = "pageDown:";
+}
+```
