@@ -385,15 +385,25 @@ Installing RabbitMQ
 ```
 sudo apt-get install rabbitmq-server
 sudo rabbitmqctl status | grep RabbitMQ
-rabbitmq-plugins enable rabbitmq_management
-rabbitmqctl add_user test test
-rabbitmqctl set_user_tags test administrator
-rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
+sudo rabbitmq-plugins enable rabbitmq_management
+sudo rabbitmq-plugins enable rabbitmq_web_stomp
+sudo rabbitmqctl add_user admin pass12345
+sudo rabbitmqctl set_user_tags admin administrator
+sudo rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
 sudo service rabbitmq-server stop
 sudo service rabbitmq-server start
 sudo service rabbitmq-server status
+
+```
+Check service:
+```
+http://<ip>:15672
+```
+Configure Rabbit:
+```
 sudo vim /etc/rabbitmq/rabbimq.conf
 ```
+
 Insert the following
 ```
 stomp.listeners.tcp.default = 0.0.0.0:61613
@@ -403,6 +413,21 @@ web_stomp.ssl.backlog  = 1024
 web_stomp.ssl.certfile   = /home/wsgi/certs/cert.pem
 web_stomp.ssl.keyfile    = /home/wsgi/certs/privkey.pem
 web_stomp.ssl.cacertfile = /home/wsgi/certs/cacert.pem
+```
+or
+```
+[
+  {rabbitmq_stomp, [{tcp_listeners, [{"0.0.0.0", 61613},
+                                     {"::1",       61613}]}]},
+  {rabbitmq_web_stomp,
+      [{ssl_config, [{port,       15671},
+                     {backlog,    1024},
+                     {ip, "0.0.0.0"},
+                     {certfile,   "/home/wsgi/certs/cert.pem"},
+                     {keyfile,    "/home/wsgi/certs/key.pem"},
+                     {cacertfile, "/home/wsgi/certs/cacert.pem"}
+                     ]}]}
+].
 ```
 
 Create Turbogears project
