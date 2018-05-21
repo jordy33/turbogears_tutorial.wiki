@@ -376,12 +376,35 @@ Content-Length: 0
 Cache-Control: private
 
 ```
-To run 
-
+HAproxy Run
 ```
 sudo service haproxy restart
 sudo service haproxy reload
 ```
+Installing RabbitMQ
+```
+sudo apt-get install rabbitmq-server
+sudo rabbitmqctl status | grep RabbitMQ
+rabbitmq-plugins enable rabbitmq_management
+rabbitmqctl add_user test test
+rabbitmqctl set_user_tags test administrator
+rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
+sudo service rabbitmq-server stop
+sudo service rabbitmq-server start
+sudo service rabbitmq-server status
+sudo vim /etc/rabbitmq/rabbimq.conf
+```
+Insert the following
+```
+stomp.listeners.tcp.default = 0.0.0.0:61613
+web_stomp.ssl.port = 15671
+web_stomp.ssl.ip = 0.0.0.0
+web_stomp.ssl.backlog  = 1024
+web_stomp.ssl.certfile   = /home/wsgi/certs/cert.pem
+web_stomp.ssl.keyfile    = /home/wsgi/certs/privkey.pem
+web_stomp.ssl.cacertfile = /home/wsgi/certs/cacert.pem
+```
+
 Create Turbogears project
 ```
 cd ~/public_wsgi
@@ -537,20 +560,4 @@ WSGIPythonPath /home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5
 Modify config/app_cfg.py with full directory for the passwd_file 
 ```
 base_config.sa_auth.authenticators = [('htpasswd', HTPasswdPlugin('/home/wsgi/public_wsgi/python.sun/passwd_file', plain_check))]
-```
-
-remap
-```
-sudo vim /Users/jorgemacias/Library/KeyBindings/DefaultKeyBinding.dict
-```
-Insert
-```
-{
-    "UF729"  = "moveToBeginningOfLine:";
-    "$UF729" = "moveToBeginningOfLineAndModifySelection:";
-    "UF72B"  = "moveToEndOfLine:";
-    "$UF72B" = "moveToEndOfLineAndModifySelection:";
-    "UF72C"  = "pageUp:";
-    "UF72D"  = "pageDown:";
-}
 ```
