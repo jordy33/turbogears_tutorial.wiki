@@ -381,9 +381,11 @@ HAproxy Run
 sudo service haproxy restart
 sudo service haproxy reload
 ```
-Installing RabbitMQ
+Installing RabbitMQ 3.7.5
+Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-Rabbit-MQ)
+
+Install plugins
 ```
-sudo apt-get install rabbitmq-server
 sudo rabbitmqctl status | grep RabbitMQ
 sudo rabbitmq-plugins enable rabbitmq_management
 sudo rabbitmq-plugins enable rabbitmq_web_stomp
@@ -403,7 +405,6 @@ Configure Rabbit:
 ```
 sudo vim /etc/rabbitmq/rabbimq.conf
 ```
-
 Insert the following
 ```
 stomp.listeners.tcp.default = 0.0.0.0:61613
@@ -414,7 +415,7 @@ web_stomp.ssl.certfile   = /home/wsgi/certs/cert.pem
 web_stomp.ssl.keyfile    = /home/wsgi/certs/privkey.pem
 web_stomp.ssl.cacertfile = /home/wsgi/certs/cacert.pem
 ```
-or
+or if version is rabbit mq version is < 3.7.5
 ```
 [
   {rabbitmq_stomp, [{tcp_listeners, [{"0.0.0.0", 61613},
