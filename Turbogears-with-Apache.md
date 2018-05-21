@@ -415,7 +415,7 @@ web_stomp.ssl.certfile   = /home/wsgi/certs/cert.pem
 web_stomp.ssl.keyfile    = /home/wsgi/certs/privkey.pem
 web_stomp.ssl.cacertfile = /home/wsgi/certs/cacert.pem
 ```
-or if version is rabbit mq version is < 3.7.5
+ONLY if RabbitMQ version is < 3.7.5 insert the following
 ```
 [
   {rabbitmq_stomp, [{tcp_listeners, [{"0.0.0.0", 61613},
