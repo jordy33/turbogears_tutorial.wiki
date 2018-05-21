@@ -57,9 +57,9 @@ Rabbit version
 ```
 sudo rabbitmqctl status
 ```
-and look for line that looks like that:
+and search for line that ****MUST have version 3.5.5:
 ```
-{rabbit,"RabbitMQ","2.6.1"},
+{rabbit,"RabbitMQ","3.7.5"},
 ```
 
 Installing Management plugin
