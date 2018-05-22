@@ -30,5 +30,5 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 26. AWS Python 3 And Mysql [[here](https://github.com/jordy33/turbogears_tutorial/wiki/AWS-Python-3-and-MySQL)]
 27. Export CSV [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Export-CSV)]
 28. Ubuntu Admin [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Ubuntu-ADMIN)]
-29. Anaconda [([here](https://github.com/jordy33/turbogears_tutorial/wiki/WSGI-with-Anaconda)]
+29. Anaconda [[here](https://github.com/jordy33/turbogears_tutorial/wiki/WSGI-with-Anaconda)]
 30. TG/Apache/Haproxy/RabbitMQ[[here](https://github.com/jordy33/turbogears_tutorial/wiki/Turbogears-with-Apache)]
