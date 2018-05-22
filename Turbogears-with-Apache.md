@@ -392,6 +392,7 @@ sudo rabbitmq-plugins enable rabbitmq_web_stomp
 sudo rabbitmqctl add_user admin pass12345
 sudo rabbitmqctl set_user_tags admin administrator
 sudo rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
+sudo rabbitmqctl delete_user guest
 sudo service rabbitmq-server stop
 sudo service rabbitmq-server start
 sudo service rabbitmq-server status
