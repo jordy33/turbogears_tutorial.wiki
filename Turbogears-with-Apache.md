@@ -415,6 +415,12 @@ web_stomp.ssl.backlog  = 1024
 web_stomp.ssl.certfile   = /home/wsgi/certs/cert.pem
 web_stomp.ssl.keyfile    = /home/wsgi/certs/privkey.pem
 web_stomp.ssl.cacertfile = /home/wsgi/certs/cacert.pem
+management.listener.port = 15672
+management.listener.ip   = 0.0.0.0
+management.listener.ssl  = true
+management.listener.ssl_opts.cacertfile = /home/wsgi/certs/cacert.pem
+management.listener.ssl_opts.certfile   = /home/wsgi/certs/cert.pem
+management.listener.ssl_opts.keyfile    = /home/wsgi/certs/privkey.pem
 ```
 If the above don't work, insert first config example from [here](https://github.com/rabbitmq/rabbitmq-server/blob/master/docs/rabbitmq.config.example)
 
