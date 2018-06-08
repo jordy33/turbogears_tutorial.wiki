@@ -155,7 +155,7 @@ class PhoneBook(DeclarativeBase):
     birthday = Column(DateTime, default=datetime.now)
     age = Column(Integer)
     phone = Column(Unicode(20))
-    loans = relationship('Loans', backref='phonebook')
+    loans = relationship('Loans',cascade="all,delete", backref='phonebook')
 
 class Loans(DeclarativeBase):
     __tablename__ = 'loans'
