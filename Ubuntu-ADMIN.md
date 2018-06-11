@@ -17,3 +17,13 @@ listener 8000
 protocol websockets
 log_dest  none
 ```
+
+Remove password
+```
+Open terminal window and type:
+
+sudo visudo
+In the bottom of the file, type the follow:
+
+username ALL=(ALL) NOPASSWD: ALL
+```
