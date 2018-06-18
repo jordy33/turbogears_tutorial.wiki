@@ -197,14 +197,15 @@ transaction.commit()
 ```
 Add another loan to the same person
 ```
-nl=Loans()
-nl.amount=700
-nl.due_date=datetime.datetime.now()
 query=DBSession.query(PhoneBook).filter_by(name=u"Diego").first()
-query.loans.append(nl)
-DBSession.add(nl)
-DBSession.flush() 
-transaction.commit()
+if query is not None:
+    nl=Loans()
+    nl.amount=700
+    nl.due_date=datetime.datetime.now()    
+    query.loans.append(nl)
+    DBSession.add(nl)
+    DBSession.flush() 
+    transaction.commit()
 ```
 Displaying items in query:
 ```
