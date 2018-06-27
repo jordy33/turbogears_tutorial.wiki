@@ -30,17 +30,18 @@ You can extract all messages from the project with the following command:
 ```
 python setup.py extract_messages
 ```
+### Update Catalog (after extracting the messages with the above command).  
+You must update the catalog with the following command: (The update will take the .POT file and will update the .po file)
+```
+python setup.py update_catalog -l es
+```
 ### Compile Catalog
 You can compile all messages from the project with the following command:
 (This will generate the .po file)
 ```
 python setup.py compile_catalog
 ```
-### Update Catalog (if you add new items, you should update). But always you need to extract messages first.  
-You can update the catalog with the following command:
-```
-python setup.py update_catalog -l es
-```
+
 You must update .po and .mo files in the destination location
 You also must restart the program to get the translation
 
