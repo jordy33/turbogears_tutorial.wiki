@@ -19,24 +19,28 @@ To fresh start a translation, you could use the following command to handle your
 ### init_catalog
 Extract all the translatable strings from your project’s files by using the following command:  
 (only one time)
+Initialize Spanish Catalog . (Only the first time)
+The country code could be es(Spanish), fr(France), zh_tw(Taiwan), jp(JAPAN), ru(Russian), or any other country code.  
+```
+python setup.py init_catalog -l es
+```
+
+You can extract all messages from the project with the following command:
+(The extract will create a .POT file)
 ```
 python setup.py extract_messages
 ```
-
-You can extract all messages from the project with the following command:
-```
-python setup.py init_catalog -l [country code]
-```
-The country code could be es(Spanish), fr(France), zh_tw(Taiwan), jp(JAPAN), ru(Russian), or any other country code.  
-
-
 ### Compile Catalog
-You can extract all messages from the project with the following command:
+You can compile all messages from the project with the following command:
+(This will generate the .po file)
 ```
 python setup.py compile_catalog
 ```
-### Update Catalog
+### Update Catalog (if you add new items, you should update). But always you need to extract messages first.  
 You can update the catalog with the following command:
 ```
-python setup.py update_catalog
+python setup.py update_catalog -l es
 ```
+You must update .po and .mo files in the destination location
+You also must restart the program to get the translation
+
