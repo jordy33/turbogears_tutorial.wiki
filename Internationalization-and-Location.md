@@ -12,6 +12,12 @@ class RootController(BaseController):
     def index(self):
         return dict(msg=_('Hello World'))
 ```
+### html
+```
+colNames: ['id', "${_('Filter name')}", "${_('Expression')}","${_('Action')}","${_('Reset Expression')}","${_('Counter')}"],
+$.alert("${_('Log has been trigger')}", { autoClose:true,type: 'success',});
+```
+
 ### Commands
 
 To fresh start a translation, you could use the following command to handle your locales:  
@@ -24,7 +30,7 @@ The country code could be es(Spanish), fr(France), zh_tw(Taiwan), jp(JAPAN), ru(
 ```
 python setup.py init_catalog -l es
 ```
-
+### Extract
 You can extract all messages from the project with the following command:
 (The extract will create a .POT file)
 ```
