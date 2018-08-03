@@ -32,3 +32,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 28. Ubuntu Admin [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Ubuntu-ADMIN)]
 29. Anaconda [[here](https://github.com/jordy33/turbogears_tutorial/wiki/WSGI-with-Anaconda)]
 30. TG/Apache/Haproxy/RabbitMQ[[here](https://github.com/jordy33/turbogears_tutorial/wiki/Turbogears-with-Apache)]
+31. Markdown to HTML [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Markdown-to-HTML)]
