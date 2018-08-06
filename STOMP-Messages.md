@@ -4,6 +4,18 @@ Update setup.py add repository stomp.py in install_requires
 ```
 "stomp.py",
 ```
+## Step 1.5
+Edit helpers.py
+```
+def stompServer():
+    return app_globals.stompServer
+
+def stompUser():
+    return app_globals.stompUserName
+
+def stompPassword():
+    return app_globals.stompPassword
+```
 ## Step 2
 Edit /lib/app_globals.py and insert in the class Globals in Init
 ```
