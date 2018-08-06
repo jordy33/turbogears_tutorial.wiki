@@ -177,6 +177,7 @@ Create a route test and insert the following
     def receiveMessage(self, **kw):
         userName = request.identity['repoze.who.userid']
         Message.post("testlistener_" + userName, 'MSG_'+kw['color'] + "|" + "Test")
+        return dict(dummy="")
 ```
 
 ## Step 5
