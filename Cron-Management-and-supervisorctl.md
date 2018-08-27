@@ -37,7 +37,7 @@ Every 5 minutes will look like this:
 5 * * * * /usr/bin/supervisorctl restart readEmail
 ```
 I easy to program running task using supervisorctl
-To load a task store the following script in  cd /etc/supervisor/conf.d/reademail.conf
+To load a task store the following script in: /etc/supervisor/conf.d/reademail.conf
 ```
 [supervisord]
 logfile=reademail.log
