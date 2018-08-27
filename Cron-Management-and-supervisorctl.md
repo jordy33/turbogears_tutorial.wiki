@@ -32,7 +32,10 @@ Real Example:
 * * * * * /usr/bin/supervisorctl restart readEmail
 ```
 This example will run every minute the command. In this case will restart the supervisorctl restart from the task reademail.
-
+Every 5 minutes will look like this:
+```
+5 * * * * /usr/bin/supervisorctl restart readEmail
+```
 I easy to program running task using supervisorctl
 To load a task store the following script in  cd /etc/supervisor/conf.d/reademail.conf
 ```
