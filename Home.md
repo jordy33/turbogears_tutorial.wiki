@@ -35,3 +35,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 31. Markdown to HTML [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Markdown-to-HTML)]
 32. Stomp Messages [[here](https://github.com/jordy33/turbogears_tutorial/wiki/STOMP-Messages)]
 33. Renew Certs and Rabbit certs [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Renew-Haproxy-certs-and-Rabbit)]
+34. Cron and supervisorctl [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Cron-Management-and-supervisorctl)]
