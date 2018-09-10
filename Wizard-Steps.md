@@ -183,8 +183,7 @@ $(document).ready(function() {
     def saveWizard(self, **kw):
         rows = []
         print(kw['parameter1'])
-        print(kw['parameter2'])
-        print(kw['endDate'])       
+        print(kw['parameter2'])    
         return dict(rows=rows)
 ```
 ### Step 5
