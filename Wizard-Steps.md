@@ -164,7 +164,8 @@ $(document).ready(function() {
 </div>
 ```
 
-### Step 4 add the following to root, test... etc (pick a controller)
+### Step 4 
+**Add the following to root, test... etc (pick a controller)**
 ```
     @expose('pythonmercuryms.templates.test.stepsExample')
     def stepsExample(self, **kw):
@@ -179,7 +180,8 @@ $(document).ready(function() {
         return dict(dedwizardtemplate=dedwizardtemplate)
 ```
 
-### Step 5 Add the route to master.mak
+### Step 5 
+**Add the route to master.mak**
 ```
 <button onclick="openTab('${_('Steps Example')}','${h.url()}/test/stepsExample/')" title="Listener">${_('Steps Example')}</button>
 ```
