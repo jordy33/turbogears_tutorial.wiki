@@ -56,7 +56,8 @@ Insert the following:
 <input id="clickMe" type="button" value="clickme" onclick="openWizardWindow();" />
 ```
 
-### Step 3 create wizardLoadingSegment.mak
+### Step 3 
+**Create wizardLoadingSegment.mak**
 add the following:
 ```
 <link href="${tg.url('/lib/css/jquery.steps.css')}" rel="stylesheet">
