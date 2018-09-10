@@ -186,8 +186,8 @@ $(document).ready(function() {
         print(kw['parameter2'])    
         return dict(rows=rows)
 ```
+
 ### Step 5
-### Step 6 
 **Add the route to master.mak**
 ```
 <button onclick="openTab('${_('Steps Example')}','${h.url()}/test/stepsExample/')" title="Listener">${_('Steps Example')}</button>
