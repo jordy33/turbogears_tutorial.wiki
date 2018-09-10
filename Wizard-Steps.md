@@ -103,9 +103,9 @@ $(document).ready(function() {
             $(this).closest('.ui-dialog-content').dialog('close');
             $.ajax({
                   type: "GET",
-                  url: '${h.url()}/admin/saveWizardDedicate',
+                  url: '${h.url()}/admin/saveWizard',
                   contentType: "application/json; charset=utf-8",
-                  data: {'nameEvent': $('#nameEvent').val(),'startDate':$('#startDate').val() ,'endDate':$('#endDate').val(),'interval':$('#interval').val(),'app-id':$('#app-id').val(),'imeis':imeis.toString()},
+                  data: {'parameter1': $('#cname').val(),'parameter2':$('#password').val()},
                   success: function(parameterdata) {
 
 
@@ -179,9 +179,16 @@ $(document).ready(function() {
         dedwizardtemplate = render_template(
             {"list": list, "parameter1": 'something'}, "mako", kw['name'])
         return dict(dedwizardtemplate=dedwizardtemplate)
+    @expose('json')
+    def saveWizard(self, **kw):
+        rows = []
+        print(kw['parameter1'])
+        print(kw['parameter2'])
+        print(kw['endDate'])       
+        return dict(rows=rows)
 ```
-
-### Step 5 
+### Step 5
+### Step 6 
 **Add the route to master.mak**
 ```
 <button onclick="openTab('${_('Steps Example')}','${h.url()}/test/stepsExample/')" title="Listener">${_('Steps Example')}</button>
