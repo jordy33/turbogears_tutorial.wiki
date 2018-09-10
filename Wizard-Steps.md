@@ -3,7 +3,8 @@
 
 Download from [[here](http://www.jquery-steps.com/Download/CompiledSources)] and check the examples from [[here](http://www.jquery-steps.com/)]
 
-### Step 2 create filte stepsExample.mak (sun environment)
+### Step 2 
+**Create file: stepsExample.mak (sun environment)**
 
 Insert the following:
 ```
