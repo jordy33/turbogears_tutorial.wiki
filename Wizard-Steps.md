@@ -1,4 +1,5 @@
-### Step 1 Download the framework
+### Step 1:
+**Download the framework**
 
 Download from [[here](http://www.jquery-steps.com/Download/CompiledSources)] and check the examples from [[here](http://www.jquery-steps.com/)]
 
