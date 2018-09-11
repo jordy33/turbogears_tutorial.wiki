@@ -125,7 +125,7 @@ $(document).ready(function() {
             $(this).closest('.ui-dialog-content').dialog('close');
             $.ajax({
                   type: "GET",
-                  url: '${h.url()}/admin/saveWizardDedicate',
+                  url: '${h.url()}/admin/saveWizard',
                   contentType: "application/json; charset=utf-8",
                   data: {'parameter1': $('#name').val(),'parameter2':$('#surname').val()},
                   success: function(parameterdata) {
