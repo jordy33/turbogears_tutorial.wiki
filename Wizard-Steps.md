@@ -197,19 +197,18 @@ $(document).ready(function() {
         dedwizardtemplate = render_template(
             {"list": list, "parameter1": 'something'}, "mako", kw['name'])
         return dict(dedwizardtemplate=dedwizardtemplate)
-    @expose('json')
-    def saveWizard(self, **kw):
-        rows = []
-        print(kw['parameter1'])
-        print(kw['parameter2'])    
-        return dict(rows=rows)
     @expose()
     def asyncStep(self, **kw):
         localtz = 'America/Mexico_City'
         oper_localtime = datetime.now(pytz.timezone(localtz))
         dedwizardtemplate = render_template({"user": request.identity["repoze.who.userid"],"cal":kw['cal'],"current_time":oper_localtime.strftime('%Y-%m-%dT%H:%M:%S')}, "mako", 'pythonmercuryms.templates.test.asyncStep')
         return dedwizardtemplate
-```
+    @expose('json')
+    def saveWizard(self, **kw):
+        rows = []
+        print(kw['parameter1'])
+        print(kw['parameter2'])    
+        return dict(rows=rows)```
 ### Step 5 
 **Add asyncStep.mak
 ```
