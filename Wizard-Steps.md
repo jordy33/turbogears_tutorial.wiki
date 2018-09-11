@@ -24,8 +24,8 @@ Insert the following:
                               var winHeight = 750; //Math.round(window.innerHeight * .50)
                               var winWidth = 1200;//Math.round(window.innerWidth * .50)
 
-                              if ($("#addWizardForm").length){
-                                  $("#addWizardForm").remove();
+                              if ($("#wizardForm").length){
+                                  $("#wizardForm").remove();
                               }
                               var newDiv = $(document.createElement('div'));
 
