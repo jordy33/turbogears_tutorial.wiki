@@ -19,11 +19,8 @@ Insert the following:
                           data: { 'name':'pythonmercuryms.templates.test.wizardLoadingSegment' },
                           success: function(parameterdata) {
                               //Insert HTML code
-                              //$( "#addAssignForm" ).html(parameterdata.expressionformtemplate);
-
                               var winHeight = 750; //Math.round(window.innerHeight * .50)
                               var winWidth = 1200;//Math.round(window.innerWidth * .50)
-
                               if ($("#wizardForm").length){
                                   $("#wizardForm").remove();
                               }
