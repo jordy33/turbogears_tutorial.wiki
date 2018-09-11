@@ -53,6 +53,7 @@ Insert the following:
                      });
             }
 </script>
+
 <input id="clickMe" type="button" value="clickme" onclick="openWizardWindow();" />
 ```
 
@@ -68,14 +69,12 @@ add the following:
 <script type="text/javascript">
 $(document).ready(function() {
 
-    var form = $("#example-form");
+    var form = $("#wizardForm");
     form.validate({
         errorPlacement: function errorPlacement(error, element) { element.before(error); },
         rules: {
-            cname: {
-                required: true,
-                minlength: 2
-            }
+            confirm: {equalTo: "#password"},
+            cname: {required: true, minlength: 2},
         },
         messages: {
             cname: {
@@ -84,12 +83,35 @@ $(document).ready(function() {
             }
         }
     });
-    form.children("div").steps({
+    form.steps({
         headerTag: "h3",
         bodyTag: "section",
         transitionEffect: "slideLeft",
         onStepChanging: function (event, currentIndex, newIndex)
         {
+                if (currentIndex === 1)
+                {
+                    if ($("#choose > option:selected").val() === "1")
+                    {
+                        form.steps("remove", 2);
+                        // In this case you could also use add instead of insert
+                        form.steps("insert", 2, {
+                            title: "Insert Range",
+                            contentMode: "async",
+                            contentUrl: "https://mercury.dudewhereismy.mx/test/asyncStep?cal=1"
+                        });
+                    }
+                    else{
+                        form.steps("remove", 2);
+                        // In this case you could also use add instead of insert
+                        form.steps("insert", 2, {
+                            title: "Insert Calendar",
+                            contentMode: "async",
+                            contentUrl: "https://mercury.dudewhereismy.mx/test/asyncStep?cal=0"
+                        });
+                    }
+                }
+
             form.validate().settings.ignore = ":disabled,:hidden";
             return form.valid();
         },
@@ -103,9 +125,9 @@ $(document).ready(function() {
             $(this).closest('.ui-dialog-content').dialog('close');
             $.ajax({
                   type: "GET",
-                  url: '${h.url()}/admin/saveWizard',
+                  url: '${h.url()}/admin/saveWizardDedicate',
                   contentType: "application/json; charset=utf-8",
-                  data: {'parameter1': $('#cname').val(),'parameter2':$('#password').val()},
+                  data: {'parameter1': $('#name').val(),'parameter2':$('#surname').val()},
                   success: function(parameterdata) {
 
 
@@ -120,49 +142,47 @@ $(document).ready(function() {
     });
 
 });
-
 </script>
 
-<div id="addWizardForm" title="${_('Filter')} 01">
-    <form id="example-form" action="#">
-        <div>
-        <h3>Account</h3>
-        <section>
-            <label for="cname">Name</label>
-            <em>*</em><input id="cname" name="name" size="25" class="required" minlength="2" />
-            <label for="password">Password *</label>
-            <input id="password" name="password" type="text" class="required">
-            <label for="confirm">Confirm Password *</label>
-            <input id="confirm" name="confirm" type="text" class="required">
-            <p>(*) Mandatory</p>
-        </section>
-        <h3>Profile</h3>
-        <section>
-            <label for="name">First name *</label>
-            <input id="name" name="name" type="text" class="required">
-            <label for="surname">Last name *</label>
-            <input id="surname" name="surname" type="text" class="required">
-            <label for="email">Email *</label>
-            <input id="email" name="email" type="text" class="required email">
-            <label for="address">Address</label>
-            <input id="address" name="address" type="text">
-            <p>(*) Mandatory</p>
-        </section>
-        <h3>Hints</h3>
-        <section>
-            <ul>
-                <li>Foo</li>
-                <li>Bar</li>
-                <li>Foobar</li>
-            </ul>
-        </section>
-        <h3>Finish</h3>
-        <section>
-            <input id="acceptTerms" name="acceptTerms" type="checkbox" class="required"> <label for="acceptTerms">I agree with the Terms and Conditions.</label>
-        </section>
-        </div>
-    </form>
-</div>
+<form id="wizardForm" action="#">
+    <h3>Account</h3>
+    <section>
+        <label for="cname">Account Name</label>
+        <em>*</em><input id="cname" name="name" size="25" class="required" minlength="2" />
+        <label for="password">Password *</label>
+        <input id="password" name="password" type="text" class="required">
+        <label for="confirm">Confirm Password *</label>
+        <input id="confirm" name="confirm" type="text" class="required">
+        <p>(*) Mandatory</p>
+    </section>
+    <h3>Profile</h3>
+    <section>
+        <label for="name">First name *</label>
+        <input id="name" name="name" type="text" class="required">
+        <label for="surname">Last name *</label>
+        <input id="surname" name="surname" type="text" class="required">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="text" class="required email">
+        <label for="address">Address</label>
+        <input id="address" name="address" type="text">
+        <label for="age">Age</label>
+        <input id="age" name="age" type="text" class="required number">
+        <label for="choose">Payment</label>
+        <br>
+        <select id="choose">
+            <option value="0" selected="selected">Calendar</option>
+            <option value="1">Date Range</option>
+        </select>
+        <p>(*) Mandatory</p>
+    </section>
+    <h3>Calendar</h3>
+    <section data-mode="async" data-url="https://mercury.dudewhereismy.mx/test/asyncStep?cal=0">
+    </section>
+    <h3>Finish</h3>
+    <section>
+        <input id="acceptTerms" name="acceptTerms" type="checkbox" class="required"> <label for="acceptTerms">I agree with the Terms and Conditions.</label>
+    </section>
+</form>
 ```
 
 ### Step 4 
@@ -185,9 +205,55 @@ $(document).ready(function() {
         print(kw['parameter1'])
         print(kw['parameter2'])    
         return dict(rows=rows)
+    @expose()
+    def asyncStep(self, **kw):
+        localtz = 'America/Mexico_City'
+        oper_localtime = datetime.now(pytz.timezone(localtz))
+        dedwizardtemplate = render_template({"user": request.identity["repoze.who.userid"],"cal":kw['cal'],"current_time":oper_localtime.strftime('%Y-%m-%dT%H:%M:%S')}, "mako", 'pythonmercuryms.templates.test.asyncStep')
+        return dedwizardtemplate
 ```
+### Step 5 
+**Add asyncStep.mak
+```
+%if cal=='1':
+    <label for="startDate">Fecha de inicio *</label>
+    <input id="startDate" name="startDate" type="datetime-local" class="required" value="${current_time}">
+    <label for="endDate">Fecha de fin *</label>
+    <input id="endDate" name="endDate" type="datetime-local" class="required" value="${current_time}">
+%else:
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th> DOW </th>
+                    % for index in range(0,24):
+                        <th>${ index }</th>
+                    % endfor
+                    </tr>
+                </thead>
+                % for item in ('Mon', 'Tue','Wed','Thr','Fri','Sat','Sun'):
+                   <tr>
+                      <th scope="row">${item}</th>
 
-### Step 5
+                        % for ndx in range(0,24):
+                            <td>
+                                <div class="checkbox">
+                                        <label>
+                                        <input name="Mon0" id="Mon0" type="checkbox" value="X" >
+                                        <input type="hidden" name="Mon0" value="*" />
+                                        </label>
+                                </div>
+                            </td>
+                        % endfor
+                  </tr>
+                % endfor
+            </table>
+            </div>
+                   <button>Guardar</button>
+            </div>
+            </form>
+%endif
+```
+### Step 6
 **Add the route to master.mak**
 ```
 <button onclick="openTab('${_('Steps Example')}','${h.url()}/test/stepsExample/')" title="Listener">${_('Steps Example')}</button>
