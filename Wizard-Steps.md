@@ -191,8 +191,6 @@ $(document).ready(function() {
     @expose('pythonmercuryms.templates.test.stepsExample')
     def stepsExample(self, **kw):
         return dict(user=request.identity["repoze.who.userid"])
-
-
     @expose('json')
     def loadWizard(self, **kw):
         list = []
