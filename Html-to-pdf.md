@@ -41,17 +41,13 @@ from pathlib import Path
 import pdfkit
 from tg import render_template
 
-class ExportPDF():
-    """
-     Export PDF
-    """
-    @classmethod
-    def create(cls, list,name,url):
+@classmethod
+    def create(cls, parameters,name,url):
         cwd=os.getenv('MERCURY_DIR')
         np=cwd.rfind("/")+1
         who=whoami()
         if who=="":
-            error="PDF Failure"
+            error="CSV Failure"
             reason="User not logged"
             message = "The following {} occured, this is due to {}, please DEBUG the url : {}".format(error, reason,url)
             abort(status_code=500, detail=message)
@@ -74,11 +70,10 @@ class ExportPDF():
             'encoding': "UTF-8",
             'quiet': '',
         }
-        body = render_template({"list": list}, "mako", url)
+        body = render_template(parameters, "mako", url)
         pdfkit.from_string(body, file_name, options=options)
 
-        return "/"+who+"_"+name+".pdf"
-```
+        return "/"+who+"_"+name+".pdf"``
 
 STEP 2
 
@@ -94,7 +89,8 @@ At bottom:
     @expose('pythonmercuryms.templates.test.pdf')
     def pdf(self):
         list=[]
-        file_name=ExportPDF.create(list,"pdftest","pythonmercuryms.templates.test.pdfexample")
+        file_name=ExportPDF.create({"parameter1": 'Jorge'},"pdftest","pythonmercuryms.templates.test.pdfexample")
+        print("fn:{}".format(file_name))
         return dict(file_name=file_name)
 ```
 
@@ -129,7 +125,7 @@ STEP 4
 
 ```
 <p>Hello</p>
-<p>World</p>
+<p>${parameter1}</p>
 ```
 
 
