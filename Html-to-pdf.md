@@ -1,5 +1,7 @@
 ### Install software for ubuntu 16.04
 
+Click [[here](https://wkhtmltopdf.org/)] for additional configuration info
+
 Install Xvfd:
 ```
 $ sudo apt-get install xvfb
