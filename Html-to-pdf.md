@@ -96,7 +96,7 @@ class ExportCVS():
 
 class ExportPDF():
     """
-     Export CVS
+     Export PDF
     """
     @classmethod
     def create(cls, list,name,url):
