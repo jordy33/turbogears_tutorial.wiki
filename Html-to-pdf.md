@@ -74,7 +74,7 @@ from tg import render_template
         pdfkit.from_string(body, file_name, options=options)
 
         return "/"+who+"_"+name+".pdf"``
-
+```
 STEP 2
 
 **Add the following to test controller**
