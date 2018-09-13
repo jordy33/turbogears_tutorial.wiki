@@ -104,7 +104,7 @@ class ExportPDF():
         np=cwd.rfind("/")+1
         who=whoami()
         if who=="":
-            error="CSV Failure"
+            error="PDF Failure"
             reason="User not logged"
             message = "The following {} occured, this is due to {}, please DEBUG the url : {}".format(error, reason,url)
             abort(status_code=500, detail=message)
