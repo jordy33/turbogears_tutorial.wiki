@@ -15,3 +15,8 @@ Install flashplugin:
 ```
 $ sudo apt-get install flashplugin-nonfree
 ```
+Modify setup.py
+**Add to install requires**
+```
+"pdfkit"
+```
