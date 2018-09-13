@@ -132,6 +132,7 @@ STEP 4
 STEP 5:
 
 **Add to master.mak the following**
+
 ```
 <button onclick="openTab('${_('pdf')}','${h.url()}/test/pdf/')" title="PDF">${_('pdf')}</button>
 ```
