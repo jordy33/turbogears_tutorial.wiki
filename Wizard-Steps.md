@@ -4,9 +4,13 @@
 Download from [[here](http://www.jquery-steps.com/Download/CompiledSources)] and check the examples from [[here](http://www.jquery-steps.com/)]
 
 Download dynforms.js from [[here](https://github.com/jordy33/turbogears_tutorial/blob/master/misc/dynforms.js)]
+
 Download forms.css from [[here](https://github.com/jordy33/turbogears_tutorial/blob/master/misc/forms.css)]
+
 Download undo.png from [[here](https://github.com/jordy33/turbogears_tutorial/blob/master/misc/undo.png)]
+
 Download del.png from [[here](https://github.com/jordy33/turbogears_tutorial/blob/master/misc/del.png)]
+
 
 ### Step 2 
 **Create file: stepsExample.mak (sun environment)**
@@ -61,6 +65,7 @@ Insert the following:
 
 ### Step 3 
 **Create wizardLoadingSegment.mak**
+
 Add the following:
 
 ```
