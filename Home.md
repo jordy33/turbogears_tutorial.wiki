@@ -36,5 +36,5 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 32. Stomp Messages [[here](https://github.com/jordy33/turbogears_tutorial/wiki/STOMP-Messages)]
 33. Renew Certs and Rabbit certs [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Renew-Haproxy-certs-and-Rabbit)]
 34. Cron and supervisorctl [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Cron-Management-and-supervisorctl)]
-35. Steps Wizard [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Wizard-Steps)]
+35. Steps Wizard with TW2[[here](https://github.com/jordy33/turbogears_tutorial/wiki/Wizard-Steps)]
 36. HTML2PDF [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Html-to-pdf)]
