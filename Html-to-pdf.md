@@ -41,7 +41,11 @@ from pathlib import Path
 import pdfkit
 from tg import render_template
 
-@classmethod
+class ExportPDF():
+    """
+     Export CVS
+    """
+    @classmethod
     def create(cls, parameters,name,url):
         cwd=os.getenv('MERCURY_DIR')
         np=cwd.rfind("/")+1
@@ -73,7 +77,7 @@ from tg import render_template
         body = render_template(parameters, "mako", url)
         pdfkit.from_string(body, file_name, options=options)
 
-        return "/"+who+"_"+name+".pdf"``
+        return "/"+who+"_"+name+".pdf"
 ```
 STEP 2
 
