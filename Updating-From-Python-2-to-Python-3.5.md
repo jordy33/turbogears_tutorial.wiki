@@ -2,8 +2,16 @@ Mac Install Python3 (version 3.5.2)
 
 [Download here](https://www.python.org/downloads/mac-osx/)
 
+Download six from [[here](https://test.pypi.org/project/six/#files)]
+Unpack and Install with the following command:
+```
+python setup.py install
+```
+
+
 Open Terminal
 ```
+
 sudo -i
 sudo pip uninstall virtualenv
 sudo pip uninstall virtualenvwrapper
