@@ -1,4 +1,4 @@
-Step 1. Install the following with ubuntu 16.04
+Step 1. Install the following in ubuntu 16.04
 
 ```
 sudo apt-get update
@@ -6,7 +6,7 @@ sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
 sudo apt-get install certbot
 ```
-Step 2. Stop all services in port 80 or 443
+Step 2. Stop all services in port 80 or 443 and create certificate
 
 ```
 sudo certbot certonly --standalone -d instala.dwim.mx
