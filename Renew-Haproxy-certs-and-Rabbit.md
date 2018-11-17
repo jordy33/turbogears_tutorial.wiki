@@ -3,13 +3,39 @@
 sudo service apache2 stop
 sudo service haproxy stop
 ```
+### Delete old certs
+```
+cd /etc/letsencrypt/live/dudewhereismy.com.mx/
+rm *
+```
 
 ### Create certs
-
 ```
 sudo certbot certonly --standalone -d dudewhereismy.com.mx -d www.dudewhereismy.com.mx -d sun.dudewhereismy.com.mx -d stomp.dudewhereismy.com.mx -d pluto.dudewhereismy.com.mx -d venus.dudewhereismy.com.mx -d mercury.dudewhereismy.com.mx -d earth.dudewhereismy.com.mx -d cygnus.dudewhereismy.com.mx -d orion.dudewhereismy.com.mx -d jupiter.dudewhereismy.com.mx
 ```
 
+### Look where the new certs are located
+
+```
+Waiting for verification...
+Cleaning up challenges
+
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at:
+   /etc/letsencrypt/live/dudewhereismy.com.mx-0004/fullchain.pem
+   Your key file has been saved at:
+   /etc/letsencrypt/live/dudewhereismy.com.mx-0004/privkey.pem
+```
+
+###In this case
+```
+/etc/letsencrypt/live/dudewhereismy.com.mx-0004/
+```
+
+Copy to from new location:
+```
+cp /etc/letsencrypt/live/dudewhereismy.com.mx-0004/* .
+```
 ### Update certs
 ```
 DOMAIN='dudewhereismy.com.mx' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/$DOMAIN.pem'
@@ -35,3 +61,4 @@ Start Services
 sudo service apache2 start
 sudo service haproxy start
 ```
+
