@@ -32,7 +32,7 @@ IMPORTANT NOTES:
 /etc/letsencrypt/live/dudewhereismy.com.mx-0004/
 ```
 
-Copy to from new location:
+### Copy from the new location to the certs directory:
 ```
 cd /etc/letsencrypt/live/dudewhereismy.com.mx/
 cp /etc/letsencrypt/live/dudewhereismy.com.mx-0004/* .
