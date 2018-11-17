@@ -27,13 +27,14 @@ IMPORTANT NOTES:
    /etc/letsencrypt/live/dudewhereismy.com.mx-0004/privkey.pem
 ```
 
-###In this case
+### In this example:
 ```
 /etc/letsencrypt/live/dudewhereismy.com.mx-0004/
 ```
 
 Copy to from new location:
 ```
+cd /etc/letsencrypt/live/dudewhereismy.com.mx/
 cp /etc/letsencrypt/live/dudewhereismy.com.mx-0004/* .
 ```
 ### Update certs
