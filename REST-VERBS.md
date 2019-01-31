@@ -9,11 +9,11 @@ For any given HTTP GET API, if the resource is found on the server then it must 
 
 In case resource is NOT found on server then it must return HTTP response code 404 (NOT FOUND). Similarly, if it is determined that GET request itself is not correctly formed then server will return HTTP response code 400 (BAD REQUEST).
 
-Example request URIs
-HTTP GET http://www.appdomain.com/users
-HTTP GET http://www.appdomain.com/users?size=20&page=5
-HTTP GET http://www.appdomain.com/users/123
-HTTP GET http://www.appdomain.com/users/123/address
+Example request URIs  
+HTTP GET http://www.appdomain.com/users  
+HTTP GET http://www.appdomain.com/users?size=20&page=5  
+HTTP GET http://www.appdomain.com/users/123  
+HTTP GET http://www.appdomain.com/users/123/address . 
 
 ### HTTP POST
 Use POST APIs to create new subordinate resources, e.g. a file is subordinate to a directory containing it or a row is subordinate to a database table. Talking strictly in terms of REST, POST methods are used to create a new resource into the collection of resources.
@@ -26,9 +26,9 @@ Responses to this method are not cacheable, unless the response includes appropr
 
 Please note that POST is neither safe nor idempotent and invoking two identical POST requests will result in two different resources containing the same information (except resource ids).
 
-Example request URIs
-HTTP POST http://www.appdomain.com/users
-HTTP POST http://www.appdomain.com/users/123/accounts
+Example request URIs  
+HTTP POST http://www.appdomain.com/users  
+HTTP POST http://www.appdomain.com/users/123/accounts  
 
 ### HTTP PUT
 Use PUT APIs primarily to update existing resource (if the resource does not exist then API may decide to create a new resource or not). If a new resource has been created by the PUT API, the origin server MUST inform the user agent via the HTTP response code 201 (Created) response and if an existing resource is modified, either the 200 (OK) or 204 (No Content) response codes SHOULD be sent to indicate successful completion of the request.
@@ -36,9 +36,9 @@ Use PUT APIs primarily to update existing resource (if the resource does not exi
 If the request passes through a cache and the Request-URI identifies one or more currently cached entities, those entries SHOULD be treated as stale. Responses to this method are not cacheable.
 
 The difference between the POST and PUT APIs can be observed in request URIs. POST requests are made on resource collections whereas PUT requests are made on an individual resource.
-Example request URIs
-HTTP PUT http://www.appdomain.com/users/123
-HTTP PUT http://www.appdomain.com/users/123/accounts/456
+Example request URIs  
+HTTP PUT http://www.appdomain.com/users/123  
+HTTP PUT http://www.appdomain.com/users/123/accounts/456  
 
 ### HTTP DELETE
 As the name applies, DELETE APIs are used to delete resources (identified by the Request-URI).
@@ -49,9 +49,9 @@ DELETE operations are idempotent. If you DELETE a resource, it’s removed from 
 
 If the request passes through a cache and the Request-URI identifies one or more currently cached entities, those entries SHOULD be treated as stale. Responses to this method are not cacheable.
 
-Example request URIs
-HTTP DELETE http://www.appdomain.com/users/123
-HTTP DELETE http://www.appdomain.com/users/123/accounts/456
+Example request URIs  
+HTTP DELETE http://www.appdomain.com/users/123  
+HTTP DELETE http://www.appdomain.com/users/123/accounts/456 . 
 
 Download SOAP UI from [here](https://www.soapui.org/downloads/soapui.html) and install
 It will be used for testing the verbs PUT,POST,DELETE
