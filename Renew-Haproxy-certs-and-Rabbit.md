@@ -6,7 +6,7 @@ sudo service haproxy stop
 ### Delete old certs
 ```
 sudo cd /etc/letsencrypt/live/dudewhereismy.com.mx/
-sudo -fr rm *
+
 ```
 
 ### Create certs
