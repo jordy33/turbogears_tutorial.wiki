@@ -3,11 +3,7 @@
 sudo service apache2 stop
 sudo service haproxy stop
 ```
-### Delete old certs
-```
-sudo cd /etc/letsencrypt/live/dudewhereismy.com.mx/
 
-```
 
 ### Create certs
 ```
