@@ -398,6 +398,12 @@ sudo service rabbitmq-server start
 sudo service rabbitmq-server status
 
 ```
+Create User:
+```
+sudo rabbitmqctl add_user dwim gpscontrol1
+sudo rabbitmqctl set_user_tags dwim administrator
+sudo rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
+```
 Check service:
 ```
 http://<ip>:15672
