@@ -1,0 +1,53 @@
+```
+certbot --server https://acme-v02.api.letsencrypt.org/directory -d *.dudewhereismy.mx --manual --preferred-challenges dns-01 certonly
+```
+```
+Certbot can obtain and install HTTPS/TLS/SSL certificates.  By default,
+it will attempt to use a webserver both for obtaining and installing the
+certificate. 
+certbot: error: unrecognized arguments: --manueal
+root@test:~# certbot --server https://acme-v02.api.letsencrypt.org/directory -d *.dudewhereismy.mx --manual --preferred-challenges dns-01 certonly
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Plugins selected: Authenticator manual, Installer None
+Starting new HTTPS connection (1): acme-v02.api.letsencrypt.org
+Obtaining a new certificate
+Performing the following challenges:
+dns-01 challenge for dudewhereismy.mx
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+NOTE: The IP of this machine will be publicly logged as having requested this
+certificate. If you're running certbot in manual mode on a machine that is not
+your server, please ensure you're okay with that.
+
+Are you OK with your IP being logged?
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: Y
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Please deploy a DNS TXT record under the name
+_acme-challenge.dudewhereismy.mx with the following value:
+
+rF9Pc7WVKYxyOiNndvb9weQmvShcCFGzpZf320Utg0g
+
+Before continuing, verify the record is deployed.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Press Enter to Continue
+
+```
+
+```
+dig -t txt _acme-challenge.dudewhereismy.mx
+```
+Response
+```
+;; ANSWER SECTION:
+_acme-challenge.dudewhereismy.mx. 300 IN TXT	"rF9Pc7WVKYxyOiNndvb9weQmvShcCFGzpZf320Utg0g"
+```
+
+When done
+```
+Waiting for verification...
+Resetting dropped connection: acme-v02.api.letsencrypt.org
+Resetting dropped connection: acme-v02.api.letsencrypt.org
+Cleaning up challenges
+```
