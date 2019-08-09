@@ -63,10 +63,27 @@ Waiting for verification...
 Resetting dropped connection: acme-v02.api.letsencrypt.org
 Resetting dropped connection: acme-v02.api.letsencrypt.org
 Cleaning up challenges
+Press Enter to Continue
+Waiting for verification...
+Cleaning up challenges
+
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at:
+   /etc/letsencrypt/live/dudewhereismy.mx-0010/fullchain.pem
+   Your key file has been saved at:
+   /etc/letsencrypt/live/dudewhereismy.mx-0010/privkey.pem
+   Your cert will expire on 2019-11-07. To obtain a new or tweaked
+   version of this certificate in the future, simply run certbot
+   again. To non-interactively renew *all* of your certificates, run
+   "certbot renew"
+ - If you like Certbot, please consider supporting our work by:
+
+   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+   Donating to EFF:                    https://eff.org/donate-le
 ```
 ### Step 4 
 
-Copy the certificates update de DOMAIN variable with the live directory trailing (-0010). Dewpending where certo bot live the new certificates
+Copy the certificates update de DOMAIN variable with the live directory trailing (-0010). Depending where certo bot install the new certificates
 
 ```
 DOMAIN='dudewhereismy.mx-0010' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/dudewhereismy.mx.pem'
