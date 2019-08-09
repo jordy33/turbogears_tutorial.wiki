@@ -6,7 +6,7 @@ sudo service rabbitmq-server stop
 ```
 ### Step 2: Create certificates
 ```
-certbot --server https://acme-v02.api.letsencrypt.org/directory -d *.dudewhereismy.mx --manual --preferred-challenges dns-01 certonly
+sudo certbot --server https://acme-v02.api.letsencrypt.org/directory -d *.dudewhereismy.mx --manual --preferred-challenges dns-01 certonly
 ```
 ```
 Certbot can obtain and install HTTPS/TLS/SSL certificates.  By default,
@@ -86,7 +86,7 @@ IMPORTANT NOTES:
 Copy the certificates update de DOMAIN variable with the live directory trailing (-0010). Depending where certo bot install the new certificates
 
 ```
-DOMAIN='dudewhereismy.mx-0010' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/dudewhereismy.mx.pem'
+sudo DOMAIN='dudewhereismy.mx-0010' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/dudewhereismy.mx.pem'
 ```
 ### Step 5 
 
