@@ -56,3 +56,7 @@ Cleaning up challenges
 DOMAIN='dudewhereismy.mx-0010' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/dudewhereismy.mx.pem'
 ```
 
+```
+sudo cp /etc/letsencrypt/live/dudewhereismy.mx-0010/cert.pem /home/wsgi/certs/.
+sudo cp /etc/letsencrypt/live/dudewhereismy.mx-0010/privkey.pem /home/wsgi/certs/.
+```
