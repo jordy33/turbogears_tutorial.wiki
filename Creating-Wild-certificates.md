@@ -44,7 +44,8 @@ Press Enter to Continue
 ### Step 3 Go to akky and deploy the DNS record
 
 ```
-Go To akky
+Go To akky and deploy the TXT record
+_acme-challenge.dudewhereismy.mx with the value rF9Pc7WVKYxyOiNndvb9weQmvShcCFGzpZf320Utg0g
 ```
 ### Step 4: Check the TXT record is alive
 ```
@@ -56,7 +57,7 @@ dig -t txt _acme-challenge.dudewhereismy.mx
 _acme-challenge.dudewhereismy.mx. 300 IN TXT	"rF9Pc7WVKYxyOiNndvb9weQmvShcCFGzpZf320Utg0g"
 ```
 
-When done
+If the response is alive continue to the next step
 
 ```
 Waiting for verification...
