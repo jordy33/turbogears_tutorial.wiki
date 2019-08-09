@@ -57,6 +57,7 @@ DOMAIN='dudewhereismy.mx-0010' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAI
 ```
 
 ```
+sudo cp /home/wsgi/Python-3.5.2/lib/python3.5/site-packages/pip/_vendor/certifi/cacert.pem  /home/wsgi/certs/.
 sudo cp /etc/letsencrypt/live/dudewhereismy.mx-0010/cert.pem /home/wsgi/certs/.
 sudo cp /etc/letsencrypt/live/dudewhereismy.mx-0010/privkey.pem /home/wsgi/certs/.
 ```
