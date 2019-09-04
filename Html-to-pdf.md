@@ -165,3 +165,8 @@ b = bytes(a, 'iso-8859-1')
 c=b.decode('utf-8')
 print(c)
 ```
+
+The result in c:
+```
+Solución útil y apañada a UTF-8
+```
