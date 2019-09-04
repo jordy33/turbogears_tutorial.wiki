@@ -140,3 +140,28 @@ STEP 5:
 ```
 <button onclick="openTab('${_('pdf')}','${h.url()}/test/pdf/')" title="PDF">${_('pdf')}</button>
 ```
+
+PDF needs utf-8 if is encoded in other we must translate:
+
+Decode in Python 3
+Decode byte array in Python 3 (Python Shell 3.7.2):
+```
+>>> bytes([0xE0]).decode('iso-8859-1')
+'à'
+>>> b'\xe0'.decode('iso-8859-1')
+'à'
+>>> bytes([0xC3, 0xA0]).decode('utf-8')
+'à'
+>>> b'\xc3\xa0'.decode('utf-8')
+'à'
+>>> b'\xc3\xa0'.decode()
+'à'
+```
+
+Example From iso-8859-1 to utf8:
+```
+a='SoluciÃ³n Ãºtil y apaÃ±ada a UTF-8'
+b = bytes(a, 'iso-8859-1')
+c=b.decode('utf-8')
+print(c)
+```
