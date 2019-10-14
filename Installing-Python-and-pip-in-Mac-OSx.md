@@ -1,3 +1,9 @@
+If you have Mac Os Catalina
+
+You don't need to install python3 it comes bundle with python 3.7.3
+
+If you have an older Mac follow the above procedure:
+
 This tutorial will cover setting up a Python Environment from scratch on a Mac.
 Install Python
 Python comes installed on the latest Mac OS versions. To see if you already have Python installed, type Command+SpaceBar to bring up search, and search for “Terminal”. Locate your Python installation on the command line by typing:  
