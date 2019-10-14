@@ -45,3 +45,10 @@ pip install webob==1.7.4
 pip install nose
 pip install coverage
 ```
+
+
+Catalina
+```
+pip install mysql-connector-python
+```
+
