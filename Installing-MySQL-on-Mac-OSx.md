@@ -8,6 +8,11 @@ http://dev.mysql.com/downloads/mysql/
 ```
 echo 'export PATH=/usr/local/mysql/bin:$PATH' >> ~/.bash_profile
 ```
+Catalina:
+```
+echo 'export PATH=/usr/local/mysql/bin:$PATH' >> ~/.zshrc
+```
+
 ### Change provisional password:
 ```
 mysql -u root -p  
