@@ -11,6 +11,20 @@ sudo pip install --ignore-installed six
 pip install virtualenv
 pip install virtualenvwrapper
 ```
+
+If you have Catalina:
+```
+sudo -H pip3 install mkvirtualenv  
+sudo -H pip3 install virtualenvwrapper
+
+```
+Edit ~/.zshrc
+```
+export WORKON_HOME=~/.virtualenvs
+export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
+source /usr/local/bin/virtualenvwrapper.sh
+```
+
 ### Configuration
 In order to use virtualenvwrapper you should add two lines to your shell startup .bash_profile file at ~ directory.  
 
