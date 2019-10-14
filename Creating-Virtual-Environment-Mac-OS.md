@@ -40,6 +40,11 @@ rmvirtualenv - used to remove an existing virtual environment. The environment m
 workon - used to activate a virtual environment. Will also list all existing virtual environments if no argument is passed.
 deactivate - used to deactivate the currently active virtual environment. Note that workon will automatically deactivate the current environment before activating a new one.
 ```
+
+For catalina to create a virtualenv:
+```
+python3 -m venv ~/.virtualenvs/test
+```
 _Note: In order to start using the wrapper you must exit your terminal session and open again to gain access to the commands._
 
 
