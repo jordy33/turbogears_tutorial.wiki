@@ -36,7 +36,8 @@ sudo pip install virtualenvwrapper
 Exit terminal and open a new one.
 
 Test how to create a new virtual environment with python 3 (the new library is mysqlclient)
-Check that MySQL-python is not required. MySQL-python will only run with python 2 (with python3 is discarded)
+You must install MySQL in order to mysqlclient to successfuly install
+
 ```
 mkvirtualenv --no-site-packages --python=$p3 myproyenv
 pip install tg.devtools mysqlclient 
@@ -47,8 +48,5 @@ pip install coverage
 ```
 
 
-Catalina
-```
-pip install mysql-connector-python
-```
+
 
