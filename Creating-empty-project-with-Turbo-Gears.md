@@ -2,12 +2,13 @@ Creating a project using Turbogears:
 ```
 cd ~  
 mkvirtualenv --no-site-packages myprojectenv  
-pip install tg.devtools MySQL-python  
+pip3 install tg.devtools mysqlclient 
 ```
 The following will create all the project files and structure according the parameters passed  
 ```
 gearbox quickstart -s -a -m myprojectname  
-cd myprojectname  
+cd myprojectname
+pip install -e .
 ```
 
 Gearbox optional arguments:
@@ -34,31 +35,6 @@ optional arguments:
   --minimal-quickstart  Throw away example boilerplate from quickstart project
 ```
 
-### Warning!!! be sure to add the transaction<=2.0.2 in file setup.py. Modify install_requires variable. See Below.
-
-```objc
-The file setup.py (created within the project structure) contains all the modules of the project. 
-If you need modules add in the list install-requires contained in setup.py (Example below)
-Pip install -e . "what it does is to take the install_requires list to install the required modules"
-Every time you add a new module you must run again pip install -e .
-
-setup.py example:
-install_requires = [
-    "TurboGears2 >= 2.3.9",
-    "Beaker >= 1.8.0",
-    "Kajiki >= 0.3.5",
-    "Mako",
-    "zope.sqlalchemy >= 0.4",
-    "sqlalchemy",
-    "alembic",
-    "repoze.who",
-    "tw2.forms",
-    "tgext.admin >= 0.6.1",
-    "WebHelpers2",
-    "transaction <= 2.0.2"
-]
-```
-
 The following command will install all the modules required in the project: 
 ```
 pip install -e .  
@@ -67,9 +43,11 @@ Modify the file development.ini (created within the project structure) and chang
 ```  
 sqlalchemy.url = sqlite:///%(here)s/devdata.db
 ```  
-with
+### with (Substitute <myuser> <mypassword> and <mydatabase> with your own parameters.
+### You should previously created the database inside mysql engine
+
 ```  
-sqlalchemy.url = mysql://myuser:mypassword@127.0.0.1/mydatabase
+sqlalchemy.url = mysql://<myuser>:<mypassword>@127.0.0.1/<mydatabase>
 ```  
 ## NOTE: You must create the database with the following command inside mysql terminal client:
 ```
