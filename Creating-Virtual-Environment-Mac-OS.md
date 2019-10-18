@@ -16,7 +16,7 @@ Uninstall virtualenv (Enter like root)
 sudo -i
 sudo pip uninstall virtualenv
 sudo pip uninstall virtualenvwrapper
-sudo pip3 install mkvirtualenv  
+sudo pip3 install virtualenv  
 sudo pip3 install virtualenvwrapper
 exit
 ```
