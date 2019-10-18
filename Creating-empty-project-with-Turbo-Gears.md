@@ -43,12 +43,17 @@ Modify the file development.ini (created within the project structure) and chang
 ```  
 sqlalchemy.url = sqlite:///%(here)s/devdata.db
 ```  
-### with (Substitute <myuser> <mypassword> and <mydatabase> with your own parameters.
-### You should previously created the database inside mysql engine
+with (Substitute <myuser> <mypassword> and <mydatabase> with your own parameters.  
 
 ```  
 sqlalchemy.url = mysql://<myuser>:<mypassword>@127.0.0.1/<mydatabase>
 ```  
+
+Example:
+```
+sqlalchemy.url = mysql://gpscontrol:1234@127.0.0.1/test
+```
+
 ## NOTE: You must create the database with the following command inside mysql terminal client:
 ```
 create database mydatabase
