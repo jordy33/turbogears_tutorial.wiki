@@ -7,15 +7,26 @@ virtualenvwrapper is just that, a wrapper utility around virtualenv that makes i
 Both virtualenv and virtualenvwrapper can be installed via pip. Install virtualenv first and then virtualenvwrapper. Use the following commands to install them:
 
 Latest Mac OS Catalina:
+Update pip
 ```
-sudo -H pip3 install mkvirtualenv  
-sudo -H pip3 install virtualenvwrapper
+sudo -H pip3 install --upgrade pip
+```
+Uninstall virtualenv (Enter like root)
+```
+sudo -i
+sudo pip uninstall virtualenv
+sudo pip uninstall virtualenvwrapper
+sudo pip3 install mkvirtualenv  
+sudo pip3 install virtualenvwrapper
+exit
+```
 
-```
 Edit ~/.zshrc
 ```
-export WORKON_HOME=~/.virtualenvs
 export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
+export p3=`which python3`
+export WORKON_HOME=$HOME/.virtualenvs
+export PROJECT_HOME=$HOME/Devel
 source /usr/local/bin/virtualenvwrapper.sh
 ```
 
@@ -31,8 +42,7 @@ source /usr/local/bin/virtualenvwrapper.sh
 The first line tells virtualenvwrapper where to store the virtualenvs that will be created and used. The example above stores them in a folder called .virtualenvs inside your home folder. The first line runs the shell script to set up the virtualenvwrapper commands and should point to the location where virtualenvwrapper was installed.
 There are a lot of commands available with virtualenvwrapper, all of which are well documented. In my experience, the following are the commands you will use most often:
 ```
-mkvirtualenv - (not working) replace with:
- python3 -m venv  ~/.virtualenvs/<nombre del ambiente>
+mkvirtualenv - used to create environment
 rmvirtualenv - used to remove an existing virtual environment. The environment must be deactivated (see below) before it can be removed.
 workon - used to activate a virtual environment. Will also list all existing virtual environments if no argument is passed.
 deactivate - used to deactivate the currently active virtual environment. Note that workon will automatically deactivate the current environment before activating a new one.
