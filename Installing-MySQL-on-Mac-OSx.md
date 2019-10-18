@@ -1,14 +1,13 @@
-## Download and Install MySQL:
-Version: MySQL Community Server 5.7.22
-(look for previous versions)
+## Download and Install MySQL for the Mac:
+Version: MySQL Community Server 5.7.28
+(look for previous versions to find this version)
 
-http://dev.mysql.com/downloads/mysql/
+Open the next url and look for : Looking for previous GA versions?
+pick version 5.7.8
+
+[[here](http://dev.mysql.com/downloads/mysql/)]
 
 ### Open Terminal and paste the following:
-```
-echo 'export PATH=/usr/local/mysql/bin:$PATH' >> ~/.bash_profile
-```
-Catalina:
 ```
 echo 'export PATH=/usr/local/mysql/bin:$PATH' >> ~/.zshrc
 ```
