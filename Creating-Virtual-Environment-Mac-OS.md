@@ -6,13 +6,7 @@ virtualenvwrapper is just that, a wrapper utility around virtualenv that makes i
 ### Installation
 Both virtualenv and virtualenvwrapper can be installed via pip. Install virtualenv first and then virtualenvwrapper. Use the following commands to install them:
 
-```
-sudo pip install --ignore-installed six
-pip install virtualenv
-pip install virtualenvwrapper
-```
-
-If you have Catalina:
+Latest Mac OS Catalina:
 ```
 sudo -H pip3 install mkvirtualenv  
 sudo -H pip3 install virtualenvwrapper
@@ -35,16 +29,13 @@ source /usr/local/bin/virtualenvwrapper.sh
 The first line tells virtualenvwrapper where to store the virtualenvs that will be created and used. The example above stores them in a folder called .virtualenvs inside your home folder. The first line runs the shell script to set up the virtualenvwrapper commands and should point to the location where virtualenvwrapper was installed.
 There are a lot of commands available with virtualenvwrapper, all of which are well documented. In my experience, the following are the commands you will use most often:
 ```
-mkvirtualenv - used to create a new virtual environment. When you create a new environment it automatically becomes the active environment.
+mkvirtualenv - (not working) replace with:
+ python3 -m venv  ~/.virtualenvs/<nombre del ambiente>
 rmvirtualenv - used to remove an existing virtual environment. The environment must be deactivated (see below) before it can be removed.
 workon - used to activate a virtual environment. Will also list all existing virtual environments if no argument is passed.
 deactivate - used to deactivate the currently active virtual environment. Note that workon will automatically deactivate the current environment before activating a new one.
 ```
 
-For catalina to create a virtualenv:
-```
-python3 -m venv ~/.virtualenvs/test
-```
 _Note: In order to start using the wrapper you must exit your terminal session and open again to gain access to the commands._
 
 
