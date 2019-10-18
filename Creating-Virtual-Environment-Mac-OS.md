@@ -19,6 +19,8 @@ export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
 source /usr/local/bin/virtualenvwrapper.sh
 ```
 
+### Close the session and restart terminal
+
 ### Configuration
 In order to use virtualenvwrapper you should add two lines to your shell startup .bash_profile file at ~ directory.  
 
