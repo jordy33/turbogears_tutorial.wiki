@@ -32,14 +32,8 @@ source /usr/local/bin/virtualenvwrapper.sh
 
 ### Close the session and restart terminal
 
-### Configuration
-In order to use virtualenvwrapper you should add two lines to your shell startup .bash_profile file at ~ directory.  
+### Using virtualenvwrapper
 
-```
-export WORKON_HOME=$HOME/.virtualenvs
-source /usr/local/bin/virtualenvwrapper.sh
-```
-The first line tells virtualenvwrapper where to store the virtualenvs that will be created and used. The example above stores them in a folder called .virtualenvs inside your home folder. The first line runs the shell script to set up the virtualenvwrapper commands and should point to the location where virtualenvwrapper was installed.
 There are a lot of commands available with virtualenvwrapper, all of which are well documented. In my experience, the following are the commands you will use most often:
 ```
 mkvirtualenv - used to create environment
