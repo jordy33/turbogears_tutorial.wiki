@@ -5,7 +5,7 @@ Version: MySQL Community Server 5.7.28
 Open the next url and look for : Looking for previous GA versions?  
 pick version 5.7.8 . 
 
-[[here](http://dev.mysql.com/downloads/mysql/)]
+To Download click [[here](http://dev.mysql.com/downloads/mysql/)]
 
 ### Open Terminal and paste the following:
 ```
