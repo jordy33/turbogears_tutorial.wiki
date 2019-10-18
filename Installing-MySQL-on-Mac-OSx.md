@@ -2,7 +2,7 @@
 Version: MySQL Community Server 5.7.28 
 (look for previous versions to find this version) . 
 
-Open the next url and look for : Looking for previous GA versions?  
+Open the below url to download and look for : Looking for previous GA versions?  
 pick version 5.7.8 . 
 
 To Download click [[here](http://dev.mysql.com/downloads/mysql/)]
