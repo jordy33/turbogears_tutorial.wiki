@@ -8,7 +8,7 @@ The following will create all the project files and structure according the para
 ```
 gearbox quickstart -s -a -m myprojectname  
 cd myprojectname
-pip install -e .
+pip3 install -e .
 ```
 
 Gearbox optional arguments:
