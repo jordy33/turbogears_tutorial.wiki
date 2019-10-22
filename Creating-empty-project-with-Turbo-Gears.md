@@ -169,7 +169,7 @@ The application to load is defined by the configuration file, by default develop
 The tgshell command provides an already active fake request which makes possible to call functions that depend on tg.request, it is also provided an app object through which is possible to make requests:
 
 ```objc
-$ gearbox tgshell
+$ gearbox tgshell -c production.ini
 TurboGears2 Interactive Shell
 Python 2.7.3 (default, Aug  1 2012, 05:14:39)
 [GCC 4.6.3]
