@@ -4,14 +4,22 @@ cd ~
 mkvirtualenv --no-site-packages myprojectenv  
 pip3 install tg.devtools mysqlclient 
 ```
+
 The following will create all the project files and structure according the parameters passed  
 ```
 gearbox quickstart -s -a -m myprojectname  
 cd myprojectname
-pip3 install -e .
 ```
-
-Gearbox optional arguments:
+Edit setup.py
+Change
+```
+ "zope.sqlalchemy >= 1.2",
+```
+with
+```
+ "zope.sqlalchemy >= 1.1",
+```
+### Gearbox optional arguments:
 ```
 The quickstart command creates the Turbogears project also the command provides a bunch of options 
 to choose which template engine to use, which database engine to use various other options:
@@ -51,12 +59,12 @@ sqlalchemy.url = mysql://<myuser>:<mypassword>@127.0.0.1/<mydatabase>
 
 Example:
 ```
-sqlalchemy.url = mysql://gpscontrol:1234@127.0.0.1/test
+sqlalchemy.url = mysql://gpscontrol:1234@127.0.0.1/myprojectname
 ```
 
 ## NOTE: You must create the database with the following command inside mysql terminal client:
 ```
-create database mydatabase
+create database myprojectname;
 ```
 
 Optionally you can change host and port
