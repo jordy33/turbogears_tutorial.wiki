@@ -21,7 +21,7 @@ sudo pip3 install virtualenvwrapper
 exit
 ```
 
-Edit ~/.zshrc or ~/.bashrc
+Edit ~/.zshrc
 ```
 export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
 export p3=`which python3`
