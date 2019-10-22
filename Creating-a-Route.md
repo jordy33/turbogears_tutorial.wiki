@@ -4,18 +4,17 @@ Install request library:
 edit setup.py and add requests at the end:
 ```
 install_requires = [
-    "TurboGears2 >= 2.3.11",
+    "TurboGears2 >= 2.4.1",
     "Beaker >= 1.8.0",
     "Kajiki >= 0.6.3",
     "Mako",
-    "zope.sqlalchemy >= 0.4",
+    "zope.sqlalchemy >= 1.1",
     "sqlalchemy",
     "alembic",
     "repoze.who",
     "tw2.forms",
     "tgext.admin >= 0.6.1",
     "WebHelpers2",
-    "transaction <= 2.0.2",
     "requests"
 ]
 ```
