@@ -35,7 +35,7 @@ import transaction
 newitem=Tracker()  
 newitem.imei=u"0011223344556677"  
 newitem.ticket=57   
-newitem.name=u"Diego"  
+newitem.name=u"John Doe"  
 DBSession.add(newitem)  
 DBSession.flush() 
 transaction.commit()
@@ -56,7 +56,7 @@ Add another Record:
 newitem=Tracker()  
 newitem.imei=u"9988776655443322"  
 newitem.ticket=22 
-newitem.name=u"Maria"  
+newitem.name=u"Jane Doe"  
 DBSession.add(newitem)  
 DBSession.flush() 
 transaction.commit()
