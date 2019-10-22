@@ -185,7 +185,7 @@ nl=Loans()
 nl.amount=500
 nl.due_date=datetime.datetime.now()
 np=PhoneBook()
-np.name=u"Diego"
+np.name=u"John"
 np.birthday=datetime.datetime.now()
 np.age=18
 np.phone=u"525518686756"
@@ -197,7 +197,7 @@ transaction.commit()
 ```
 Add another loan to the same person
 ```
-query=DBSession.query(PhoneBook).filter_by(name=u"Diego").first()
+query=DBSession.query(PhoneBook).filter_by(name=u"John").first()
 if query is not None:
     nl=Loans()
     nl.amount=700
@@ -209,7 +209,7 @@ if query is not None:
 ```
 Displaying items in query:
 ```
-query=DBSession.query(PhoneBook).filter_by(name=u"Diego").first()
+query=DBSession.query(PhoneBook).filter_by(name=u"John").first()
 for item in query.loans:
     print(item.amount)
     print(item.due_date)
