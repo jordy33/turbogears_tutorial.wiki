@@ -47,6 +47,26 @@ pip install nose
 pip install coverage
 ```
 
+### Installation for MAC OS High Sierra
+```
+cd ~
+curl 'https://bootstrap.pypa.io/get-pip.py' > get-pip.py
+sudo python get-pip.py
+sudo pip install -U --ignore-installed six
+sudo pip install virtualenv
+sudo pip install virtualenvwrapper
+```
+### Edit bash
+```
+nano ~/.bash_profile
+```
+### Insert the following
+```
+export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python
+export p3=`which python3`
+export WORKON_HOME=$HOME/.virtualenvs
+export PROJECT_HOME=$HOME/Devel
+source /usr/local/bin/virtualenvwrapper.sh
+```
 
-
-
+### Restart Terminal
