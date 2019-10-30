@@ -103,8 +103,8 @@ for item in query:
 
 Query specifics AND OR:
 ```
-from sqlalchemy import or_
-query=DBSession.query(Tracker).filter_by(ticket=57).filter(or_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
+from sqlalchemy import and_
+query=DBSession.query(Tracker).filter_by(ticket=57).filter(and_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
 for item in query:
     print(item.id)
     print(item.imei)
@@ -176,10 +176,11 @@ gearbox tgshell -c production.ini
 ```
 Run the following commands
 ```
-from myprojectname.model.tables import PhoneBook, Loans
-from myprojectname.model import DBSession
-import transaction
-import datetime
+from sqlalchemy import Column, Integer, Unicode, DateTime, Numeric
+from myprojectname.model import DeclarativeBase
+from sqlalchemy.orm import relation,backref,relationship
+from sqlalchemy import ForeignKey
+from datetime import datetime
 
 nl=Loans()
 nl.amount=500
@@ -195,7 +196,7 @@ DBSession.add(np)
 DBSession.flush()
 transaction.commit()
 ```
-Add another loan to the same person
+### Appending another loan to the same person
 ```
 query=DBSession.query(PhoneBook).filter_by(name=u"John").first()
 if query is not None:
@@ -207,13 +208,45 @@ if query is not None:
     DBSession.flush() 
     transaction.commit()
 ```
-Displaying items in query:
+### Displaying items in query:
 ```
 query=DBSession.query(PhoneBook).filter_by(name=u"John").first()
 for item in query.loans:
     print(item.amount)
     print(item.due_date)
 ```
+### Appending another
+```
+np=PhoneBook()
+np.name=u"Jane"
+np.birthday=datetime.datetime.now()
+np.age=20
+np.phone=u"525555688722"
+DBSession.add(np)
+DBSession.flush()
+transaction.commit()
+```
+### Adding to Jane a loan
+```
+query=DBSession.query(PhoneBook).filter_by(name=u"Jane").first()
+if query is not None:
+    nl=Loans()
+    nl.amount=50
+    nl.due_date=datetime.datetime.now()    
+    query.loans.append(nl)
+    DBSession.add(nl)
+    DBSession.flush() 
+    transaction.commit()
+```
+
+### Displaying items in query:
+```
+query=DBSession.query(PhoneBook).filter_by(name=u"Jane").first()
+for item in query.loans:
+    print(item.amount)
+    print(item.due_date)
+```
+
 ## Relation Many to Many
 
 In systems analysis, a many-to-many relationship is a type of cardinality that refers to the relationship between two entities[1] A and B in which A may contain a parent instance for which there are many children in B and vice versa.
