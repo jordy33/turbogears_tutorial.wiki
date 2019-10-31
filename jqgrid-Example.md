@@ -138,7 +138,7 @@ add to root.py
 
     @expose('json')
     def loadjqgridtelefonica(self,**kw):
-        for x,y in kw.iteritems():
+        for x,y in kw.items():
             print("{} {}".format(x,y))
         page=kw["page"]
         records = []
