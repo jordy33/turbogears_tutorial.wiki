@@ -497,6 +497,7 @@ class jqgridDataGrabber(object):
             fields=[]
             return dict(total=totalPages, page=selectedpage, records=totalRecords, rows=records)``
 In templates folder add jqgrid.mak with the following code:
+```
 
 ```
 <!DOCTYPE html>
