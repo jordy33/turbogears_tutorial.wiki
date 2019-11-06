@@ -180,7 +180,7 @@ from sqlalchemy import Column, Integer, Unicode, DateTime, Numeric
 from myprojectname.model import DeclarativeBase
 from sqlalchemy.orm import relation,backref,relationship
 from sqlalchemy import ForeignKey
-from datetime import datetime
+import datetime
 from myprojectname.model.tables import Loans,Phonebook
 
 nl=Loans()
