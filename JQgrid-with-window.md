@@ -206,7 +206,7 @@ Replace phonebook.mak with the following code
 </body>
 </html>
 ```
-Create loantemplate.mak
+Create loantemplate.mak in the templates folder
 ```
 <script type="text/javascript">
     $('.datepicker').datepicker({
@@ -240,7 +240,7 @@ Add at the bottom of root.py
     @expose('json')
     def loanTemplate(self, **kw):
         list = []
-        loantemplate = render_template({"list": list}, "mako", 'myprojectname.templates.test.loantemplate')
+        loantemplate = render_template({"list": list}, "mako", 'myprojectname.templates.loantemplate')
         return dict(loantemplate=loantemplate)
 
     @expose('json')
