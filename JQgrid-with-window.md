@@ -234,7 +234,7 @@ from tg import render_template
 from myprojectname.model.tables import Loans
 ```
 
-Add at the bottom to root.py
+Add at the bottom of root.py
 
 ```
     @expose('json')
