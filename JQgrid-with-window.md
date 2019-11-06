@@ -98,7 +98,7 @@ Replace phonebook.mak with the following code
                             viewParams);
             grid.navButtonAdd(grid_pager,
                 {
-                    buttonicon: "ui-icon-plus",
+                    buttonicon: "ui-icon-key",
                     title: "Loan",
                     caption: "Loan",
                     position: "last",
@@ -107,7 +107,7 @@ Replace phonebook.mak with the following code
         });
         $.extend($.jgrid.nav,{alerttop:1});
         function  loanButtonClicked() {
-            var grid = $("#jqGridTable");
+             var grid = $("#jqGridTable");
              var rowid = grid.jqGrid('getGridParam', 'selrow');
              if (!rowid){
               alert("Select a row")
@@ -177,8 +177,15 @@ Replace phonebook.mak with the following code
 
                         $( "#loanForm" ).validate({
                                   rules: {
-                                       reason:{required:true},
-                                       fieldvalue:{required:true},
+                                                amount: {
+                                                required: true,
+                                                min: 500,
+                                                number: true
+                                            },
+                                                due_date: {
+                                                required: true,
+
+                                            },
                                          }
                                 });
                         Dialog01.data('rowId',1);
@@ -186,7 +193,7 @@ Replace phonebook.mak with the following code
 
                     },
                     error: function() {
-                        alert("Error accessing server /loanTemplate")
+                        alert("Error accessing server /loantemplate")
                     },
                     complete: function() {
                     }
@@ -199,7 +206,7 @@ Replace phonebook.mak with the following code
 </body>
 </html>
 ```
-Create loan.mak
+Create loantemplate.mak
 ```
 <script type="text/javascript">
     $('.datepicker').datepicker({
@@ -210,36 +217,30 @@ Create loan.mak
 <form id="loanForm">
   <div class="form-group">
     <label for="amount">Amount</label>
-    <input type="number" class="form-control" id="amount" >
+    <input type="number" class="form-control" id="amount" name="amount">
   </div>
   <div class="form-group">
     <label for="due_date">Due Date</label>
       <br>
-      <input class="datepicker" id="due_date" data-date-format="yyyy-mm-dd">
+      <input class="datepicker" id="due_date" name="due_date" data-date-format="yyyy-mm-dd">
   </div>
 </form>
 ```
-Add to tables.py
 
-```
-class Loans(DeclarativeBase):
-    __tablename__ = 'loans'
-    id = Column(Integer, primary_key=True)
-    phone_id = Column(Integer)
-    amount = Column(Numeric(8,2),default=0)
-    due_date = Column(DateTime, default=datetime.now)
-
-```
-Add the following to root.py
+Add the following at the top to root.py
 
 ```
 from tg import render_template
 from myprojectname.model.tables import Loans
+```
 
-@expose('json')
+Add at the bottom to root.py
+
+```
+    @expose('json')
     def loanTemplate(self, **kw):
         list = []
-        loantemplate = render_template({"list": list}, "mako", 'myprojectname.templates.loan')
+        loantemplate = render_template({"list": list}, "mako", 'myprojectname.templates.test.loantemplate')
         return dict(loantemplate=loantemplate)
 
     @expose('json')
@@ -247,12 +248,18 @@ from myprojectname.model.tables import Loans
         phone_id = kw["phone_id"]
         amount   = kw["amount"]
         due_date = kw["due_date"]
-        newitem = Loans()
-        newitem.phone_id=phone_id
-        newitem.amount=amount
-        newitem.due_date=due_date
-        DBSession.add(newitem)
-        DBSession.flush()
+        print("phone id:{}".format(phone_id))
+        print("amount:{}".format(amount))
+        print("due_date:{}".format(due_date))
+        query = DBSession.query(PhoneBook).filter_by(id=phone_id).first()
+        if query is not None:
+            newLoan = Loans()
+            newLoan.phone_id=phone_id
+            newLoan.amount=amount
+            newLoan.due_date=due_date
+            query.loans.append(newLoan)
+            DBSession.add(newLoan)
+            DBSession.flush()
         return dict(ok="ok")
 ```
 Run server and test the code  
