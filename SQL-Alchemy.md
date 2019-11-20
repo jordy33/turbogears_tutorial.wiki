@@ -397,9 +397,11 @@ transaction.commit()
 ```
 ### Including John to Neural Networks course
 ```
-query=DBSession.query(Student).filter_by(name=u"John").first()
-for item in query.courses:
-    print(item.name)
+current_student=DBSession.query(Student).filter_by(name=u"John").first()
+current_course=DBSession.query(Course).filter_by(code=u"ne01").first()
+current_student.courses.append(current_course)
+DBSession.flush() 
+transaction.commit()
 ```
 ### Including John to the IT Security course
 ```
