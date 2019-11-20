@@ -423,6 +423,35 @@ query=DBSession.query(Course).filter_by(code=u"ne01").first()
 for item in query.students:
     print(item.name)
 ```
+### Including to Neural Networks course a student Jane
+```
+current_course=DBSession.query(Course).filter_by(code=u"ne01").first()
+current_student=DBSession.query(Student).filter_by(name=u"Jane").first()
+current_course.students.append(current_student)
+DBSession.flush() 
+transaction.commit()
+```
+### Showing all students from Neural Course
+```
+query=DBSession.query(Course).filter_by(code=u"ne01").first()
+for item in query.students:
+    print(item.name)
+```
+### Including to Control System Design course a student John
+```
+current_course=DBSession.query(Course).filter_by(code=u"ece4550").first()
+current_student=DBSession.query(Student).filter_by(name=u"John").first()
+current_course.students.append(current_student)
+DBSession.flush() 
+transaction.commit()
+```
+### Showing all courses from John
+```
+query=DBSession.query(Student).filter_by(name=u"John").first()
+for item in query.courses:
+    print(item.name)
+```
+### Practice using the User and Group Tablles:
 
 Open auth.py in the model folder. Find the code bellow:
 ```
