@@ -22,11 +22,11 @@ Then create the table:
 gearbox setup-app -c development.ini
 ```
 
-Enter in TG Shell:  
+### Enter in TG Shell:  
   
 gearbox tgshell -c production.ini  
 
-Add a Record:  
+### Add a Record:  
 ```
 from myprojectname.model.tables import Tracker
 from myprojectname.model import DBSession
@@ -41,7 +41,7 @@ DBSession.flush()
 transaction.commit()
 ```
 
-Display all Records:  
+### Display all Records:  
 ```
 allrecords=DBSession.query(Tracker).all()
 for item in allrecords:
@@ -51,7 +51,7 @@ for item in allrecords:
     print(item.name)
 ```
 
-Add another Record:  
+### Add another Record:  
 ```
 newitem=Tracker()  
 newitem.imei=u"9988776655443322"  
@@ -63,7 +63,7 @@ transaction.commit()
 ```
 Display again using the above code.
 
-### Finding one element
+### Finding one element using filter_by
 
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").first()
@@ -73,7 +73,7 @@ if query is not None:
     print(query.ticket)
     print(query.name)
 ```
-### Finding all the elements:
+### Finding all the elements using filter_by:
 
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").all()
@@ -84,7 +84,7 @@ for item in query:
     print(item.name)
 ```
 
-### Query specifics AND:
+### Query specifics AND using filter_by:
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677",id=0).all()
 for item in query:
@@ -93,7 +93,7 @@ for item in query:
     print(item.ticket)
     print(item.name)
 ```
-### Query specifics OR:
+### Query specifics OR using filter:
 ```
 from sqlalchemy import or_
 query=DBSession.query(Tracker).filter(or_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
@@ -104,7 +104,7 @@ for item in query:
     print(item.name)
 ```
 
-Query specifics AND OR:
+### Query specifics AND OR (using filter_by and filter):
 ```
 from sqlalchemy import and_
 query=DBSession.query(Tracker).filter_by(ticket=57).filter(and_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
