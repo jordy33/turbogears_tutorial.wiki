@@ -329,12 +329,98 @@ class Course(DeclarativeBase):
     students = relation('Student', secondary=student_course_table, backref='courses')
 
 ```
-### Create the table:
+### Create the tables:
 
 ```
 gearbox setup-app -c development.ini
 ```
+### Running the shell
+```
+gearbox tgshell -c production.ini
+```
 
+### Create Courses
+```
+from myprojectname.model.tables import Student,Course
+from myprojectname.model import DBSession
+import transaction
+newitem=Course()
+newitem.code="ne01"
+newitem.name="Neural Networks"
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+newitem=Course()
+newitem.code="ece4550"
+newitem.name="Control System Design"
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+newitem=Course()
+newitem.code="inf82"
+newitem.name="IT Security"
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+newitem=Course()
+newitem.code="wd203"
+newitem.name="Web Development"
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+newitem=Course()
+newitem.code="net201"
+newitem.name=".Net Programming"
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+```
+### Create Students
+```
+newitem=Student()
+newitem.name="John"
+newitem.lastname="Doe"
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+
+newitem=Student()
+newitem.name="Jane"
+newitem.lastname="Smith"
+DBSession.add(newitem)  
+DBSession.flush() 
+transaction.commit()
+```
+### Including John to Neural Networks course
+```
+query=DBSession.query(Student).filter_by(name=u"John").first()
+for item in query.courses:
+    print(item.name)
+```
+### Including John to the IT Security course
+```
+current_student=DBSession.query(Student).filter_by(name=u"John").first()
+current_course=DBSession.query(Course).filter_by(code=u"inf82").first()
+current_student.courses.append(current_course)
+DBSession.flush() 
+transaction.commit()
+```
+### Showing all courses from John
+```
+query=DBSession.query(Student).filter_by(name=u"John").first()
+for item in query.courses:
+    print(item.name)
+```
+### Showing all the students from the Neural Network course
+```
+query=DBSession.query(Course).filter_by(code=u"ne01").first()
+for item in query.students:
+    print(item.name)
+```
 
 Open auth.py in the model folder. Find the code bellow:
 ```
