@@ -289,9 +289,52 @@ for item in query.loans:
 
 In systems analysis, a many-to-many relationship is a type of cardinality that refers to the relationship between two entities[1] A and B in which A may contain a parent instance for which there are many children in B and vice versa.
 
-For example, think of A as Authors, and B as Books. An Author can write several Books, and a Book can be written by several Authors.
+For example, think of A as Students, and B as Courses at a university. An Studend can have several Courses, and a Course can be taken by several Students.
 
 In a relational database management system, such relationships are usually implemented by means of an associative table (also known as cross-reference table), say, AB with two one-to-many relationships A -> AB and B -> AB. In this case the logical primary key for AB is formed from the two foreign keys (i.e. copies of the primary keys of A and B).
+
+### Edit tables.py
+Insert the following
+
+```
+# This is the association table for the many-to-many relationship between
+# Students and Course - this is, the memberships.
+from sqlalchemy import Table, Column
+from myprojectname.model import metadata
+
+student_course_table = Table('student_course', metadata,
+                         Column('student_id', Integer,
+                                ForeignKey('student.student_id',
+                                           onupdate="CASCADE",
+                                           ondelete="CASCADE"),
+                                primary_key=True),
+                         Column('course_id', Integer,
+                                ForeignKey('course.course_id',
+                                           onupdate="CASCADE",
+                                           ondelete="CASCADE"),
+                                primary_key=True))
+
+class Student(DeclarativeBase):
+    __tablename__ = 'student'
+    student_id = Column(Integer, autoincrement=True, primary_key=True)
+    name = Column(Unicode(30))
+    lastname = Column(Unicode(30))
+
+
+class Course(DeclarativeBase):
+    __tablename__ = 'course'
+    course_id = Column(Integer, autoincrement=True, primary_key=True)
+    code = Column(Unicode(10))
+    name = Column(Unicode(30))
+    students = relation('Student', secondary=student_course_table, backref='courses')
+
+```
+### Create the table:
+
+```
+gearbox setup-app -c development.ini
+```
+
 
 Open auth.py in the model folder. Find the code bellow:
 ```
