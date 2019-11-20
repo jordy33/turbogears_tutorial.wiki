@@ -63,7 +63,8 @@ transaction.commit()
 ```
 Display again using the above code.
 
-Query specifics:
+### Finding one element
+
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").first()
 if query is not None:
@@ -72,7 +73,8 @@ if query is not None:
     print(query.ticket)
     print(query.name)
 ```
-Query specifics:
+### Finding all the elements:
+
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").all()
 for item in query:
@@ -81,7 +83,8 @@ for item in query:
     print(item.ticket)
     print(item.name)
 ```
-Query specifics AND:
+
+### Query specifics AND:
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677",id=0).all()
 for item in query:
@@ -90,7 +93,7 @@ for item in query:
     print(item.ticket)
     print(item.name)
 ```
-Query specifics OR:
+### Query specifics OR:
 ```
 from sqlalchemy import or_
 query=DBSession.query(Tracker).filter(or_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
@@ -111,7 +114,41 @@ for item in query:
     print(item.ticket)
     print(item.name)
 ```
-Delete one Record:
+
+### Filter Equals
+
+The usual operator used is == and it applies the criteria to check equality.
+```
+items=DBSession.query(Tracker).filter(Tracker.id == 2)
+for row in items:
+    print(row.id)
+```
+
+### Filter not Equals
+```
+items=DBSession.query(Tracker).filter(Tracker.id != 2)
+for row in items:
+    print(row.id)
+```
+
+### Filter Like
+like() method itself produces the LIKE criteria for WHERE clause in the SELECT expression.
+```
+items=DBSession.query(Tracker).filter(Tracker.name.like('Jo%'))
+for row in items:
+    print(row.name)
+```
+
+### Filter IN
+This operator checks whether the column value belongs to a collection of items in a list. It is provided by in_() method.
+```
+items=DBSession.query(Tracker).filter(Tracker.id.in_([1,2]))
+
+for row in items:
+    print(row.id)
+```
+
+### Delete one Record:
 ```
 item=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").first()
 if item is not None:
@@ -120,14 +157,14 @@ if item is not None:
     transaction.commit()
     print("Deleted")
 ```
-Update Records:
+### Update Records:
 ```
 item=DBSession.query(Tracker).filter_by(imei=u"9988776655443322").first()
 item.name=u"Pedro"
 DBSession.flush()
 transaction.commit()
 ```
-Delete all Records:
+### Delete all Records:
 ```
 item=DBSession.query(Tracker).delete()
 DBSession.flush()
