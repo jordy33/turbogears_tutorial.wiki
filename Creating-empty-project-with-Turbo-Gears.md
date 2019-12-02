@@ -17,7 +17,7 @@ Change
 ```
 with
 ```
- "zope.sqlalchemy >= 1.1",
+ "zope.sqlalchemy == 1.1",
 ```
 ### Gearbox optional arguments:
 ```
