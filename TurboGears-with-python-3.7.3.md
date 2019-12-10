@@ -78,6 +78,15 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 sudo apt-get install apache2
 ```
+Edit:
+```
+sudo vim /etc/apache2/apache2.conf
+```
+and insert at the bottom:
+```
+ServerName localhost
+```
+
 In a web browser: http://<ip>/ you should see apache page
 
 Install Python 3 mod_wsgi
@@ -496,18 +505,20 @@ ONLY if RabbitMQ version is < 3.7.5 insert the following
 Create Turbogears project
 ```
 cd ~/public_wsgi
-gearbox quickstart -s -a -m cygnus 
+gearbox quickstart -s -a -m myproject 
 cd cygnus
 ```
-Edit and change development.ini:
+* Copy development.ini to production.ini 
+
+Edit and change production.ini:
 ```
 debug=false
 host=0.0.0.0
-sqlalchemy.url = mysql://user:password@127.0.0.1/cygnus
+sqlalchemy.url = mysql://user:password@127.0.0.1/myproject
 ```
 Create file app.wsgi 
 ```
-APP_CONFIG = "/home/wsgi/public_wsgi/cygnus/development.ini"
+APP_CONFIG = "/home/wsgi/public_wsgi/myproject/production.ini"
 
 #Setup logging
 import logging.config
@@ -517,6 +528,7 @@ logging.config.fileConfig(APP_CONFIG)
 from paste.deploy import loadapp
 application = loadapp('config:%s' % APP_CONFIG)
 ```
+
 Install Distribution
 ```
 pip install -e .
@@ -533,35 +545,45 @@ sudo vim /etc/apache2/ports.conf
 Add another port
 ```
 Listen 80
-Listen 8080
-Listen 8090
+Listen 8100
 ```
+
 Create Virtual Host
 ```
-sudo vim /etc/apache2/sites-available/tg2.conf
+sudo vim /etc/apache2/sites-available/myproject.conf
 ```
 Insert the following
+
+Note For apache 2.4 the location must say : Require all granted
 ```
-<VirtualHost *:8080>
- ServerName cygnus
- WSGIProcessGroup cygnus
- WSGIDaemonProcess cygnus user=wsgi group=wsgi threads=4 python-path=/home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5/site-packages
- WSGIScriptAlias / /home/wsgi/public_wsgi/cygnus/app.wsgi
- #Serve static files directly without TurboGears
- Alias /images  /home/wsgi/public_wsgi/cygnus/cygnus/public/images
- Alias /css /home/wsgi/public_wsgi/cygnus/cygnus/public/css
- Alias /js /home/wsgi/public_wsgi/cygnus/cygnus/public/js
- <Directory /home/wsgi/public_wsgi/cygnus/>
-     WSGIProcessGroup cygnus
-     WSGIApplicationGroup %{GLOBAL}
-     WSGIScriptReloading On
-     Require all granted
- </Directory>
- ErrorLog ${APACHE_LOG_DIR}/error.log
- CustomLog ${APACHE_LOG_DIR}/access.log combined
+<VirtualHost *:8100>
+ ServerName myproject
+WSGIProcessGroup myproject
+WSGIDaemonProcess myproject user=wsgi group=wsgi threads=4 python-path=/home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.7/site-packages
+WSGIScriptAlias / /home/wsgi/public_wsgi/myproject/app.wsgi
+<Location />
+WSGIPassAuthorization On
+Require all granted
+</Location>
+#Serve static files directly without TurboGears
+Alias /images  /home/wsgi/public_wsgi/myproject/myproject/public/images
+Alias /css /home/wsgi/public_wsgi/myproject/myproject/public/css
+Alias /js /home/wsgi/public_wsgi/myproject/myproject/public/js
+
+Alias /javascript /home/wsgi/public_wsgi/myproject/myproject/public/javascript
+Alias /fonts /home/wsgi/public_wsgi/myproject/myproject/public/fonts
+<Directory /home/wsgi/public_wsgi/myproject/>
+    WSGIProcessGroup myproject
+    WSGIApplicationGroup %{GLOBAL}
+    WSGIScriptReloading On
+    Require all granted
+</Directory>
+LogLevel debug
+ErrorLog ${APACHE_LOG_DIR}/error.log
+CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 WSGIPythonHome /home/wsgi/public_wsgi/.virtualenvs/tg2env
-WSGIPythonPath /home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5
+WSGIPythonPath /home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.7
 ```
 
 Apache Disable Default site
@@ -570,7 +592,7 @@ sudo a2dissite 000-default
 ```
 Enable Site
 ```
-sudo a2ensite tg2
+sudo a2ensite myproject
 ```
 Restart Service
 ```
@@ -578,69 +600,12 @@ sudo service apache2 reload
 ```
 Test Site
 ```
-http://<ip>:8080/
+http://<ip>:8100/
 ```
 Test for errors
 ```
 sudo apache2ctl configtest
 sudo tail -20 /var/log/apache2/error.log
-```
-### Add another site
-
-## Important!!
-For the second site use the same virtual environment tg2env. Don't create a new one.
-
-Create the project with quickstart and then install distribution and environment in the directory ~/public_wsgi.
-
-Edit /etc/apache2/sites-available/tg2.conf
-
-```
-<VirtualHost *:8080>
- ServerName sun
- WSGIPassAuthorization On
- WSGIProcessGroup sun
- WSGIDaemonProcess sun user=wsgi group=wsgi threads=4 python-path=/home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5/site-packages
- WSGIScriptAlias / /home/wsgi/public_wsgi/python.sun/app.wsgi
- <Location />
- WSGIPassAuthorization On
- </Location>
- #Serve static files directly without TurboGears
- Alias /images  /home/wsgi/public_wsgi/python.sun/pythonsun/public/images
- Alias /css /home/wsgi/public_wsgi/python.sun/pythonsun/public/css
- Alias /js /home/wsgi/public_wsgi/python.sun/pythonsun/public/js
-<Directory /home/wsgi/public_wsgi/python.sun/>
-     WSGIProcessGroup sun
-     WSGIPassAuthorization On
-     WSGIApplicationGroup %{GLOBAL}
-     WSGIScriptReloading On
-     Require all granted
-</Directory>
- ErrorLog ${APACHE_LOG_DIR}/error.log
- CustomLog ${APACHE_LOG_DIR}/access.log combined
-</VirtualHost>
-<VirtualHost *:8082>
- ServerName earth
- WSGIProcessGroup earth
- WSGIDaemonProcess earth user=wsgi group=wsgi threads=4 python-path=/home/wsgi/.virtualenvs/public_wsgi/tg2env/lib/python3.5/site-package
- WSGIScriptAlias / /home/wsgi/public_wsgi/python.earth/app.wsgi
- <Location />
- WSGIPassAuthorization On
- </Location>
- #Serve static files directly without TurboGears
- Alias /images  /home/wsgi/public_wsgi/python.earth/pythonearth/public/images
- Alias /css /home/wsgi/public_wsgi/python.earth/pythonearth/public/css
- Alias /js /home/wsgi/public_wsgi/python.earth/pythonearth/public/js
- <Directory /home/wsgi/public_wsgi/python.earth/>
-     WSGIProcessGroup earth
-     WSGIApplicationGroup %{GLOBAL}
-     WSGIScriptReloading On
-     Require all granted
- </Directory>
- ErrorLog ${APACHE_LOG_DIR}/error.log
- CustomLog ${APACHE_LOG_DIR}/access.log combined
-</VirtualHost>
-WSGIPythonHome /home/wsgi/public_wsgi/.virtualenvs/tg2env
-WSGIPythonPath /home/wsgi/public_wsgi/.virtualenvs/tg2env/lib/python3.5
 ```
 
 ### Important!!
