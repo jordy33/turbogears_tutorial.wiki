@@ -159,6 +159,7 @@ MySQL Install
 ```
 sudo apt-get -y install mysql-server
 sudo apt-get -y install mysql-client
+sudo apt-get install libmysqlclient-dev
 ```
 
 Modify root password:
@@ -221,13 +222,9 @@ Create virtual environment
 ```
 mkvirtualenv --no-site-packages --python=$p3 tg2env
 pip3 install tg.devtools mysqlclient
-pip3 uninstall webob
-pip3 install webob==1.7.4
-pip3 install nose
-pip3 install coverage
 ```
 
-Installing HAproxy Ubuntu 16.04 install
+Installing HAproxy Ubuntu 18.04 install
 
 ```
 sudo apt-get update
@@ -239,7 +236,7 @@ sudo mkdir -p /etc/haproxy/certs
 DOMAIN='dudewhereismy.mx' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/$DOMAIN.pem'
 # Certs for RabbitMQ
 mkdir /home/wsgi/certs
-sudo cp /home/wsgi/Python-3.5.2/lib/python3.5/site-packages/pip/_vendor/certifi/cacert.pem  /home/wsgi/certs/.
+sudo cp /home/wsgi/Python-3.7.3/lib/python3.7/site-packages/pip/_vendor/certifi/cacert.pem  /home/wsgi/certs/.
 sudo cp /etc/letsencrypt/live/dudewhereismy.mx/cert.pem /home/wsgi/certs/.
 sudo cp /etc/letsencrypt/live/dudewhereismy.mx/privkey.pem /home/wsgi/certs/.
 sudo chmod -R go-rwx /etc/haproxy/certs
