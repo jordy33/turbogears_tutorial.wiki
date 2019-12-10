@@ -24,4 +24,45 @@ To start  Erlang shell, run the command:
 erl
 ```
 
+Step 4: Add RabbitMQ Repository To Ubuntu 18.04
+```
+wget -O- https://dl.bintray.com/rabbitmq/Keys/rabbitmq-release-signing-key.asc | sudo apt-key add -
+wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | sudo apt-key add -
+```
+
+Step 5: Now add RabbitMQ Repository To Ubuntu 18.04:
+```
+echo "deb https://dl.bintray.com/rabbitmq/debian $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/rabbitmq.list
+```
+Step 6: Install RabbitMQ Server Ubuntu 18.04 LTS
+```
+sudo apt update
+sudo apt -y install rabbitmq-server
+```
+
+After installation, RabbitMQ service is started and enabled to start on boot. To check the status, run:
+```
+sudo systemctl status  rabbitmq-server.service 
+```
+
+You can confirm if the service is configured to start on boot using the command:
+```
+systemctl is-enabled rabbitmq-server.service 
+```
+
+If it returns disabled, enable it by running:
+```
+sudo systemctl enable rabbitmq-server
+```
+
+Enable the RabbitMQ Management Dashboard 
+```
+sudo rabbitmq-plugins enable rabbitmq_management
+```
+
+The Web service should be listening on TCP port 15672
+
+Access it by opening the URL
+```
+http://[server IP|Hostname]:15672
 ```
