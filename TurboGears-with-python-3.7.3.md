@@ -236,8 +236,11 @@ pip3 install tg.devtools mysqlclient
 Installing Certbot
 ```
 sudo apt-get update
+sudo apt-get install software-properties-common
+sudo add-apt-repository universe
 sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
+
 sudo apt-get install certbot 
 sudo certbot certonly --standalone -d sun.dudewhereismy.mx -d pluto.dudewhereismy.mx -d venus.dudewhereismy.mx -d mercury.dudewhereismy.mx -d earth.dudewhereismy.mx -d cygnus.dudewhereismy.mx -d stomp.dudewhereismy.mx -d cerberus.dudewhereismy.mx -d orion.dudewhereismy.mx -d jupiter.dudewhereismy.mx -d mars.dudewhereismy.mx
 sudo mkdir -p /etc/haproxy/certs
