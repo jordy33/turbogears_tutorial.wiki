@@ -604,7 +604,8 @@ http://<ip>:8100/
 ```
 Test for errors
 ```
-sudo apache2ctl configtest
+apachectl -t
+apachectl -S 
 sudo tail -20 /var/log/apache2/error.log
 ```
 
