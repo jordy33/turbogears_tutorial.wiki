@@ -158,9 +158,51 @@ Logout and login
 MySQL Install
 ```
 sudo apt-get -y install mysql-server
-# pick user root password
 sudo apt-get -y install mysql-client
 ```
+
+Modify root password:
+Login using empty password
+```
+sudo mysql
+```
+
+List passwords
+```
+SELECT user,authentication_string,plugin,host FROM mysql.user;
+```
+
+Update password
+```
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+FLUSH PRIVILEGES;
+```
+
+Check new password:
+```
+SELECT user,authentication_string,plugin,host FROM mysql.user;
+```
+
+Create new User:
+```
+CREATE USER 'gpscontrol'@'%' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON *.* TO 'gpscontrol'@'%' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+quit
+```
+Enable remote login:
+```
+nano vim /etc/mysql/mysql.conf.d/mysqld.cnf
+```
+Comment the line bind-address
+```
+#bind-address            =  127.0.0.1
+```
+Restart mysql
+```
+sudo /etc/init.d/mysql restart
+```
+
 Dev for MySQL
 ```
 sudo apt-get install libmysqlclient-dev
