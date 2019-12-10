@@ -12,3 +12,18 @@ If you are using pip, install a recent version of nodejs/npm. For example, insta
 curl -sL https://deb.nodesource.com/setup_10.x | sudo bash -
 sudo apt-get install npm nodejs-legacy
 ```
+
+Generate a default config file
+
+On startup, JupyterHub will look by default for a configuration file, jupyterhub_config.py, in the current working directory.
+
+To generate a default config file, jupyterhub_config.py:
+```
+jupyterhub --generate-config
+```
+
+This default jupyterhub_config.py file contains comments and guidance for all configuration variables and their default values. We recommend storing configuration files in the standard UNIX filesystem location, i.e. /etc/jupyterhub.
+edit file 
+```
+vim jupyterhub_config.py
+```
