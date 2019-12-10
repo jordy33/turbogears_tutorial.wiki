@@ -224,14 +224,13 @@ mkvirtualenv --no-site-packages --python=$p3 tg2env
 pip3 install tg.devtools mysqlclient
 ```
 
-Installing HAproxy Ubuntu 18.04 install
-
+Installing Certbot
 ```
 sudo apt-get update
 sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
 sudo apt-get install certbot 
-sudo certbot certonly --standalone -d dudewhereismy.mx -d www.dudewhereismy.mx -d sun.dudewhereismy.mx -d pluto.dudewhereismy.mx -d venus.dudewhereismy.mx -d mercury.dudewhereismy.mx -d earth.dudewhereismy.mx -d cygnus.dudewhereismy.mx -d stomp.dudewhereismy.mx -d cerberus.dudewhereismy.mx -d orion.dudewhereismy.mx -d jupiter.dudewhereismy.mx -d mars.dudewhereismy.mx
+sudo certbot certonly --standalone -d sun.dudewhereismy.mx -d pluto.dudewhereismy.mx -d venus.dudewhereismy.mx -d mercury.dudewhereismy.mx -d earth.dudewhereismy.mx -d cygnus.dudewhereismy.mx -d stomp.dudewhereismy.mx -d cerberus.dudewhereismy.mx -d orion.dudewhereismy.mx -d jupiter.dudewhereismy.mx -d mars.dudewhereismy.mx
 sudo mkdir -p /etc/haproxy/certs
 DOMAIN='dudewhereismy.mx' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/$DOMAIN.pem'
 # Certs for RabbitMQ
@@ -240,6 +239,10 @@ sudo cp /home/wsgi/Python-3.7.3/lib/python3.7/site-packages/pip/_vendor/certifi/
 sudo cp /etc/letsencrypt/live/dudewhereismy.mx/cert.pem /home/wsgi/certs/.
 sudo cp /etc/letsencrypt/live/dudewhereismy.mx/privkey.pem /home/wsgi/certs/.
 sudo chmod -R go-rwx /etc/haproxy/certs
+```
+
+Installing HAproxy
+```
 sudo apt-get install haproxy
 sudo vim /etc/haproxy/haproxy.cfg
 
