@@ -102,7 +102,7 @@ cd ~/mod_wsgi_src
 wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.6.4.tar.gz
 tar xvzf 4.6.4.tar.gz 
 cd mod_wsgi-4.6.4/
-./configure --with-python=/home/wsgi/Python-3.5.2/bin/python3
+./configure --with-python=/home/wsgi/Python-3.7.3/bin/python3
 make 
 sudo service apache2 stop   
 sudo rm /usr/lib/apache2/modules/mod_wsgi.so
@@ -148,10 +148,10 @@ pip3 install virtualenvwrapper
 Edit ~/.bashrc
 ```
 export WORKON_HOME=/home/wsgi/public_wsgi/.virtualenvs
-export VIRTUALENVWRAPPER_PYTHON=/home/wsgi/Python-3.5.2/bin/python3
+export VIRTUALENVWRAPPER_PYTHON=/home/wsgi/Python-3.7.3/bin/python3
 export PROJECT_HOME=$HOME/Devel
 export p3=`which python3`
-source /home/wsgi/Python-3.5.2/bin/virtualenvwrapper.sh
+source /home/wsgi/Python-3.7.3/bin/virtualenvwrapper.sh
 ```
 Logout and login
 
