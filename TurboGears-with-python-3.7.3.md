@@ -36,6 +36,8 @@ sudo apt-get install xz-utils
 sudo apt-get install build-essential
 sudo apt-get install libssl-dev
 sudo apt-get install libsqlite3-dev
+sudo apt-get install zlib1g-dev
+sudo apt-get install libffi-dev
 mkdir ~/python_src
 cd python_src
 wget https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
@@ -56,9 +58,9 @@ sudo vim ~/.bashrc
 ```
 Paste the following:
 ```
-export PATH=/home/wsgi/Python-3.5.2/bin:$PATH
-export LD_LIBRARY_PATH=/home/wsgi/Python-3.5.2/lib
-export LD_RUN_PATH=/home/wsgi/Python-3.5.2/lib
+export PATH=/home/wsgi/Python-3.7.3/bin:$PATH
+export LD_LIBRARY_PATH=/home/wsgi/Python-3.7.3/lib
+export LD_RUN_PATH=/home/wsgi/Python-3.7.3/lib
 ```
 Log out and login, now you should see python3 with new date
 ```
