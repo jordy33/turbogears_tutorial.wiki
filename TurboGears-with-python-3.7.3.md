@@ -68,8 +68,8 @@ python3
 ```
 You should see:
 ```
-Python 3.5.2 (default, May 14 2018, 17:08:12) 
-[GCC 5.4.0 20160609] on linux
+Python 3.7.3 (default, Dec 10 2019, 19:33:46) 
+[GCC 7.4.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ```
