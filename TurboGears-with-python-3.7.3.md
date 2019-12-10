@@ -437,7 +437,7 @@ HAproxy Run
 sudo service haproxy restart
 sudo service haproxy reload
 ```
-Installing RabbitMQ 3.7.5
+Installing RabbitMQ 3.8.2
 Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-RabbitMQ-Ubuntu-18.04)
 
 Install plugins
