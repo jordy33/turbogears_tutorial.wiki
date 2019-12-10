@@ -12,7 +12,11 @@ If you are using pip, install a recent version of nodejs/npm. For example, insta
 curl -sL https://deb.nodesource.com/setup_10.x | sudo bash -
 sudo apt-get install npm nodejs-legacy
 ```
-
+Install Jupyter
+```
+npm install -g configurable-http-proxy
+python3 -m pip install jupyterhub    
+```
 Generate a default config file
 
 On startup, JupyterHub will look by default for a configuration file, jupyterhub_config.py, in the current working directory.
