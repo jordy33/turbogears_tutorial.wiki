@@ -42,3 +42,4 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 37. Adding secure to a Flask app [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-a-certificate-with-flask-app)]
 38. Creating wild Certificates [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-Wild-certificates)]
 39. Turbogears with python 3.7.3 [[here](https://github.com/jordy33/turbogears_tutorial/wiki/TurboGears-with-python-3.7.3)]
+40. Jupyter [[here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Jupyter-notebook)]
