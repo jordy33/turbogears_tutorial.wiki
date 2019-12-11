@@ -15,6 +15,7 @@ sudo apt-get install npm nodejs-legacy
 Install Jupyter
 ```
 npm install -g configurable-http-proxy
+sudo apt install python3-pip
 python3 -m pip install jupyterhub    
 ```
 Generate a default config file
@@ -30,4 +31,11 @@ This default jupyterhub_config.py file contains comments and guidance for all co
 edit file 
 ```
 vim jupyterhub_config.py
+```
+Change
+```
+```
+Execute jupyter
+```
+jupyterhub -f /path/to/jupyterhub_config.py
 ```
