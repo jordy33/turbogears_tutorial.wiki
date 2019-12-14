@@ -28,5 +28,5 @@ sudo service haproxy stop
 
 Create Certs
 ```
-sudo certbot certonly --standalone -d dudewhereismy.com.mx -d www.dudewhereismy.com.mx -d sun.dudewhereismy.com.mx -d stomp.dudewhereismy.com.mx -d pluto.dudewhereismy.com.mx -d venus.dudewhereismy.com.mx -d mercury.dudewhereismy.com.mx -d earth.dudewhereismy.com.mx -d cygnus.dudewhereismy.com.mx -d orion.dudewhereismy.com.mx -d jupiter.dudewhereismy.com.mx -d mars.dudewhereismy.com.mx
+sudo certbot certonly --standalone -d dudewhereismy.com.mx -d www.dudewhereismy.com.mx -d sun.dudewhereismy.com.mx -d stomp.dudewhereismy.com.mx -d pluto.dudewhereismy.com.mx -d venus.dudewhereismy.com.mx -d mercury.dudewhereismy.com.mx -d earth.dudewhereismy.com.mx -d cygnus.dudewhereismy.com.mx -d orion.dudewhereismy.com.mx -d jupiter.dudewhereismy.com.mx -d mars.dudewhereismy.com.mx -d cerberus.dudewhereismy.com.mx
 ```
