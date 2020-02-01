@@ -448,6 +448,7 @@ Install plugins
 sudo rabbitmqctl status | grep RabbitMQ
 sudo rabbitmq-plugins enable rabbitmq_management
 sudo rabbitmq-plugins enable rabbitmq_web_stomp
+sudo rabbitmq-plugins enable rabbitmq_web_mqtt
 sudo rabbitmqctl add_user admin pass12345
 sudo rabbitmqctl set_user_tags admin administrator
 sudo rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
