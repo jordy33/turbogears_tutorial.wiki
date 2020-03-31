@@ -165,6 +165,15 @@ class PetsController(RestController):
         print("DELETE Name: {} Breed: {}".format(name,breed))
         return dict(name=name,breed=breed)
 ```
+
+Add to root controller at the top
+```
+from pythondispatchms.controllers.pets import PetsController
+```
+Add to root controller bellow class RootController
+```
+pets = PetsController()
+```
 You can check another authentication [here](http://turbogears.readthedocs.io/en/rtfd2.2.2/main/Auth/Authorization.html)  
 
 Test the code:
