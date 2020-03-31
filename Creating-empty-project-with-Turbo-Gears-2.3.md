@@ -37,12 +37,10 @@ speaklater==1.3
 sprox==0.11.1
 SQLAlchemy==1.3.15
 Tempita==0.5.2
-tg.devtools==2.3.12
 tgext.admin==0.7.4
 tgext.crud==0.9.0
 tgext.debugbar==0.3.0
 transaction==3.0.0
-TurboGears2==2.3.12
 tw2.core==2.2.9
 tw2.forms==2.2.6
 WebHelpers2==2.0
@@ -50,6 +48,8 @@ WebOb==1.7.4
 WebTest==1.4.3
 zope.interface==5.0.2
 zope.sqlalchemy==1.1
+tg.devtools==2.3.12
+TurboGears2==2.3.12
 ```
 Then execute the following command:
 ```
