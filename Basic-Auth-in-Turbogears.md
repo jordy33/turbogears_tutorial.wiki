@@ -168,7 +168,7 @@ class PetsController(RestController):
 
 Add to root controller at the top
 ```
-from pythondispatchms.controllers.pets import PetsController
+from myprojectname.controllers.pets import PetsController
 ```
 Add to root controller bellow class RootController
 ```
