@@ -6,7 +6,7 @@ Python Basics [[All](https://github.com/jordy33/turbogears_tutorial/wiki/0.-Pyth
 2. Installing a virtual environment [[Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-Virtual-Environment-Mac-OS)] [[Linux](https://github.com/jordy33/turbogears_tutorial/wiki/Create-Virtual-Environment-(Linux))]
 3. Installing MySQL [[Mac OS](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-MySQL-on-Mac-OSx)] [[Linux](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-MySQL-on-Linux)]
 4. Installing MySQL Database [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-database-for-the-project)]
-5. Creating empty project with Turbo Gears [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-empty-project-with-Turbo-Gears)]  
+5. Creating empty project with Turbo Gears 2.3 [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-empty-project-with-Turbo-Gears-2.3)]  
 6. Basic Mako [[All](https://github.com/jordy33/turbogears_tutorial/wiki/Mako-templates)] 
 7. Creating Dynamic (First page) with Mako [[all](https://github.com/jordy33/turbogears_tutorial/wiki/Creating-a-Route)]  
 8. Using SQLALchemy [[All](https://github.com/jordy33/turbogears_tutorial/wiki/SQL-Alchemy)] 
