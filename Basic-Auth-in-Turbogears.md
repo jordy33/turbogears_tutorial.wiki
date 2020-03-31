@@ -248,45 +248,36 @@ async defer></script>
         alert('Shrink');
     }
     function logout() {
+            var i = document.childNodes.length - 1;
+            while (i >= 0) {
+              console.log(document.childNodes[i]);
+              document.removeChild(document.childNodes[i--]);
+            }
+            jQuery.ajax({
+                    type: "GET",
+                    url: "/secc",
+                    username: "logmeout",
+                    password: "123456",
+                    headers: { "Authorization": "Basic xxx" }
+            })
+            .done(function(){
+                // If we don't get an error, we actually got an error as we expect an 401!
+            })
+            .fail(function(){
+                // We expect to get an 401 Unauthorized error! In this case we are successfully
+                    // logged out and we redirect the user.
+                window.location = "/";
+            });
 
-	// To invalidate a basic auth login:
-	//
-	// 	1. Call this logout function.
-	//	2. It makes a GET request to an URL with false Basic Auth credentials
-	//	3. The URL returns a 401 Unauthorized
-	// 	4. Forward to some "you-are-logged-out"-page
-	// 	5. Done, the Basic Auth header is invalid now
-    var i = document.childNodes.length - 1;
-    while (i >= 0) {
-      console.log(document.childNodes[i]);
-      document.removeChild(document.childNodes[i--]);
+            return false;
     }
-	jQuery.ajax({
-            type: "GET",
-            url: "/",
-            async: false,
-            username: "logmeout",
-            password: "123456",
-            headers: { "Authorization": "Basic xxx" }
-	})
-	.done(function(){
-	    // If we don't get an error, we actually got an error as we expect an 401!
-	})
-	.fail(function(){
-	    // We expect to get an 401 Unauthorized error! In this case we are successfully
-            // logged out and we redirect the user.
-	    window.location = "/";
-    });
-
-    return false;
-}
     </script>
     ${self.head_content()}
 </head>
 
 % if tg.auth_stack_enabled:
   % if not request.identity:
-       <meta http-equiv="refresh" content="0; url=${tg.url('/login')}" />
+       <meta http-equiv="refresh" content="0; url=${tg.url('/main')}" />
 
   % else:
         <body class="${self.body_class()}">
@@ -378,8 +369,8 @@ async defer></script>
  <script>
  </script>
 </%def>
-
 ```
+
 Update auth.py def _set_password with the following:
 ```
     def _set_password(self, password):
@@ -403,106 +394,4 @@ Update auth.py def _set_password with the following:
 Try basic authentication
 ```
 http://localhost:8080
-```
-Modify index.mak if you want to try an Iframe example:
-```
-<%inherit file="local:templates.master"/>
-
-<%def name="title()">
-Learning TurboGears 2.3: Quick guide to the Quickstart pages.
-</%def>
-<%def name="head_content()">
-<script>
-    var iframeURL = 'https://mercury.dudewhereismy.com.mx/check';
-    var iframeID = 'MyIFrame';
-
-    function loadIframe(){
-        //pre-authenticate
-        var req = new XMLHttpRequest();
-        req.open("POST",this.iframeURL, false, "manager", "managepass"); //use POST to safely send combination
-        req.send(null); //here you can pass extra parameters through
-
-        //setiFrame's SRC attribute
-        var iFrameWin = document.getElementById(this.iframeID);
-        iFrameWin.src = this.iframeURL + "?extraParameters=true";
-    }
-
-function two() {
-    var username = 'manager';
-    var password = 'managepass';
-
-    function make_base_auth(user, password) {
-        var tok = user + ':' + password;
-        var hash = btoa(tok);
-        return "Basic " + hash;
-    }
-
-    $.ajax
-    ({
-        type: "GET",
-        crossDomain: true,
-        url: "https://mercury.dudewhereismy.com.mx/check",
-        dataType: 'html',
-        async: false,
-        data: '{}',
-        beforeSend: function (xhr) {
-    xhr.setRequestHeader ("Authorization", "Basic " + btoa(username + ":" + password));
-},
-        success: function (data) {
-            loadIframe();
-        },
-
-    });
-
-}
-function getjson() {
-    var username = 'manager';
-    var password = 'managepass';
-
-    function make_base_auth(user, password) {
-        var tok = user + ':' + password;
-        var hash = btoa(tok);
-        return "Basic " + hash;
-    }
-
-    $.ajax
-    ({
-        type: "GET",
-        crossDomain: true,
-        url: "https://mercury.dudewhereismy.com.mx/pets",
-        dataType: 'json',
-        async: false,
-        data: '{}',
-        beforeSend: function (xhr) {
-    xhr.setRequestHeader ("Authorization", "Basic " + btoa(username + ":" + password));
-},
-        success: function (data) {
-            alert(JSON.stringify(data));
-
-        },
-
-    });
-
-}
-</script>
-</%def>
-
-
-    <div class="row">
-      <div class="col-md-12">
-        <div class="page-header">
-          <h2>iFrame Example</h2>
-        </div>
-        <div class="imgContainer">
-            <p>Frame</p>
-            <button onclick="loadIframe()">Open Iframe</button>
-
-        </div>
-          <iframe id="MyIFrame" width="1200" height="200"></iframe>
-      </div>
-    </div>
-
-<%def name="bottom_scripts()">
-
-</%def>
 ```
