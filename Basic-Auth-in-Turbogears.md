@@ -404,7 +404,7 @@ Try basic authentication
 ```
 http://localhost:8080
 ```
-Iframe:
+Modify index.mak if you want to try an Iframe example:
 ```
 <%inherit file="local:templates.master"/>
 
@@ -413,7 +413,7 @@ Learning TurboGears 2.3: Quick guide to the Quickstart pages.
 </%def>
 <%def name="head_content()">
 <script>
-    var iframeURL = 'https://mercury.dudewhereismy.mx/validate/telefonica';
+    var iframeURL = 'https://mercury.dudewhereismy.com.mx/check';
     var iframeID = 'MyIFrame';
 
     function loadIframe(){
@@ -441,7 +441,7 @@ function two() {
     ({
         type: "GET",
         crossDomain: true,
-        url: "https://mercury.dudewhereismy.mx/validate/telefonica",
+        url: "https://mercury.dudewhereismy.com.mx/check",
         dataType: 'html',
         async: false,
         data: '{}',
@@ -469,7 +469,7 @@ function getjson() {
     ({
         type: "GET",
         crossDomain: true,
-        url: "https://mercury.dudewhereismy.mx/pets",
+        url: "https://mercury.dudewhereismy.com.mx/pets",
         dataType: 'json',
         async: false,
         data: '{}',
