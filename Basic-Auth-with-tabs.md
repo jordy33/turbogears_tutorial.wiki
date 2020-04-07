@@ -604,7 +604,7 @@ class SecureController(BaseController):
 
 Create a Service:
 
-Add in controllers service.py with the following:
+Add in controllers services.py with the following:
 ```
 # -*- coding: utf-8 -*-
 """Sample controller with all its actions protected."""
