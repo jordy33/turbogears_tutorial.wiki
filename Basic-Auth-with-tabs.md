@@ -602,3 +602,66 @@ class SecureController(BaseController):
         return dict()
 ```
 
+Create a Service:
+
+Add in controllers service.py with the following:
+```
+# -*- coding: utf-8 -*-
+"""Sample controller with all its actions protected."""
+from tg import expose
+from myprojectname.lib.base import BaseController
+
+__all__ = ['ServicesController']
+
+
+class ServicesController(BaseController):
+    """Sample controller-wide authorization"""
+
+    @expose('json')
+    def listjson(self, **kw):
+        lista = []
+        #http://localhost:8080/secc/test/?user=manager&app_name=Deployment&internal_id=1&application_id=1
+        #http://localhost:8080/services/listjson
+
+        lista.append({'id': 400,
+                      'name': ('JqGrid Exmaple'),
+                      'rows':1,
+                      'cols':1,
+                      'observations': ('Administración JqGrid'),
+                      'perm': 'Admin JqGrid',
+                      'open': 'Menu',
+                      'url': '',
+                      'sons' :[{
+                         'id': 401,
+                         'name': 'Listado de Clientes',
+                         'url': '/sec/test',
+                         'perm': 'Administrar Clientes',
+                         'observations': ('Customers admin'),
+                         'open': 'openTab',
+                         'sons': '',
+                         'icon': '<span class="glyphicon glyphicon-file"></span>'
+                      }
+                      ]
+                      })
+
+
+        return dict(list=lista, error="ok", planet_name="dmyprojectname")
+```
+
+
+Add to root controller at the top:
+
+```
+from myprojectname.controllers.services import ServicesController
+```
+
+Add inside the RootController class:
+
+```
+    services = ServicesController()
+```
+
+Test service:
+```
+http://localhost:8080/services/listjson
+```
