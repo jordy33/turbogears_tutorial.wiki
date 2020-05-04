@@ -8,6 +8,14 @@ sudo service rabbitmq-server stop
 ```
 sudo certbot --server https://acme-v02.api.letsencrypt.org/directory -d *.dudewhereismy.mx --manual --preferred-challenges dns-01 certonly
 ```
+Add sunserver.site to dns solving
+
+Command:
+```
+sudo certbot certonly --manual -d *.sunserver.site -d sunserver.site --agree-tos --no-bootstrap --manual-public-ip-logging-ok --preferred-challenges dns-01 --server https://acme-v02.api.letsencrypt.org/directory
+```
+
+
 ```
 Certbot can obtain and install HTTPS/TLS/SSL certificates.  By default,
 it will attempt to use a webserver both for obtaining and installing the
