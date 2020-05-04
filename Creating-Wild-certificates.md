@@ -15,6 +15,8 @@ Command:
 sudo certbot certonly --manual -d *.sunserver.site -d sunserver.site --agree-tos --no-bootstrap --manual-public-ip-logging-ok --preferred-challenges dns-01 --server https://acme-v02.api.letsencrypt.org/directory
 ```
 
+To non-interactively renew *all* of your certificates, run
+   "certbot renew"
 
 ```
 Certbot can obtain and install HTTPS/TLS/SSL certificates.  By default,
