@@ -112,3 +112,33 @@ API
 ```
 curl -i -u dwim:gpscontrol1 http://test.dwim.mx:15672/api/connections
 ```
+
+Enable MQTT:
+```
+sudo rabbitmq-plugins enable rabbitmq_mqtt
+sudo /etc/init.d/rabbitmq-server restart 
+```
+
+Configure MQTT:
+```
+sudo vim  /etc/rabbitmq/rabbitmq.conf
+```
+
+Insert:
+```
+mqtt.listeners.tcp.default = 0.0.0.0:1883
+## Default MQTT with TLS port is 8883
+# mqtt.listeners.ssl.default = 8883
+
+# anonymous connections, if allowed, will use the default
+# credentials specified here
+mqtt.allow_anonymous  = true
+mqtt.default_user     = guest
+mqtt.default_pass     = guest
+
+mqtt.vhost            = /
+mqtt.exchange         = amq.topic
+# 24 hours by default
+mqtt.subscription_ttl = 86400000
+mqtt.prefetch         = 10
+```
