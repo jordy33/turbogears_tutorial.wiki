@@ -35,11 +35,11 @@ Press Enter to Continue
 
 ```
 Go To akky and deploy the TXT record
-_acme-challenge.dudewhereismy.mx with the value rF9Pc7WVKYxyOiNndvb9weQmvShcCFGzpZf320Utg0g
+_acme-challenge.dudewhereismy.com.mx with the value rF9Pc7WVKYxyOiNndvb9weQmvShcCFGzpZf320Utg0g
 ```
 ### Step 4: Check the TXT record is alive
 ```
-nslookup -type=txt _acme-challenge.sunserver.site
+nslookup -type=txt _acme-challenge.dudewhereismy.com.mx
 ```
 ### Check Response
 ```
