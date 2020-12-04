@@ -72,7 +72,7 @@ IMPORTANT NOTES:
 Copy the certificates update de DOMAIN variable with the live directory trailing (-0010). Depending where certo bot install the new certificates
 
 ```
-sudo DOMAIN='sunserver.site' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/sunserver.site.pem'
+sudo DOMAIN='dudewhereismy.com.mx-0001' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/dudewhereismy.com.mx.pem'
 ```
 ### Step 5 
 
