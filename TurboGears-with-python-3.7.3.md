@@ -229,7 +229,7 @@ create database cygnus
 
 Create virtual environment
 ```
-mkvirtualenv --no-site-packages --python=$p3 tg2env
+mkvirtualenv --python=$p3 tg2env
 pip3 install tg.devtools mysqlclient
 ```
 
