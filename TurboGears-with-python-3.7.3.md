@@ -202,7 +202,7 @@ quit
 ```
 Enable remote login:
 ```
-vim /etc/mysql/mysql.conf.d/mysqld.cnf
+sudo vim /etc/mysql/mysql.conf.d/mysqld.cnf
 ```
 Comment the line bind-address
 ```
