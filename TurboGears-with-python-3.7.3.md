@@ -54,7 +54,7 @@ Python-3.7.3  python_src
 ```
 Edit ~/.bashrc and insert the following
 ```
-sudo vim ~/.bashrc
+vim ~/.bashrc
 ```
 Paste the following:
 ```
