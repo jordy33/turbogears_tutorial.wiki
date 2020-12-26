@@ -131,7 +131,7 @@ ldd mod_wsgi.so
 ```
 One line must say:
 ```
-libpython3.5m.so.1.0 => /home/wsgi/Python-3.5.2/lib/libpython3.5m.so.1.0 (0x00007f4bf0403000)
+libpython3.7m.so.1.0 => /home/wsgi/Python-3.7.3/lib/libpython3.7m.so.1.0 (0x00007ff71e885000)
 ```
 If everything ok, logout and login then:
 ```
