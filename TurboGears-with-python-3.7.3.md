@@ -237,20 +237,89 @@ Installing Certbot
 ```
 sudo apt-get update
 sudo apt-get install software-properties-common
-sudo add-apt-repository universe
 sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
 
 sudo apt-get install certbot 
-sudo certbot certonly --standalone -d sun.dudewhereismy.mx -d pluto.dudewhereismy.mx -d venus.dudewhereismy.mx -d mercury.dudewhereismy.mx -d earth.dudewhereismy.mx -d cygnus.dudewhereismy.mx -d stomp.dudewhereismy.mx -d cerberus.dudewhereismy.mx -d orion.dudewhereismy.mx -d jupiter.dudewhereismy.mx -d mars.dudewhereismy.mx
-sudo mkdir -p /etc/haproxy/certs
-DOMAIN='dudewhereismy.mx' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/$DOMAIN.pem'
-# Certs for RabbitMQ
-mkdir /home/wsgi/certs
-sudo cp /home/wsgi/Python-3.7.3/lib/python3.7/site-packages/pip/_vendor/certifi/cacert.pem  /home/wsgi/certs/.
-sudo cp /etc/letsencrypt/live/dudewhereismy.mx/cert.pem /home/wsgi/certs/.
-sudo cp /etc/letsencrypt/live/dudewhereismy.mx/privkey.pem /home/wsgi/certs/.
-sudo chmod -R go-rwx /etc/haproxy/certs
+sudo -i
+# Creating certificates
+certbot certonly -d *.dudewhereismy.mx --dns-route53 -m jorge@dwim.mx --agree-tos --non-interactive --server https://acme-v02.api.letsencrypt.org/directory
+# Give permissions of read and execute for others in the following directories:
+chmod o=rx /etc/letsencrypt
+chmod o=rx /etc/letsencrypt/live
+chmod o=rx /etc/letsencrypt/live/dudewhereismy.mx
+chmod o=rx /etc/letsencrypt/archive
+chmod o=rx /etc/letsencrypt/archive/dudewhereismy.mx
+```
+Installing RabbitMQ 3.8.2
+Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-RabbitMQ-Ubuntu-18.04)
+
+Install plugins
+```
+sudo rabbitmqctl status | grep RabbitMQ
+sudo rabbitmq-plugins enable rabbitmq_management
+sudo rabbitmq-plugins enable rabbitmq_web_stomp
+sudo rabbitmq-plugins enable rabbitmq_web_mqtt
+sudo rabbitmqctl add_user admin pass12345
+sudo rabbitmqctl set_user_tags admin administrator
+sudo rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
+sudo rabbitmqctl delete_user guest
+sudo service rabbitmq-server stop
+sudo service rabbitmq-server start
+sudo service rabbitmq-server status
+
+```
+Create User:
+```
+sudo rabbitmqctl add_user dwim gpscontrol1
+sudo rabbitmqctl set_user_tags dwim administrator
+sudo rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
+```
+Check service:
+```
+http://<ip>:15672
+```
+Configure Rabbit:
+```
+sudo vim /etc/rabbitmq/rabbitmq.conf
+```
+Insert the following
+```
+stomp.listeners.tcp.default = 0.0.0.0:61613
+web_stomp.ssl.port = 15671
+web_stomp.ssl.ip = 0.0.0.0
+web_stomp.ssl.backlog  = 1024
+web_stomp.ssl.certfile   = /etc/letsencrypt/live/dudewhereismy.mx/cert.pem
+web_stomp.ssl.keyfile    = /etc/letsencrypt/live/dudewhereismy.mx/privkey.pem
+web_stomp.ssl.cacertfile = /etc/letsencrypt/live/dudewhereismy.mx/fullchain.pem
+management.listener.port = 15672
+management.listener.ip   = 0.0.0.0
+management.listener.ssl  = true
+management.listener.ssl_opts.certfile   = /etc/letsencrypt/live/dudewhereismy.mx/cert.pem
+management.listener.ssl_opts.keyfile    = /etc/letsencrypt/live/dudewhereismy.mx/privkey.pem
+management.listener.ssl_opts.cacertfile = /etc/letsencrypt/live/dudewhereismy.mx/fullchain.pem
+```
+
+If the above don't work, insert first config example from [here](https://github.com/rabbitmq/rabbitmq-server/blob/master/docs/rabbitmq.config.example)
+
+ONLY if RabbitMQ version is < 3.7.5 insert the following
+```
+[
+  {rabbitmq_stomp, [{tcp_listeners, [{"0.0.0.0", 61613},
+                                     {"::1",       61613}]}]},
+  {rabbitmq_web_stomp,
+      [{ssl_config, [{port,       15671},
+                     {backlog,    1024},
+                     {ip, "0.0.0.0"},
+                     {certfile,   "/home/wsgi/certs/cert.pem"},
+                     {keyfile,    "/home/wsgi/certs/key.pem"},
+                     {cacertfile, "/home/wsgi/certs/cacert.pem"}
+                     ]}]}
+].
+```
+Check https service:
+```
+https://dudewhereismy.mx:15672
 ```
 
 Installing HAproxy
@@ -444,71 +513,7 @@ HAproxy Run
 sudo service haproxy restart
 sudo service haproxy reload
 ```
-Installing RabbitMQ 3.8.2
-Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-RabbitMQ-Ubuntu-18.04)
 
-Install plugins
-```
-sudo rabbitmqctl status | grep RabbitMQ
-sudo rabbitmq-plugins enable rabbitmq_management
-sudo rabbitmq-plugins enable rabbitmq_web_stomp
-sudo rabbitmq-plugins enable rabbitmq_web_mqtt
-sudo rabbitmqctl add_user admin pass12345
-sudo rabbitmqctl set_user_tags admin administrator
-sudo rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
-sudo rabbitmqctl delete_user guest
-sudo service rabbitmq-server stop
-sudo service rabbitmq-server start
-sudo service rabbitmq-server status
-
-```
-Create User:
-```
-sudo rabbitmqctl add_user dwim gpscontrol1
-sudo rabbitmqctl set_user_tags dwim administrator
-sudo rabbitmqctl set_permissions -p / dwim ".*" ".*" ".*"
-```
-Check service:
-```
-http://<ip>:15672
-```
-Configure Rabbit:
-```
-sudo vim /etc/rabbitmq/rabbitmq.conf
-```
-Insert the following
-```
-stomp.listeners.tcp.default = 0.0.0.0:61613
-web_stomp.ssl.port = 15671
-web_stomp.ssl.ip = 0.0.0.0
-web_stomp.ssl.backlog  = 1024
-web_stomp.ssl.certfile   = /home/wsgi/certs/cert.pem
-web_stomp.ssl.keyfile    = /home/wsgi/certs/privkey.pem
-web_stomp.ssl.cacertfile = /home/wsgi/certs/cacert.pem
-management.listener.port = 15672
-management.listener.ip   = 0.0.0.0
-management.listener.ssl  = true
-management.listener.ssl_opts.cacertfile = /home/wsgi/certs/cacert.pem
-management.listener.ssl_opts.certfile   = /home/wsgi/certs/cert.pem
-management.listener.ssl_opts.keyfile    = /home/wsgi/certs/privkey.pem
-```
-If the above don't work, insert first config example from [here](https://github.com/rabbitmq/rabbitmq-server/blob/master/docs/rabbitmq.config.example)
-
-ONLY if RabbitMQ version is < 3.7.5 insert the following
-```
-[
-  {rabbitmq_stomp, [{tcp_listeners, [{"0.0.0.0", 61613},
-                                     {"::1",       61613}]}]},
-  {rabbitmq_web_stomp,
-      [{ssl_config, [{port,       15671},
-                     {backlog,    1024},
-                     {ip, "0.0.0.0"},
-                     {certfile,   "/home/wsgi/certs/cert.pem"},
-                     {keyfile,    "/home/wsgi/certs/key.pem"},
-                     {cacertfile, "/home/wsgi/certs/cacert.pem"}
-                     ]}]}
-].
-```
 
 Create Turbogears project
 ```
