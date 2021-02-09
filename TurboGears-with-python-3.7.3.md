@@ -164,7 +164,7 @@ source /home/wsgi/Python-3.7.3/bin/virtualenvwrapper.sh
 ```
 Logout and login
 
-MySQL Install
+### MySQL Install
 ```
 sudo apt-get -y install mysql-server
 sudo apt-get -y install mysql-client
@@ -227,13 +227,13 @@ mysql -u myuser -p
 create database cygnus
 ```
 
-Create virtual environment
+### Create virtual environment
 ```
 mkvirtualenv --python=$p3 tg2env
 pip3 install tg.devtools mysqlclient
 ```
 
-Create Policy in AWS
+### Create Policy in AWS
 
 * Go to AWS console log with root user
 * Click in the right top and click My security credentials
@@ -265,7 +265,7 @@ aws_secret_access_key=XXXXXXXXXXX
 }
 ```
 
-Installing Certbot
+### Installing Certbot
 ```
 sudo apt-get update
 sudo apt-get install software-properties-common
@@ -289,7 +289,7 @@ chmod o=rx /etc/letsencrypt/archive/dudewhereismy.mx
 # If the certificate is bad or is not available to read will produce blank screens... 
 ```
 
-Installing RabbitMQ 3.8.2
+### Installing RabbitMQ 3.8.2
 Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-RabbitMQ-Ubuntu-18.04)
 
 Install plugins
@@ -360,7 +360,7 @@ Check https service:
 https://dudewhereismy.mx:15672
 ```
 
-Installing HAproxy
+### Installing HAproxy
 ```
 # version 2.2
 sudo apt-get install --no-install-recommends software-properties-common
