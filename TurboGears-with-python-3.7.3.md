@@ -363,10 +363,10 @@ https://dudewhereismy.mx:15672
 Installing HAproxy
 ```
 # version 2.2
-# sudo apt-get install --no-install-recommends software-properties-common
-# sudo add-apt-repository ppa:vbernat/haproxy-2.2
-# sudo apt-get install haproxy=2.2.\*
-sudo apt-get install haproxy
+sudo apt-get install --no-install-recommends software-properties-common
+sudo add-apt-repository ppa:vbernat/haproxy-2.2
+sudo apt-get install haproxy=2.2.\*
+
 sudo vim /etc/haproxy/haproxy.cfg
 
 ```
