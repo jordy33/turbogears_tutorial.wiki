@@ -255,6 +255,10 @@ sudo chmod -R go-rwx /etc/haproxy/certs
 
 Installing HAproxy
 ```
+# version 2.2
+# sudo apt-get install --no-install-recommends software-properties-common
+# sudo add-apt-repository ppa:vbernat/haproxy-2.2
+# sudo apt-get install haproxy=2.2.\*
 sudo apt-get install haproxy
 sudo vim /etc/haproxy/haproxy.cfg
 
