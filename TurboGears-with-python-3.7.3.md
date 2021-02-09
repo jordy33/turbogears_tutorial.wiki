@@ -233,6 +233,38 @@ mkvirtualenv --python=$p3 tg2env
 pip3 install tg.devtools mysqlclient
 ```
 
+Create Policy in AWS
+
+* Go to AWS console log with root user
+* Click in the right top and click My security credentials
+* Expand access keys
+* Click create New access Key and download (Open the file and get the access key and access secret
+* Create a file in the location: /root/.aws/config using the following format:
+
+```
+[default]
+aws_access_key_id=XXXXXXXXXXXXXXXX
+aws_secret_access_key=XXXXXXXXXXX
+```
+
+* In the left pannel click and create a policy with the following:
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "route53:GetChange",
+                "route53:ListHostedZones",
+                "route53:ChangeResourceRecordSets"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
 Installing Certbot
 ```
 sudo apt-get update
@@ -241,6 +273,7 @@ sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
 
 sudo apt-get install certbot 
+# Enter using root (for the crontab renewal)
 sudo -i
 # Creating certificates
 certbot certonly -d *.dudewhereismy.mx --dns-route53 -m jorge@dwim.mx --agree-tos --non-interactive --server https://acme-v02.api.letsencrypt.org/directory
