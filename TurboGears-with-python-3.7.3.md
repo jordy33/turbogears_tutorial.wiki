@@ -250,7 +250,12 @@ chmod o=rx /etc/letsencrypt/live
 chmod o=rx /etc/letsencrypt/live/dudewhereismy.mx
 chmod o=rx /etc/letsencrypt/archive
 chmod o=rx /etc/letsencrypt/archive/dudewhereismy.mx
+# Warning!!
+# Make sure that every .pem file has at least reading permission in others
+# Make sure that every directory from above has read and execute permision in others
+# If the certificate is bad or is not available to read will produce blank screens... 
 ```
+
 Installing RabbitMQ 3.8.2
 Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-RabbitMQ-Ubuntu-18.04)
 
