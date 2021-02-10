@@ -271,6 +271,7 @@ sudo apt-get update
 sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
+sudo apt-get install -y python3-certbot-dns-route53
 
 sudo apt-get install certbot 
 # Enter using root (for the crontab renewal)
