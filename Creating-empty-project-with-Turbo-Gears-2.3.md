@@ -22,7 +22,7 @@ FormEncode==2.0.0a1
 gearbox==0.1.1
 Kajiki==0.8.2
 Mako==1.1.2
-MarkupSafe==1.0
+MarkupSafe
 mysqlclient==1.4.6
 nine==1.1.0
 PasteDeploy==1.5.2
@@ -113,7 +113,7 @@ create database myprojectname;
 Optionally you can change host and port
 ```  
 host = 0.0.0.0
-port = 8080
+port = 2000
 ```  
 
 This will allow to be accessed in all networks on the port 8080
