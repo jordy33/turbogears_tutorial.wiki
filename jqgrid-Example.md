@@ -184,6 +184,6 @@ add to root.py
 
 Test code 
 ```
-localhost:8080/telefonica
+localhost:2000/telefonica
 ```
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
