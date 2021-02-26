@@ -107,6 +107,10 @@ sqlalchemy.url = mysql://gpscontrol:1234@127.0.0.1/myprojectname
 
 ## NOTE: You must create the database with the following command inside mysql terminal client:
 ```
+mysql -u gpscontrol -p
+```
+And inside:
+```
 create database myprojectname;
 ```
 
@@ -116,7 +120,7 @@ host = 0.0.0.0
 port = 2000
 ```  
 
-This will allow to be accessed in all networks on the port 8080
+This will allow to be accessed in all networks on the port 2000
 
 * Its necessary to have a production file just copy the development.ini (is the same format)  
 ```
