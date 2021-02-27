@@ -4,11 +4,11 @@ Install request library:
 edit setup.py and add requests at the end:
 ```
 install_requires = [
-    "TurboGears2 >= 2.4.1",
+    "TurboGears2 >= 2.3.12",
     "Beaker >= 1.8.0",
     "Kajiki >= 0.6.3",
     "Mako",
-    "zope.sqlalchemy >= 1.1",
+    "zope.sqlalchemy == 1.1",
     "sqlalchemy",
     "alembic",
     "repoze.who",
@@ -74,7 +74,10 @@ Add weather.mak to templates folder:
     </BODY>
 </HTML>
 ```
-
+At the top of root add:
+```
+import requests
+```
 Add the following to root.py
 ```
     @expose('json')
