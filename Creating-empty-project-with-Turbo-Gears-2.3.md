@@ -2,7 +2,6 @@ Creating a project using Turbogears:
 ```
 cd ~  
 mkvirtualenv --python=$p3 myprojectenv
-pip3 install tg.devtools mysqlclient
 ```
 Next you have to install Turbogears 2.4 and mysql client 
 Warning!!
