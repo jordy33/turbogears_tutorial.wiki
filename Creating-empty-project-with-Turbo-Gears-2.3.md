@@ -1,59 +1,22 @@
 Creating a project using Turbogears:
 ```
 cd ~  
-mkvirtualenv --no-site-packages myprojectenv
+mkvirtualenv --python=$p3 myprojectenv
+pip3 install tg.devtools mysqlclient
 ```
-Next you have to install Turbogears 2.3 and mysql client 
+Next you have to install Turbogears 2.4 and mysql client 
 Warning!!
 (don't execute the next line) because it will bring another version of turbogears
 ```
-pip3 install tg.devtools==2.3.12 mysqlclient 
+pip3 install tg.devtools mysqlclient
+
+Modify setup.py with the following:
 ```
-It wont work 'cause turbo gears currently is 2.4 and this guide is for TG 2.3
-Instead you must create a newfile called requirements.txt and insert the following:
-```
-alembic==1.4.2
-Babel==2.8.0
-backlash==0.1.4
-Beaker==1.11.0
-crank==0.8.1
-decorator==4.4.2
-FormEncode==2.0.0a1
-gearbox==0.1.1
-Kajiki==0.8.2
-Mako==1.1.2
-MarkupSafe
-mysqlclient==1.4.6
-nine==1.1.0
-PasteDeploy==1.5.2
-Pygments==2.2.0
-python-dateutil==2.8.1
-python-editor==1.0.4
-pytz==2019.3
-repoze.lru==0.7
-repoze.who==2.3
-six==1.14.0
-speaklater==1.3
-sprox==0.11.1
-SQLAlchemy==1.3.15
-Tempita==0.5.2
-tg.devtools==2.3.12
-tgext.admin==0.7.4
-tgext.crud==0.9.0
-tgext.debugbar==0.3.0
-transaction==3.0.0
-TurboGears2==2.3.12
-tw2.core==2.2.9
-tw2.forms==2.2.6
-WebHelpers2==2.0
-WebOb==1.7.4
-WebTest==1.4.3
-zope.interface==5.0.2
 zope.sqlalchemy==1.1
 ```
-Then execute the following command:
+install dependencies
 ```
-pip install -r requirements.txt
+pip install -e .
 ```
 
 The following command will create all the project files and structure according the parameters passed  
