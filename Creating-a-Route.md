@@ -1,7 +1,7 @@
 # State of Mexico's weather
 
 Install request library:
-edit setup.py and replace this:
+* To do that edit setup.py and replace this:
 ```
 install_requires = [
     "TurboGears2 >= 2.4.3",
