@@ -16,15 +16,18 @@ gearbox quickstart -s -a -m myprojectname
 cd myprojectname
 ```
 
-Modify setup.py with the following:
+Modify setup.py using vim or nano substitute 
 ```
-zope.sqlalchemy==1.1
+ "zope.sqlalchemy >= 1.2",
 ```
-install dependencies
+with the following:
+```
+ "zope.sqlalchemy == 1.1",
+```
+Save The Changes, then install dependencies:
 ```
 pip install -e .
 ```
-
 
 
 Modify the file development.ini (created within the project structure) and change:
@@ -33,11 +36,6 @@ sqlalchemy.url = sqlite:///%(here)s/devdata.db
 ```  
 with (Substitute <myuser> <mypassword> and <mydatabase> with your own parameters.  
 
-```  
-sqlalchemy.url = mysql://<myuser>:<mypassword>@127.0.0.1/<mydatabase>
-```  
-
-Example:
 ```
 sqlalchemy.url = mysql://gpscontrol:1234@127.0.0.1/myprojectname
 ```
