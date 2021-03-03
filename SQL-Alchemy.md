@@ -35,16 +35,37 @@ Then change directory:
 ```
 cd ~/myprojectname
 ```
+
+Deleting the previous database: To do that go to mysql
+```
+mysql -u gpsuser -p
+```
+Inside execute the following commands:
+```
+drop database myprojectname;
+create database myprojectname;
+exit
+```
+
 Then create the new table in mysql with the following command:
 ```
 gearbox setup-app -c development.ini
+```
+You should see the following output:
+```
+Running setup_app() from myprojectname.websetup
+19:33:48,488 INFO  [tgext.debugbar] Enabling Debug Toolbar
+Creating tables
+Initializing Migrations
+19:33:48,725 INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+19:33:48,725 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
 ```
 
 ### Enter in TG Shell:  
   
 gearbox tgshell -c production.ini  
 
-### Add a Record:  
+### To Add a Record paste the following:  
 ```
 from myprojectname.model.tables import Tracker
 from myprojectname.model import DBSession
