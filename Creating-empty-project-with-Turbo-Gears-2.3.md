@@ -97,7 +97,7 @@ gearbox serve -c production.ini --stop-daemon
 ### Test your deployment : 
 * Open Chrome and go to 
 ```
-<ip>:<port>
+test.dudewhereismy.mx:2000
 ```
 
 You should see Turbogears web page
