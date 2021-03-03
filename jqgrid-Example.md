@@ -75,7 +75,15 @@ Go To Chrome and open the following URL
 http://sun.dudewhereismy.mx:2000/test
 ```
 
+```
+Stop the server with ctrl-c
+```
 ### Example With local rendering
+
+Change directory
+```
+cd ~/myprojectname/myprojectname/templates
+```
 
 Create file telefonica.mak in root and add the following
 ```
@@ -147,6 +155,10 @@ Create file telefonica.mak in root and add the following
 </body>
 </html>
 ```
+Change to the directory:
+```
+cd ~/myprojectname/myprojectname/controllers
+```
 add to root.py
 ```
     @expose('myprojectname.templates.telefonica')
@@ -198,9 +210,13 @@ add to root.py
         return dict(total=totalPages, page=selectedpage, records=totalRecords, rows=records)
 
 ```
-
+Change directory to:
+```
+cd ~/myprojectname
+gearbox serve -c production.ini 
+```
 Test code 
 ```
-localhost:2000/telefonica
+http://sun.dudewhereismy.mx:2000/telefonica
 ```
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
