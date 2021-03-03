@@ -105,7 +105,7 @@ You should see Turbogears web page
 
 # OPTIONAL READING YOU CAN SKIP FROM HERE 
 
-* Go To the next stage in the tutorial!
+* Go To the next stage in the tutorial [[Click Here](https://github.com/jordy33/turbogears_tutorial/wiki)]
 
 The gearbox serve command provides a bunch of options to start the serve in daemon mode, automatically restart the application whenever the code changes and many more:
 
