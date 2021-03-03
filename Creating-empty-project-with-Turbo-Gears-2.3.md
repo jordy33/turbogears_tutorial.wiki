@@ -95,13 +95,17 @@ or
 gearbox serve -c production.ini --stop-daemon
 ```
 ### Test your deployment : 
-* Open Chrome and go to <ip>:<port?
-
+* Open Chrome and go to 
+```
+<ip>:<port>
+```
 
 You should see Turbogears web page
 ![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/TG.png?raw=true)
 
-# OPTIONAL READING YOU CAN SKIP FROM HERE To the next stage in the tutorial!
+# OPTIONAL READING YOU CAN SKIP FROM HERE 
+
+* Go To the next stage in the tutorial!
 
 The gearbox serve command provides a bunch of options to start the serve in daemon mode, automatically restart the application whenever the code changes and many more:
 
