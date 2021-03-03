@@ -34,7 +34,7 @@ Modify the file development.ini (created within the project structure) and chang
 ```  
 sqlalchemy.url = sqlite:///%(here)s/devdata.db
 ```  
-with (Substitute <myuser> <mypassword> and <mydatabase> with your own parameters.  
+with :  
 
 ```
 sqlalchemy.url = mysql://gpsuser:1234@127.0.0.1/myprojectname
