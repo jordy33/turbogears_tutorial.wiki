@@ -116,8 +116,7 @@ Add the file weather.mak with the following inside:
     </BODY>
 </HTML>
 ```
-At the top of root add:
-```
+
 Change Directory:
 ```
 cd ~/myprojectname
