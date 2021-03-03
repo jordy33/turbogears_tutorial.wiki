@@ -99,7 +99,7 @@ gearbox serve -c production.ini --stop-daemon
 
 
 You should see Turbogears web page
-![](/images/TG.png?raw=true)
+![](https://github.com/jordy33/turbogears_tutorial/blob/master/images/TG.png?raw=true)
 
 # OPTIONAL READING YOU CAN SKIP FROM HERE To the next stage in the tutorial!
 
