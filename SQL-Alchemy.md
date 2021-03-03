@@ -1,4 +1,11 @@
-Create the file tables.py in the model folder. Then add the following class:
+
+Change the directory to the model:
+```
+cd ~/myprojectname/myprojectname/model
+```
+
+Then create the file tables.py 
+and add the following code:
 
 ```
 from sqlalchemy import Column, Integer, Unicode
