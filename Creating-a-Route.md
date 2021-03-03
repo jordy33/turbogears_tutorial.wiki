@@ -74,8 +74,15 @@ Exit shell with the following command:
 ```
 exit()
 ```
-
-Then Add the following to root.py (at the end of the file):  
+go to the directory:
+```
+cd ~/myprojectname/myprojectname/controllers
+```
+Edit root.py and insert at the top of the file:
+```
+import requests
+```
+Then at the end of the file insert the following:  
 
 ```
     @expose('myprojectname.templates.weather')
@@ -88,8 +95,11 @@ Then Add the following to root.py (at the end of the file):
         humidity = json['main']['humidity']
         return dict(temperature=temperature,pressure=pressure,humidity=humidity)
 ```
-
-Add weather.mak to templates folder:
+Change Directory:
+```
+cd ~/myprojectname/myprojectname/templates
+```
+Add the file weather.mak with the following inside:
 
 ```
 <HTML>
@@ -108,21 +118,11 @@ Add weather.mak to templates folder:
 ```
 At the top of root add:
 ```
-import requests
+Change Directory:
 ```
-Add the following to root.py
+cd ~/myprojectname
 ```
-    @expose('json')
-    def jsonweather(self):
-        url = "http://api.openweathermap.org/data/2.5/weather?id=3523272&appid=d0aa2d3106f2aa9e95523348582e2d6c&units=metric&lang=es"
-        r = requests.get(url)
-        json = r.json()
-        temperature = json['main']['temp']
-        pressure = json['main']['pressure']
-        humidity = json['main']['humidity']
-        return dict(temperature=temperature,pressure=pressure,humidity=humidity)
-```
-To view:
+Then execute code:
 ```
 gearbox serve -c production.ini
 ```
