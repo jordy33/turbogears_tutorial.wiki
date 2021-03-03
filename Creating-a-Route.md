@@ -48,7 +48,6 @@ Enable the shell go to project directory and run :
 gearbox tgshell -c production.ini
 ```
 Paste the following code:
-
 ```
 import requests
 url="http://api.openweathermap.org/data/2.5/weather?id=3523272&appid=d0aa2d3106f2aa9e95523348582e2d6c&units=metric&lang=es"
@@ -63,8 +62,20 @@ print(temperature)
 print(pressure)
 print(humidity)
 ```
+IT would output:
+```
+>>> >>> >>> 200
+>>> {'main': {'temp_min': 25, 'feels_like': 21.54, 'temp_max': 25, 'pressure': 1028, 'temp': 25, 'humidity': 19}, 'wind': {'speed': 2.06, 'deg': 50}, 'id': 3523272, 'clouds': {'all': 40}, 'sys': {'sunset': 1614818652, 'type': 1, 'country': 'MX', 'sunrise': 1614776150, 'id': 7169}, 'name': 'State of Mexico', 'dt': 1614798221, 'cod': 200, 'coord': {'lon': -99.5, 'lat': 19.3333}, 'base': 'stations', 'weather': [{'icon': '03d', 'main': 'Clouds', 'description': 'nubes dispersas', 'id': 802}], 'timezone': -21600, 'visibility': 9656}
+>>> >>> >>> >>> >>> 25
+>>> 1028
+>>> 
+```
+Exit shell with the following command:
+```
+exit()
+```
 
-Exit shell. Then Add the following to root.py:  
+Then Add the following to root.py (at the end of the file):  
 
 ```
     @expose('myprojectname.templates.weather')
