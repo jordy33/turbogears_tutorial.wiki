@@ -19,12 +19,23 @@ class Tracker(DeclarativeBase):
     name = Column(Unicode(50))
 ```
 
-Edit the file \_\_init\_\_.py under model folder and add the following line at the bottom:
+Edit the file \_\_init\_\_.py under the same directory:
 
+look for the following line:
+```
+from myprojectname.model.auth import User, Group, Permission
+```
+Right below insert the following:
 ```
 from myprojectname.model.tables import Tracker
 ```
-Then create the table:
+* Save the file and exit.
+
+Then change directory:
+```
+cd ~/myprojectname
+```
+Then create the new table in mysql with the following command:
 ```
 gearbox setup-app -c development.ini
 ```
