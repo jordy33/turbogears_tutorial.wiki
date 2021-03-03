@@ -1,10 +1,27 @@
 # State of Mexico's weather
 
 Install request library:
-edit setup.py and add requests at the end:
+edit setup.py and replace this:
 ```
 install_requires = [
-    "TurboGears2 >= 2.3.12",
+    "TurboGears2 >= 2.4.3",
+    "Beaker >= 1.8.0",
+    "Kajiki >= 0.6.3",
+    "Mako",
+    "zope.sqlalchemy == 1.1",
+    "sqlalchemy",
+    "alembic",
+    "repoze.who",
+    "tw2.forms",
+    "tgext.admin >= 0.6.1",
+    "WebHelpers2"
+
+]
+```
+with this:
+```
+install_requires = [
+    "TurboGears2 >= 2.4.3",
     "Beaker >= 1.8.0",
     "Kajiki >= 0.6.3",
     "Mako",
