@@ -94,10 +94,12 @@ or
 ```
 gearbox serve -c production.ini --stop-daemon
 ```
-* Test your deployment : Open Chrome and go to <ip>:<port?
+### Test your deployment : 
+* Open Chrome and go to <ip>:<port?
+
 
 You should see Turbogears web page
-
+![](/images/TG.png?raw=true)
 
 # OPTIONAL READING YOU CAN SKIP FROM HERE To the next stage in the tutorial!
 
