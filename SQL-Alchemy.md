@@ -1,5 +1,5 @@
 
-Change the directory to the model:
+Change the directory to the model location:
 ```
 cd ~/myprojectname/myprojectname/model
 ```
