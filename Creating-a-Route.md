@@ -116,7 +116,7 @@ To view:
 gearbox serve -c production.ini
 ```
 Go to safari and open server:  
-http://localhost:2000/weather  
-http://localhost:2000/jsonweather  
+http://test.dudewhereismy.mx:2000/weather  
+http://test.dudewhereismy.mx:2000/jsonweather  
 
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
