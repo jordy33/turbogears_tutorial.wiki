@@ -94,6 +94,15 @@ Then at the end of the file insert the following:
         pressure = json['main']['pressure']
         humidity = json['main']['humidity']
         return dict(temperature=temperature,pressure=pressure,humidity=humidity)
+    @expose('json')
+    def jsonweather(self):
+        url = "http://api.openweathermap.org/data/2.5/weather?id=3523272&appid=d0aa2d3106f2aa9e95523348582e2d6c&units=metric&lang=es"
+        r = requests.get(url)
+        json = r.json()
+        temperature = json['main']['temp']
+        pressure = json['main']['pressure']
+        humidity = json['main']['humidity']
+        return dict(temperature=temperature,pressure=pressure,humidity=humidity)
 ```
 Change Directory:
 ```
