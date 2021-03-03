@@ -37,7 +37,7 @@ sqlalchemy.url = sqlite:///%(here)s/devdata.db
 with (Substitute <myuser> <mypassword> and <mydatabase> with your own parameters.  
 
 ```
-sqlalchemy.url = mysql://gpscontrol:1234@127.0.0.1/myprojectname
+sqlalchemy.url = mysql://gpsuser:1234@127.0.0.1/myprojectname
 ```
 
 ## NOTE: You must create the database with the following command inside mysql terminal client:
