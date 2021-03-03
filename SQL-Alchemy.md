@@ -1,3 +1,4 @@
+### You will learn in this lesson SQL Alchemy inside the Turbogears environment
 
 Change the directory to the model location:
 ```
@@ -80,7 +81,7 @@ DBSession.flush()
 transaction.commit()
 ```
 
-### Display all Records:  
+### To Display all Records paste the following:  
 ```
 allrecords=DBSession.query(Tracker).all()
 for item in allrecords:
@@ -90,7 +91,7 @@ for item in allrecords:
     print(item.name)
 ```
 
-### Add another Record:  
+### To Add another Record paste the following:  
 ```
 newitem=Tracker()  
 newitem.imei=u"9988776655443322"  
@@ -102,7 +103,7 @@ transaction.commit()
 ```
 Display again using the above code.
 
-### Finding one element using filter_by
+### To Finding one element using filter_by paste the following
 
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").first()
@@ -112,7 +113,7 @@ if query is not None:
     print(query.ticket)
     print(query.name)
 ```
-### Finding all the elements using filter_by:
+### To Finding all the elements using filter_by paste the following:
 
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").all()
@@ -123,7 +124,7 @@ for item in query:
     print(item.name)
 ```
 
-### Query specifics AND using filter_by:
+### To Query specifics AND using filter_by paste the following:
 ```
 query=DBSession.query(Tracker).filter_by(imei=u"0011223344556677",id=0).all()
 for item in query:
@@ -132,7 +133,7 @@ for item in query:
     print(item.ticket)
     print(item.name)
 ```
-### Query specifics OR using filter:
+### To Query specifics OR using filter paste the following:
 ```
 from sqlalchemy import or_
 query=DBSession.query(Tracker).filter(or_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
@@ -143,7 +144,7 @@ for item in query:
     print(item.name)
 ```
 
-### Query specifics AND OR (using filter_by and filter):
+### To Query specifics AND OR (using filter_by and filter) paste the following:
 ```
 from sqlalchemy import and_
 query=DBSession.query(Tracker).filter_by(ticket=57).filter(and_(Tracker.imei==u"0011223344556677",Tracker.imei==u"9988776655443322"))
@@ -154,23 +155,23 @@ for item in query:
     print(item.name)
 ```
 
-### Filter Equals
-
-The usual operator used is == and it applies the criteria to check equality.
+### To Filter Equals paste the following
 ```
 items=DBSession.query(Tracker).filter(Tracker.id == 2)
 for row in items:
     print(row.id)
 ```
+* Note: The usual operator used is == and it applies the criteria to check equality.
 
-### Filter not Equals
+
+### To Filter not Equals paste the following:
 ```
 items=DBSession.query(Tracker).filter(Tracker.id != 2)
 for row in items:
     print(row.id)
 ```
 
-### Filter Like
+### to Filter Like paste the following:
 like() method itself produces the LIKE criteria for WHERE clause in the SELECT expression.
 ```
 items=DBSession.query(Tracker).filter(Tracker.name.like('Jo%'))
@@ -178,7 +179,7 @@ for row in items:
     print(row.name)
 ```
 
-### Filter IN
+### To Filter IN paste the following:
 This operator checks whether the column value belongs to a collection of items in a list. It is provided by in_() method.
 ```
 items=DBSession.query(Tracker).filter(Tracker.id.in_([1,2]))
@@ -187,7 +188,7 @@ for row in items:
     print(row.id)
 ```
 
-### Delete one Record:
+### To Delete one Record paste the following:
 ```
 item=DBSession.query(Tracker).filter_by(imei=u"0011223344556677").first()
 if item is not None:
@@ -196,14 +197,14 @@ if item is not None:
     transaction.commit()
     print("Deleted")
 ```
-### Update Records:
+### To Update Records paste the following:
 ```
 item=DBSession.query(Tracker).filter_by(imei=u"9988776655443322").first()
 item.name=u"Pedro"
 DBSession.flush()
 transaction.commit()
 ```
-### Delete all Records:
+### To Delete all Records paste the following:
 ```
 item=DBSession.query(Tracker).delete()
 DBSession.flush()
