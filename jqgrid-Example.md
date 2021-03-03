@@ -1,4 +1,9 @@
-Add test.mak in the templates folder
+Change to the directory:
+```
+cd ~/myprojectname/myprojectname/templates
+```
+
+Add the file test.mak in the templates folder and paste the following:
 
 ```
 <!DOCTYPE html>
@@ -49,8 +54,11 @@ Add test.mak in the templates folder
 </body>
 </html>
 ```
-
-In root.py add the following
+Change to the directory:
+```
+cd ~/myprojectname/myprojectname/controllers
+```
+Open the file root.py and add the following at the end and save the file:
 ```
     @expose('myprojectname.templates.test')
     def test(self):
@@ -58,8 +66,17 @@ In root.py add the following
 ```
 
 Run Server and test
+```
+cd ~/myprojectname
+gearbox serve -c production.ini 
+```
+Go To Chrome and open the following URL
+```
+http://sun.dudewhereismy.mx:2000/test
+```
 
-With local rendering
+### Example With local rendering
+
 Create file telefonica.mak in root and add the following
 ```
 <!DOCTYPE html>
