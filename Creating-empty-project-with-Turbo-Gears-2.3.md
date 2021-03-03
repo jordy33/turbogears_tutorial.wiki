@@ -9,6 +9,13 @@ Warning!!
 ```
 pip3 install tg.devtools mysqlclient
 ```
+
+The following command will create all the project files and structure according the parameters passed  
+```
+gearbox quickstart -s -a -m myprojectname  
+cd myprojectname
+```
+
 Modify setup.py with the following:
 ```
 zope.sqlalchemy==1.1
@@ -18,35 +25,6 @@ install dependencies
 pip install -e .
 ```
 
-The following command will create all the project files and structure according the parameters passed  
-```
-gearbox quickstart -s -a -m myprojectname  
-cd myprojectname
-```
-
-### Gearbox optional arguments:
-```
-The quickstart command creates the Turbogears project also the command provides a bunch of options 
-to choose which template engine to use, which database engine to use various other options:
-
-optional arguments:
-  -a, --auth            add authentication and authorization support
-  -n, --noauth          No authorization support
-  -m, --mako            default templates mako
-  -j, --jinja           default templates jinja
-  -k, --kajiki          default templates kajiki
-  -g, --geo             add GIS support
-  -p PACKAGE, --package PACKAGE
-                        package name for the code
-  -s, --sqlalchemy      use SQLAlchemy as ORM
-  -i, --ming            use Ming as ORM
-  -x, --nosa            No SQLAlchemy
-  --disable-migrations  disable sqlalchemy-migrate model migrations
-  --enable-tw1          use toscawidgets 1.x in place of 2.x version
-  --skip-tw             Disables ToscaWidgets
-  --skip-genshi         Disables Genshi default template
-  --minimal-quickstart  Throw away example boilerplate from quickstart project
-```
 
 
 Modify the file development.ini (created within the project structure) and change:
@@ -146,6 +124,32 @@ or
 ```
 gearbox serve -c production.ini --stop-daemon
 ```
+# OPTIONAL READING YOU CAN SKIP FROM HERE !
+
+### Gearbox optional arguments:
+```
+The quickstart command creates the Turbogears project also the command provides a bunch of options 
+to choose which template engine to use, which database engine to use various other options:
+
+optional arguments:
+  -a, --auth            add authentication and authorization support
+  -n, --noauth          No authorization support
+  -m, --mako            default templates mako
+  -j, --jinja           default templates jinja
+  -k, --kajiki          default templates kajiki
+  -g, --geo             add GIS support
+  -p PACKAGE, --package PACKAGE
+                        package name for the code
+  -s, --sqlalchemy      use SQLAlchemy as ORM
+  -i, --ming            use Ming as ORM
+  -x, --nosa            No SQLAlchemy
+  --disable-migrations  disable sqlalchemy-migrate model migrations
+  --enable-tw1          use toscawidgets 1.x in place of 2.x version
+  --skip-tw             Disables ToscaWidgets
+  --skip-genshi         Disables Genshi default template
+  --minimal-quickstart  Throw away example boilerplate from quickstart project
+```
+
 
 ### WSGI
 ![WSGI](https://github.com/jordy33/turbogears_tutorial/blob/master/images/web-browser-server-wsgi.png)
