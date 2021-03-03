@@ -39,39 +39,69 @@ with (Substitute <myuser> <mypassword> and <mydatabase> with your own parameters
 ```
 sqlalchemy.url = mysql://gpsuser:1234@127.0.0.1/myprojectname
 ```
-
-## NOTE: You must create the database with the following command inside mysql terminal client:
-```
-mysql -u gpscontrol -p
-```
-And inside:
-```
-create database myprojectname;
-```
-
-Optionally you can change host and port
+Also Change host and port to the following: (This will allow to be accessed in all networks on the port 2000)
 ```  
 host = 0.0.0.0
 port = 2000
 ```  
+* Save the changes and exit from your editor
 
-This will allow to be accessed in all networks on the port 2000
+## NOTE: You must create the database with the following command inside mysql terminal client:
+```
+mysql -u gpsuser -p
+```
+And inside do the following command:
+```
+create database myprojectname;
+exit
+```
 
 * Its necessary to have a production file just copy the development.ini (is the same format)  
 ```
 cp development.ini production.ini  
 ```
 Edit production.ini and change debug to false.
+
 The gearbox setup-app command runs the websetup.setup_app function of your project to initialize the database schema and data.
 By default the setup-app command is run on the development.ini file, to change this provide a different one to the --config option:
 
 
-* The following command will initialize the database (Make sure MySQL server is running). 
+* Run The following command will initialize the database (Make sure MySQL server is running). 
 ```
 gearbox setup-app -c development.ini
 ```
 
-The serve command provides a bunch of options to start the serve in daemon mode, automatically restart the application whenever the code changes and many more:
+* The following command will start the project in production mode (will run without debug)  
+
+```
+gearbox serve -c production.ini --reload  
+```
+or  
+
+* The following command will start the project in development mode (will run with debug)  
+```
+gearbox serve -c development.ini --reload    
+```
+or  
+    
+* The following command will start the project in production mode daemon (will run in the background)      
+```
+gearbox serve -c production.ini --daemon
+```
+or  
+  
+* The following command will stop the project in production mode daemon        
+```
+gearbox serve -c production.ini --stop-daemon
+```
+* Test your deployment : Open Chrome and go to <ip>:<port?
+
+You should see Turbogears web page
+
+
+# OPTIONAL READING YOU CAN SKIP FROM HERE To the next stage in the tutorial!
+
+The gearbox serve command provides a bunch of options to start the serve in daemon mode, automatically restart the application whenever the code changes and many more:
 
 ```
 optional arguments:
@@ -99,32 +129,7 @@ optional arguments:
   --stop-daemon         Stop a daemonized server (given a PID file, or default
                         gearbox.pid file)
 ```
-* The following command will start the project in production mode (will run without debug)  
-
-```
-gearbox serve -c production.ini --reload  
-```
-or  
-
-* The following command will start the project in development mode (will run with debug)  
-```
-gearbox serve -c development.ini --reload    
-```
-or  
-    
-* The following command will start the project in production mode daemon (will run in the background)      
-```
-gearbox serve -c production.ini --daemon
-```
-or  
-  
-* The following command will stop the project in production mode daemon        
-```
-gearbox serve -c production.ini --stop-daemon
-```
-# OPTIONAL READING YOU CAN SKIP FROM HERE !
-
-### Gearbox optional arguments:
+### Gearbox creation optional arguments:
 ```
 The quickstart command creates the Turbogears project also the command provides a bunch of options 
 to choose which template engine to use, which database engine to use various other options:
