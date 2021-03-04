@@ -9,7 +9,10 @@ tables.py
 
 Create a new file tables.py and add the following code:  
 ```
-from sqlalchemy import Column, Integer, Unicode, DateTime
+from sqlalchemy.orm import relation,backref,relationship
+from datetime import datetime
+from sqlalchemy import ForeignKey
+from sqlalchemy import Column, Integer, Unicode, DateTime, Numeric
 from myprojectname.model import DeclarativeBase
 from datetime import datetime
 
