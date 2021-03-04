@@ -498,8 +498,7 @@ class jqgridDataGrabber(object):
             window = themodel.offset(offset).limit(pageSize)
             records=[]
             fields=[]
-            return dict(total=totalPages, page=selectedpage, records=totalRecords, rows=records)``
-
+            return dict(total=totalPages, page=selectedpage, records=totalRecords, rows=records)
 ```
 
 Change to the following directory:
@@ -629,12 +628,15 @@ In the file root.py add the following code at the end:
         filter = []
         return jqgridDataGrabber(Trackers, 'id', filter, kw).updateGrid()
 ```
-
-To create table run: gearbox setup-app -c development.ini
-will generate errors, but it will create the table
+Change to the directory:
+```
+cd ~/myprojectname
+```
 
 Then Run server and test
-
+```
+gearbox serve -c production.ini
+```
 Optionally you can test filters using a a list of touples with (field,operation,value):
 
 Change Filter in the loadTest2:
