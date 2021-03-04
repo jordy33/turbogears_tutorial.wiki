@@ -1,6 +1,11 @@
-### Double click on 
+### Double click to consult loans 
 
-Replace phonebook.mak with the following code
+Change Directory
+```
+cd ~/myprojectname/myprojectname/templates
+```
+Replace phonebook.mak with the following code:
+
 ```
 <!DOCTYPE html>
 
@@ -242,7 +247,7 @@ Replace phonebook.mak with the following code
 </body>
 </html>
 ```
-Create displayloantemplate.mak in the templates folder
+Create displayloantemplate.mak in the same folder
 ```
 <!DOCTYPE html>
 <html lang="en">
@@ -295,8 +300,12 @@ Create displayloantemplate.mak in the templates folder
 </body>
 ```
 
+Change Directory to:
+```
+cd ~/myprojectname/myprojectname/controllers
+```
 
-Add at the bottom of root.py
+Add at the bottom of root.py insert the following code:
 
 ```
     @expose('json')
@@ -310,5 +319,14 @@ Add at the bottom of root.py
         return jqgridDataGrabber(Loans, 'id', filter, kw).loadGrid()
 ```
 Run server and test the code  
+
+```
+cd ~/myprojectname
+gearbox serve -c production.ini
+```
+In Chrome:
+```
+http://sun.dudewhereismy.mx:2000/phonebook
+```
 
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
