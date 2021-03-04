@@ -1,6 +1,6 @@
 Change to the directory:
 ```
-~/myprojectname/myprojectname/controllers
+cd ~/myprojectname/myprojectname/controllers
 ```
 Insert the following code to the file jqgrid.py
 ```
