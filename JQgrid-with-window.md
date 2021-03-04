@@ -1,3 +1,45 @@
+Change to the following directory:
+```
+cd ~/myprojectname/myprojectname/model
+```
+Delete the file
+```
+rm tables.py
+```
+
+Create a new file tables.py and add the following code:
+
+```
+from sqlalchemy.orm import relation,backref,relationship
+from sqlalchemy import ForeignKey
+
+class PhoneBook(DeclarativeBase):
+    __tablename__ = 'phonebook'
+    id = Column(Integer, primary_key=True)
+    name = Column(Unicode(30))
+    birthday = Column(DateTime, default=datetime.now)
+    age = Column(Integer)
+    phone = Column(Unicode(20))
+    loans = relationship('Loans',cascade="all,delete", backref='phonebook')
+
+class Loans(DeclarativeBase):
+    __tablename__ = 'loans'
+    id = Column(Integer, primary_key=True)
+    amount = Column(Numeric(8,2),default=0)
+    due_date = Column(DateTime, default=datetime.now)
+    phonebook_id = Column(Integer, ForeignKey('phonebook.id'))
+```
+
+Change to the directory:
+```
+cd ~/myprojectname
+```
+And run
+```
+gearbox setup-app -c production.ini 
+```
+### Introduction to jquery validation:
+
 The repository for jquery validation is [[HERE]](https://github.com/jquery-validation/jquery-validation/releases/tag/1.17.0) 
 
 Execute the following:
