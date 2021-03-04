@@ -1,5 +1,25 @@
-Add the following table in tables.py  
+Change to the following directory:
 ```
+cd ~/myprojectname/myprojectname/model
+```
+Delete the file
+```
+tables.py
+```
+
+Create a new file tables.py and add the following code:  
+```
+from sqlalchemy import Column, Integer, Unicode, DateTime
+from myprojectname.model import DeclarativeBase
+from datetime import datetime
+
+class Tracker(DeclarativeBase):
+    __tablename__ = 'tracker'
+    id = Column(Integer, primary_key=True)
+    imei = Column(Unicode(16))
+    ticket = Column(Integer)
+    name = Column(Unicode(50))
+
 class PhoneBook(DeclarativeBase):
     __tablename__ = 'phonebook'
     id = Column(Integer, primary_key=True)
@@ -7,6 +27,22 @@ class PhoneBook(DeclarativeBase):
     birthday = Column(DateTime, default=datetime.now)
     age = Column(Integer)
     phone = Column(Unicode(20))
+```
+
+Change to the directory:
+```
+cd ~/myprojectname
+```
+And run
+```
+gearbox setup-app -c production.ini 
+```
+
+This will create errors but ignore it. The error are related with the tg_user previously inserted.
+
+Change to Directory:
+```
+cd ~/myprojectname/myprojectname/templates
 ```
 
 Create phonebook.mak in templates with the following code:
@@ -109,10 +145,19 @@ Create phonebook.mak in templates with the following code:
 </body>
 </html>
 ```
-In root.py add the following routes:
+
+Change to the directory:
+```
+~/myprojectname/myprojectname/controllers
+```
+
+In the file root.py add the following at the top:
 ```
 from myprojectname.model.tables import PhoneBook
+```
 
+In the file root.py add the following at the bottom of the file
+```
     @expose('myprojectname.templates.phonebook')
     def phonebook(self):
         return dict()
