@@ -148,7 +148,7 @@ Create phonebook.mak in templates with the following code:
 
 Change to the directory:
 ```
-~/myprojectname/myprojectname/controllers
+cd ~/myprojectname/myprojectname/controllers
 ```
 
 In the file root.py add the following at the top:
