@@ -501,7 +501,12 @@ class jqgridDataGrabber(object):
             return dict(total=totalPages, page=selectedpage, records=totalRecords, rows=records)``
 
 ```
-In templates folder add jqgrid.mak with the following code:
+
+Change to the following directory:
+```
+cd ~/myprojectname/myprojectname/templates
+```
+Insert the following code in the file jqgrid.mak:
 ```
 <!DOCTYPE html>
 
