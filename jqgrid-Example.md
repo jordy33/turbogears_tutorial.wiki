@@ -85,7 +85,7 @@ Change directory
 cd ~/myprojectname/myprojectname/templates
 ```
 
-Create file telefonica.mak in root and add the following
+Create file telefonica.mak and add the following code:
 ```
 <!DOCTYPE html>
 
@@ -159,7 +159,7 @@ Change to the directory:
 ```
 cd ~/myprojectname/myprojectname/controllers
 ```
-add to root.py
+Add the following code to root.py
 ```
     @expose('myprojectname.templates.telefonica')
     def telefonica(self):
