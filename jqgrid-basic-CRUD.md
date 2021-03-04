@@ -638,7 +638,7 @@ Then Run server and test
 gearbox serve -c production.ini
 ```
 
-Test: (Warning do not enter characters in the ticket field it wont work
+Test: (Warning do not enter characters in the ticket field just enter numbers)
 ```
 http://sun.dudewhereismy.mx:2000/jqgrid
 ```
