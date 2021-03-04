@@ -11,7 +11,18 @@ Create a new file tables.py and add the following code:
 
 ```
 from sqlalchemy.orm import relation,backref,relationship
+from datetime import datetime
 from sqlalchemy import ForeignKey
+from sqlalchemy import Column, Integer, Unicode, DateTime, Numeric
+from myprojectname.model import DeclarativeBase
+from datetime import datetime
+
+class Tracker(DeclarativeBase):
+    __tablename__ = 'tracker'
+    id = Column(Integer, primary_key=True)
+    imei = Column(Unicode(16))
+    ticket = Column(Integer)
+    name = Column(Unicode(50))
 
 class PhoneBook(DeclarativeBase):
     __tablename__ = 'phonebook'
@@ -28,6 +39,7 @@ class Loans(DeclarativeBase):
     amount = Column(Numeric(8,2),default=0)
     due_date = Column(DateTime, default=datetime.now)
     phonebook_id = Column(Integer, ForeignKey('phonebook.id'))
+
 ```
 
 Deleting the previous database: To do that go to mysql
