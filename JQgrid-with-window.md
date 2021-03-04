@@ -334,4 +334,13 @@ Add at the bottom of root.py
 ```
 Run server and test the code  
 
+```
+cd ~/myprojectname
+gearbox serve -c production.ini 
+```
+Run in chrome
+```
+http://sun.dudewhereismy.mx:2000/phonebook
+```
+
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
