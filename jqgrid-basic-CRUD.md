@@ -637,6 +637,16 @@ Then Run server and test
 ```
 gearbox serve -c production.ini
 ```
+
+Test: (Warning do not enter characters in the ticket field it wont work
+```
+http://sun.dudewhereismy.mx:2000/jqgrid
+```
+# End of this lesson. You can skip to the next stage
+[[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
+
+### Additional Test
+
 Optionally you can test filters using a a list of touples with (field,operation,value):
 
 Change Filter in the loadTest2:
