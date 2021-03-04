@@ -14,7 +14,6 @@ from datetime import datetime
 from sqlalchemy import ForeignKey
 from sqlalchemy import Column, Integer, Unicode, DateTime, Numeric
 from myprojectname.model import DeclarativeBase
-from datetime import datetime
 
 class Tracker(DeclarativeBase):
     __tablename__ = 'tracker'
@@ -30,6 +29,14 @@ class PhoneBook(DeclarativeBase):
     birthday = Column(DateTime, default=datetime.now)
     age = Column(Integer)
     phone = Column(Unicode(20))
+    loans = relationship('Loans',cascade="all,delete", backref='phonebook')
+
+class Loans(DeclarativeBase):
+    __tablename__ = 'loans'
+    id = Column(Integer, primary_key=True)
+    amount = Column(Numeric(8,2),default=0)
+    due_date = Column(DateTime, default=datetime.now)
+    phonebook_id = Column(Integer, ForeignKey('phonebook.id'))
 ```
 
 Change to the directory:
