@@ -604,7 +604,7 @@ class Tracker(DeclarativeBase):
 ```
 Change to the directory
 ```
-cd ~/myprojectname/myprojectname/controller
+cd ~/myprojectname/myprojectname/controllers/
 ```
 In the file root.py add the following line at top:
 ```
