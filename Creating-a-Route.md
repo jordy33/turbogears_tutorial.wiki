@@ -32,7 +32,8 @@ install_requires = [
     "tw2.forms",
     "tgext.admin >= 0.6.1",
     "WebHelpers2",
-    "requests"
+    "requests",
+    "regex"
 ]
 ```
 Go to your project directory and enable the virtual environment using WORKON command with your virtual environment 
