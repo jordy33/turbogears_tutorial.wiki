@@ -175,4 +175,16 @@ In the file root.py add the following at the bottom of the file
 
 Run server and test  
 
+Change to the directory
+```
+cd ~/myprojectname
+```
+And execute the server:
+```
+gearbox serve -c production.ini 
+```
+Go to chrome:
+```
+http://sun.dudewhereismy.mx:2000/phonebook
+```
 [[Back](https://github.com/jordy33/turbogears_tutorial/wiki)]
