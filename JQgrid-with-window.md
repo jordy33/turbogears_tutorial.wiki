@@ -1,4 +1,4 @@
-Download from [[HERE]](https://github.com/jquery-validation/jquery-validation/releases/tag/1.17.0) Jquery Validation. Copy to /public/javascript subdirectory in the project.
+The repository for jquery validation is [[HERE]](https://github.com/jquery-validation/jquery-validation/releases/tag/1.17.0) 
 
 Replace phonebook.mak with the following code
 ```
