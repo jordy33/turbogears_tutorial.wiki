@@ -30,6 +30,17 @@ class Loans(DeclarativeBase):
     phonebook_id = Column(Integer, ForeignKey('phonebook.id'))
 ```
 
+Deleting the previous database: To do that go to mysql
+```
+mysql -u gpsuser -p
+```
+Inside execute the following commands:
+```
+drop database myprojectname;
+create database myprojectname;
+exit
+```
+Then create the new table in mysql with the following command:
 Change to the directory:
 ```
 cd ~/myprojectname
