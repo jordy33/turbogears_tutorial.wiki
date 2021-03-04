@@ -588,6 +588,10 @@ Insert the following code in the file jqgrid.mak:
 </body>
 </html>
 ```
+Change to the directory:
+```
+cd ~/myprojectname/myprojectname/model
+```
 In tables.py you should have the following: If not go to: [[HERE](https://github.com/jordy33/turbogears_tutorial/wiki/SQL-Alchemy)]
 
 ```
@@ -598,14 +602,17 @@ class Tracker(DeclarativeBase):
     ticket = Column(Integer)
     name = Column(Unicode(50))
 ```
-
-In root.py add the following line at top:
+Change to the directory
+```
+cd ~/myprojectname/myprojectname/controller
+```
+In the file root.py add the following line at top:
 ```
 from myprojectname.controllers.jqgrid import jqgridDataGrabber
 from myprojectname.model.tables import Tracker
 ```
 
-In root.py at the routes add the following code:
+In the file root.py add the following code at the end:
 
 ```
     @expose('myprojectname.templates.jqgrid')
