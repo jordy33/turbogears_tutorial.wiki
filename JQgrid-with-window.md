@@ -1,5 +1,17 @@
 The repository for jquery validation is [[HERE]](https://github.com/jquery-validation/jquery-validation/releases/tag/1.17.0) 
 
+Execute the following:
+```
+cd ~/myprojectname/myprojectname/public/javascript
+wget https://github.com/jquery-validation/jquery-validation/releases/download/1.17.0/jquery-validation-1.17.0.zip
+unzip jquery-validation-1.17.0.zip -d jquery-validation-1.17.0
+```
+
+Change Directory
+```
+cd ~/myprojectname/myprojectname/templates
+```
+
 Replace phonebook.mak with the following code
 ```
 <!DOCTYPE html>
@@ -17,7 +29,7 @@ Replace phonebook.mak with the following code
 
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
   <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.16/themes/redmond/jquery-ui.css" type="text/css"/>
-        <script src="${tg.url('/javascript/jquery-validation-1.17.0/dist/jquery.validate.js')}"></script>
+        <script src="${tg.url('/javascript/')}"></script>
     <meta charset="utf-8" />
     <title>jqGrid Loading Data - Million Rows from a REST service</title>
 </head>
@@ -206,7 +218,7 @@ Replace phonebook.mak with the following code
 </body>
 </html>
 ```
-Create loantemplate.mak in the templates folder
+Then create the file loantemplate.mak in the same folder:
 ```
 <script type="text/javascript">
     $('.datepicker').datepicker({
@@ -225,6 +237,11 @@ Create loantemplate.mak in the templates folder
       <input class="datepicker" id="due_date" name="due_date" data-date-format="yyyy-mm-dd">
   </div>
 </form>
+```
+
+Change Directory to:
+```
+cd ~/myprojectname/myprojectname/controllers
 ```
 
 Add the following at the top to root.py
