@@ -2,7 +2,7 @@ In controllers folder add jqgrid.py
 
 ```
 # -*- coding: utf-8 -*-
-"""Controllers for the python.mercury application."""
+"""Controllers for the CRUD application."""
 from tg.configuration import config
 from sqlalchemy import asc, desc, text
 import math
