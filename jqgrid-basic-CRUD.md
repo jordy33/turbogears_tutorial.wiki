@@ -1,5 +1,8 @@
-In controllers folder add jqgrid.py
-
+Change to the directory:
+```
+~/myprojectname/myprojectname/controllers
+```
+Insert the following code to the file jqgrid.py
 ```
 # -*- coding: utf-8 -*-
 """Controllers for the CRUD application."""
