@@ -621,12 +621,12 @@ In the file root.py add the following code at the end:
     @expose('json')
     def loadTest2(self, **kw):
         filter = []
-        return jqgridDataGrabber(Trackers, 'id', filter, kw).loadGrid()
+        return jqgridDataGrabber(Tracker, 'id', filter, kw).loadGrid()
 
     @expose('json')
     def updateTest2(self, **kw):
         filter = []
-        return jqgridDataGrabber(Trackers, 'id', filter, kw).updateGrid()
+        return jqgridDataGrabber(Tracker, 'id', filter, kw).updateGrid()
 ```
 Change to the directory:
 ```
