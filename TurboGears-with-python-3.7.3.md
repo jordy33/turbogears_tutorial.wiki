@@ -660,7 +660,18 @@ apachectl -t
 apachectl -S 
 sudo tail -20 /var/log/apache2/error.log
 ```
+### Clear Logs
+create de file trunca.sh at /var/log insert the following:
+```
+sudo find /var/log -type f -name "*.log" -exec truncate -s 0 {} +
+rm /var/log/*.gz
+rm /var/log/*.log.*
+```
 
+### Update crontab 
+```
+0 9 * * * /var/log/trunca.sh
+```
 ### Important!!
 
 Modify config/app_cfg.py with full directory for the passwd_file 
