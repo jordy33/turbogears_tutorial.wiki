@@ -279,8 +279,16 @@ chmod o=rx /etc/letsencrypt/archive/dudewhereismy.mx
 ```
 
 ### Installing RabbitMQ 3.8.2
-Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-Rabbit-MQ)
+Install Earlang 21 from here [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-Rabbit-MQ)
 
+Install rabbit
+```
+sudo apt-get -y install socat logrotate init-system-helpers adduser
+mkdir /opt/tools/
+cd /opt/tools/
+sudo wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.7.17/rabbitmq-server_3.7.17-1_all.deb
+sudo dpkg -i rabbitmq-server_3.7.17-1_all.deb
+```
 Install plugins
 ```
 sudo rabbitmqctl status | grep RabbitMQ
