@@ -131,7 +131,7 @@ ldd mod_wsgi.so
 ```
 One line must say:
 ```
-libpython3.7m.so.1.0 => /home/wsgi/Python-3.5.2/lib/libpython3.7m.so.1.0 (0x00007ff71e885000)
+libpython3.5m.so.1.0 => /home/wsgi/Python-3.5.2/lib/libpython3.5m.so.1.0 (0x00007ff71e885000)
 ```
 If everything ok, logout and login then:
 ```
@@ -163,7 +163,7 @@ export PROJECT_HOME=$HOME/Devel
 export p3=`which python3`
 source /home/wsgi/Python-3.5.2/bin/virtualenvwrapper.sh
 ```
-Logout and login
+### Logout and login
 
 ### MySQL Install
 ```
@@ -175,24 +175,10 @@ sudo apt-get install libmysqlclient-dev
 Modify root password:
 Login using empty password
 ```
-sudo mysql
+mysql -u root -p
+
 ```
 
-List passwords
-```
-SELECT user,authentication_string,plugin,host FROM mysql.user;
-```
-
-Update password
-```
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
-FLUSH PRIVILEGES;
-```
-
-Check new password:
-```
-SELECT user,authentication_string,plugin,host FROM mysql.user;
-```
 
 Create new User:
 ```
@@ -231,7 +217,8 @@ create database cygnus
 ### Create virtual environment
 ```
 mkvirtualenv --python=$p3 tg2env
-pip3 install tg.devtools mysqlclient
+pip3 install tg.devtools==2.3.12 
+pip3 install mysqlclient==1.3.12
 ```
 
 ### Create Policy in AWS
@@ -292,7 +279,7 @@ chmod o=rx /etc/letsencrypt/archive/dudewhereismy.mx
 ```
 
 ### Installing RabbitMQ 3.8.2
-Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-RabbitMQ-Ubuntu-18.04)
+Follow directions from [here](https://github.com/jordy33/turbogears_tutorial/wiki/Installing-Erlang-and-Rabbit-MQ)
 
 Install plugins
 ```
