@@ -139,8 +139,8 @@ sudo service apache2 start
 ```
 Upgrade pip and install virtualenv
 ```
-pip3 install --upgrade pip
-pip3 install virtualenv
+python3 -m pip install pip==10.0.1
+pip3 install virtualenv==15.2.0
 ```
 
 Creating local directory to hold files
@@ -152,6 +152,7 @@ sudo chmod -R g+rwxs /home/wsgi/public_wsgi/
 ```
 Install virtualenvwrapper
 ```
+pip3 install pbr==5.8.1
 pip3 install virtualenvwrapper
 ```
 Edit ~/.bashrc
