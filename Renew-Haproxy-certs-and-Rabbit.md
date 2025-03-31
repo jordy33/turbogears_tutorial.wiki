@@ -7,9 +7,13 @@ sudo service haproxy stop
 
 ### Create certs
 ```
-sudo certbot certonly --standalone -d dudewhereismy.com.mx -d www.dudewhereismy.com.mx -d sun.dudewhereismy.com.mx -d stomp.dudewhereismy.com.mx -d pluto.dudewhereismy.com.mx -d venus.dudewhereismy.com.mx -d mercury.dudewhereismy.com.mx -d earth.dudewhereismy.com.mx -d cygnus.dudewhereismy.com.mx -d orion.dudewhereismy.com.mx -d jupiter.dudewhereismy.com.mx -d mars.dudewhereismy.com.mx
+sudo certbot certonly --manual --preferred-challenges dns -d "*.dudewhereismy.com.mx"
 ```
 
+### Validate that the validation is correct:
+```
+dig TXT _acme-challenge.dudewhereismy.com.mx
+```
 ### Look where the new certs are located
 
 ```
